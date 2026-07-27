@@ -18,14 +18,20 @@
     "./creator": "./src/creator/index.ts",
     "./credential": "./src/credential/index.ts",
     "./curriculum": "./src/curriculum/index.ts",
-    "./accreditation": "./src/accreditation/index.ts"
+    "./accreditation": "./src/accreditation/index.ts",
+    "./pedagogy": "./src/pedagogy/index.ts",
+    "./motivation": "./src/motivation/index.ts",
+    "./personalization": "./src/personalization/index.ts",
+    "./graph-evolution": "./src/graph-evolution/index.ts",
+    "./generation": "./src/generation/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "eval": "tsx src/eval/run.ts"
+    "eval": "tsx src/eval/run.ts",
+    "compare": "tsx src/eval/compare.ts"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^2.1.8",

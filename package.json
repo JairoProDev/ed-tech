@@ -27,7 +27,8 @@
     "curriculum:lint": "tsx packages/curriculum/src/cli.ts lint",
     "curriculum:report": "tsx packages/curriculum/src/cli.ts report",
     "db:import": "pnpm --filter @diveredu/db run import",
-    "eval": "pnpm --filter @diveredu/domain run eval"
+    "eval": "pnpm --filter @diveredu/domain run eval",
+    "compare": "pnpm --filter @diveredu/domain run compare"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

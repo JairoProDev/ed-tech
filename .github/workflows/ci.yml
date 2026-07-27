@@ -68,6 +68,14 @@ jobs:
       - name: Run predictive validity simulation
         run: pnpm --filter @diveredu/domain run eval
 
+      # Reports whether the learning-science layer actually earns its
+      # complexity. Informational rather than blocking: several v2 mechanisms
+      # trade short-term throughput for durable retention, so a regression on
+      # one metric is not automatically a failure — but it must be visible on
+      # every pull request rather than discovered later.
+      - name: Compare v1 and v2 engines
+        run: pnpm --filter @diveredu/domain run compare
+
   # ───────────────────────────────────────────────────────────────────────────
   # Curriculum linting.
   #

@@ -10,6 +10,14 @@
 
 \set ON_ERROR_STOP on
 
+-- Fixture identifiers are unique per run.
+--
+-- This script cannot clean up after itself, and that is a property of the
+-- schema working as intended: `responses` reference `items`, `items` reference
+-- `concepts`, and the ledger refuses DELETE by design. So rather than fighting
+-- the append-only guarantee we are here to verify, every fixture gets a fresh
+-- identifier and old fixtures are simply left in place.
+
 DO $$
 DECLARE
   v_user       UUID;
@@ -26,23 +34,30 @@ DECLARE
 BEGIN
   -- ── Fixtures ──────────────────────────────────────────────────────────────
   INSERT INTO users (handle, email, display_name)
-    VALUES ('inv_learner', 'inv_learner@test.local', 'Invariant Learner')
+    VALUES ('inv_learner_' || substr(md5(random()::text), 1, 8),
+            'inv_learner_' || substr(md5(random()::text), 1, 8) || '@test.local',
+            'Invariant Learner')
     RETURNING id INTO v_user;
 
   INSERT INTO users (handle, email, display_name)
-    VALUES ('inv_reviewer', 'inv_reviewer@test.local', 'Invariant Reviewer')
+    VALUES ('inv_reviewer_' || substr(md5(random()::text), 1, 8),
+            'inv_reviewer_' || substr(md5(random()::text), 1, 8) || '@test.local',
+            'Invariant Reviewer')
     RETURNING id INTO v_reviewer;
 
   INSERT INTO concepts (slug, name, domain)
-    VALUES ('inv-test-concept', 'Invariant Test Concept', 'matematica')
+    VALUES ('inv-test-concept-' || substr(md5(random()::text), 1, 8),
+            'Invariant Test Concept', 'matematica')
     RETURNING id INTO v_concept;
 
   INSERT INTO institutions (slug, name, kind, country)
-    VALUES ('inv-inst', 'Invariant Institution', 'university', 'PE')
+    VALUES ('inv-inst-' || substr(md5(random()::text), 1, 8),
+            'Invariant Institution', 'university', 'PE')
     RETURNING id INTO v_inst;
 
   INSERT INTO programs (institution_id, slug, name, kind, objective, exam_blueprint)
-    VALUES (v_inst, 'inv-prog', 'Invariant Program', 'admission_exam', 'exam_peak',
+    VALUES (v_inst, 'inv-prog-' || substr(md5(random()::text), 1, 8),
+            'Invariant Program', 'admission_exam', 'exam_peak',
             '{"totalItems":100}'::jsonb)
     RETURNING id INTO v_program;
 
@@ -125,7 +140,7 @@ BEGIN
       proctored_items, integrity_index, decay_model, vc_jwt, public_slug
     ) VALUES (
       v_user, v_program, ARRAY[v_concept], 'Forged Gold', 'gold',
-      0.95, 0.03, 500, 30, 0, 0.95, '{}'::jsonb, 'jwt', 'inv-forged-gold'
+      0.95, 0.03, 500, 30, 0, 0.95, '{}'::jsonb, 'jwt', 'inv-forged-gold-' || substr(md5(random()::text), 1, 8)
     );
   EXCEPTION WHEN OTHERS THEN
     v_caught := TRUE;
@@ -144,7 +159,7 @@ BEGIN
     v_user, v_program, ARRAY[v_concept], 'Legitimate Gold', 'gold',
     0.91, 0.05, 400, 25, 120, 0.93,
     '{"issuedAt":"2026-07-27T00:00:00Z","meanStability":40}'::jsonb,
-    'jwt-token', 'inv-legit-gold'
+    'jwt-token', 'inv-legit-gold-' || substr(md5(random()::text), 1, 8)
   ) RETURNING id INTO v_credential;
 
   v_caught := FALSE;
@@ -227,7 +242,7 @@ BEGIN
   DECLARE v_unit UUID;
   BEGIN
     INSERT INTO credit_units (program_id, code, title, credits, year)
-      VALUES (v_program, 'INV1', 'Invariant Unit', 6, 1) RETURNING id INTO v_unit;
+      VALUES (v_program, 'INV1-' || substr(md5(random()::text), 1, 8), 'Invariant Unit', 6, 1) RETURNING id INTO v_unit;
 
     v_caught := FALSE;
     BEGIN
@@ -292,5 +307,120 @@ BEGIN
 
   RAISE NOTICE '';
   RAISE NOTICE 'ALL INVARIANTS HOLD';
+END;
+$$;
+
+-- ═══════════════════════════════════════════════════════════════════════════
+-- v2 invariants: creation economy, generation quarantine, living graph
+-- ═══════════════════════════════════════════════════════════════════════════
+
+DO $$
+DECLARE
+  v_caught  BOOLEAN;
+  v_concept UUID;
+  v_user    UUID;
+  v_marker  TEXT := 'invariant-test-' || substr(md5(random()::text), 1, 8);
+BEGIN
+  INSERT INTO users (handle, email, display_name)
+    VALUES ('v2_invariant_' || substr(md5(random()::text), 1, 8),
+            'v2_invariant_' || substr(md5(random()::text), 1, 8) || '@test.local',
+            'V2 Invariant')
+    RETURNING id INTO v_user;
+
+  INSERT INTO concepts (slug, name, domain)
+    VALUES ('v2-invariant-concept-' || substr(md5(random()::text), 1, 8),
+            'V2 Invariant Concept', 'matematica')
+    RETURNING id INTO v_concept;
+
+  -- ── 17. Generated content cannot be born trusted ──────────────────────────
+  -- A model contributes thousands of items and stakes no reputation on any of
+  -- them, so it must earn publication statistically like any stranger.
+  v_caught := FALSE;
+  BEGIN
+    INSERT INTO items (concept_id, stem, options, correct_option, provenance, quarantine)
+      VALUES (v_concept, 'generated?',
+              '[{"key":"A","text":"a"},{"key":"B","text":"b"}]'::jsonb, 'A',
+              'ai_generated', 'validated');
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: AI-generated content was inserted as already validated';
+  END IF;
+  RAISE NOTICE 'PASS  generated content cannot bypass quarantine';
+
+  -- ── 18. Structural graph changes require a named human ────────────────────
+  -- The graph is shared by every curriculum; an automated structural edit has
+  -- an unbounded blast radius.
+  v_caught := FALSE;
+  BEGIN
+    INSERT INTO graph_proposals (kind, evidence, sample_size, confidence, rationale, status)
+      VALUES ('add_edge', 0.8, 500, 0.9, v_marker, 'auto_applied');
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: a structural graph change applied without human review';
+  END IF;
+  RAISE NOTICE 'PASS  structural graph changes require a human';
+
+  -- ── 19. Bounded, reversible strength changes may auto-apply ───────────────
+  INSERT INTO graph_proposals (kind, evidence, sample_size, confidence, rationale, status)
+    VALUES ('strengthen_edge', 0.8, 500, 0.9, v_marker, 'auto_applied');
+  RAISE NOTICE 'PASS  strength adjustments may auto-apply';
+
+  -- ── 20. The graph change log is append-only ───────────────────────────────
+  v_caught := FALSE;
+  BEGIN
+    DELETE FROM graph_proposals WHERE rationale = v_marker;
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: the graph proposal log permitted a DELETE';
+  END IF;
+  RAISE NOTICE 'PASS  graph proposal log is append-only';
+
+  -- ── 21. Grace days are capped and never unbounded ─────────────────────────
+  v_caught := FALSE;
+  BEGIN
+    INSERT INTO learner_streaks (user_id, current_days, best_days, grace_days_available)
+      VALUES (v_user, 5, 10, 99);
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: grace days were uncapped';
+  END IF;
+  RAISE NOTICE 'PASS  grace days are capped';
+
+  -- ── 22. A current streak cannot exceed the best ever ──────────────────────
+  v_caught := FALSE;
+  BEGIN
+    INSERT INTO learner_streaks (user_id, current_days, best_days)
+      VALUES (v_user, 50, 10);
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: current streak exceeded best streak';
+  END IF;
+  RAISE NOTICE 'PASS  current streak cannot exceed best';
+
+  -- ── 23. A discussion post cannot be empty ─────────────────────────────────
+  v_caught := FALSE;
+  BEGIN
+    INSERT INTO discussions (concept_id, author_id, body)
+      VALUES (v_concept, v_user, '   ');
+  EXCEPTION WHEN OTHERS THEN
+    v_caught := TRUE;
+  END;
+  IF NOT v_caught THEN
+    RAISE EXCEPTION 'FAIL: an empty discussion post was accepted';
+  END IF;
+  RAISE NOTICE 'PASS  discussion posts must have content';
+
+  RAISE NOTICE '';
+  RAISE NOTICE 'ALL V2 INVARIANTS HOLD';
 END;
 $$;

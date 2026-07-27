@@ -236,6 +236,14 @@ export interface ExplanationsTable {
   value_added_se: number | null;
   va_sample_size: Generated<number>;
   va_computed_at: Timestamp | null;
+  content_kind: Generated<ContentKind>;
+  structured_body: unknown | null;
+  element_interactivity: number | null;
+  scaffold_levels: Generated<string[]>;
+  parent_explanation_id: string | null;
+  provenance: Generated<ContentProvenance>;
+  quarantine: Generated<QuarantineState>;
+  generator_ref: string | null;
   created_at: CreatedAt;
   updated_at: Timestamp;
 }
@@ -273,6 +281,11 @@ export interface ItemsTable {
   status: Generated<ContentStatus>;
   retired_reason: string | null;
   embedding: string | null;
+  provenance: Generated<ContentProvenance>;
+  quarantine: Generated<QuarantineState>;
+  probation_responses: Generated<number>;
+  generator_ref: string | null;
+  generated_for_user: string | null;
   created_at: CreatedAt;
   updated_at: Timestamp;
 }
@@ -540,6 +553,164 @@ export interface AuditLogTable {
   created_at: CreatedAt;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// v2: creation economy, generation provenance, learner models, living graph
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type ContentKind =
+  | 'video'
+  | 'text'
+  | 'diagram'
+  | 'audio'
+  | 'interactive'
+  | 'worked_example'
+  | 'analogy'
+  | 'mnemonic'
+  | 'counter_example'
+  | 'simulation'
+  | 'discussion';
+
+export type ContentProvenance =
+  | 'human_authored'
+  | 'official_source'
+  | 'ai_generated'
+  | 'ai_assisted_human_reviewed'
+  | 'ai_generated_validated';
+
+export type QuarantineState = 'quarantined' | 'probationary' | 'validated' | 'rejected';
+
+export type GraphProposalKind =
+  | 'strengthen_edge'
+  | 'weaken_edge'
+  | 'add_edge'
+  | 'remove_edge'
+  | 'split_concept'
+  | 'merge_concepts';
+
+export type GraphProposalStatus =
+  'proposed' | 'auto_applied' | 'approved' | 'rejected' | 'reverted';
+
+export interface WorkedExampleStepsTable {
+  id: Generated<string>;
+  explanation_id: string;
+  step_index: number;
+  statement: string;
+  justification: string;
+}
+
+export interface DiscussionsTable {
+  id: Generated<string>;
+  concept_id: string;
+  explanation_id: string | null;
+  item_id: string | null;
+  parent_id: string | null;
+  author_id: string;
+  body: string;
+  kind: Generated<string>;
+  upvotes: Generated<number>;
+  downvotes: Generated<number>;
+  helpfulness: number | null;
+  status: Generated<string>;
+  created_at: CreatedAt;
+  edited_at: Timestamp | null;
+}
+
+export interface GeneratorRegistryTable {
+  generator_ref: string;
+  model_id: string;
+  prompt_version: string;
+  items_generated: Generated<number>;
+  items_validated: Generated<number>;
+  items_rejected: Generated<number>;
+  miskey_count: Generated<number>;
+  suspended_at: Timestamp | null;
+  suspension_reason: string | null;
+  created_at: CreatedAt;
+}
+
+export interface TopicRequestsTable {
+  id: Generated<string>;
+  user_id: string;
+  raw_query: string;
+  resolution: string;
+  routed_to_concept: string | null;
+  created_concept: string | null;
+  similarity: number | null;
+  created_at: CreatedAt;
+}
+
+/**
+ * The learner model.
+ *
+ * Note what is ABSENT: there is no learning-style column, and there never will
+ * be. The meshing hypothesis is a neuromyth. Every field here records something
+ * the learner DID, not something they believe about themselves.
+ */
+export interface LearnerModelsTable {
+  user_id: string;
+  seconds_per_item: Generated<number>;
+  sustainable_session_items: Generated<number>;
+  productive_hours_utc: Generated<number[]>;
+  calibration_bias: Generated<number>;
+  calibration_resolution: number | null;
+  self_direction_trust: Generated<number>;
+  learning_rate: Generated<number>;
+  frustration_tolerance: Generated<number>;
+  need_autonomy: number | null;
+  need_competence: number | null;
+  need_relatedness: number | null;
+  observation_count: Generated<number>;
+  updated_at: Timestamp;
+}
+
+export interface LearnerFormatEvidenceTable {
+  user_id: string;
+  content_kind: ContentKind;
+  times_offered: Generated<number>;
+  times_chosen: Generated<number>;
+  observed_gain: number | null;
+  updated_at: Timestamp;
+}
+
+/** Append-only: a DELETE is rejected by trigger. */
+export interface GraphProposalsTable {
+  id: Generated<string>;
+  kind: GraphProposalKind;
+  from_concept: string | null;
+  to_concept: string | null;
+  current_strength: number | null;
+  proposed_strength: number | null;
+  evidence: ColumnType<number, number, never>;
+  sample_size: ColumnType<number, number, never>;
+  confidence: ColumnType<number, number, never>;
+  rationale: ColumnType<string, string, never>;
+  status: Generated<GraphProposalStatus>;
+  decided_by: string | null;
+  decided_at: Timestamp | null;
+  reverted_at: Timestamp | null;
+  revert_reason: string | null;
+  created_at: CreatedAt;
+}
+
+export interface EngagementEventsTable {
+  id: Generated<string>;
+  user_id: string;
+  session_id: string | null;
+  kind: string;
+  concept_id: string | null;
+  metadata: Generated<unknown>;
+  created_at: CreatedAt;
+}
+
+export interface LearnerStreaksTable {
+  user_id: string;
+  current_days: Generated<number>;
+  best_days: Generated<number>;
+  grace_days_available: Generated<number>;
+  last_qualifying_date: Date | null;
+  updated_at: Timestamp;
+}
+
 export interface Database {
   users: UsersTable;
   concepts: ConceptsTable;
@@ -573,4 +744,15 @@ export interface Database {
   votes: VotesTable;
   institution_seats: InstitutionSeatsTable;
   audit_log: AuditLogTable;
+
+  // v2
+  worked_example_steps: WorkedExampleStepsTable;
+  discussions: DiscussionsTable;
+  generator_registry: GeneratorRegistryTable;
+  topic_requests: TopicRequestsTable;
+  learner_models: LearnerModelsTable;
+  learner_format_evidence: LearnerFormatEvidenceTable;
+  graph_proposals: GraphProposalsTable;
+  engagement_events: EngagementEventsTable;
+  learner_streaks: LearnerStreaksTable;
 }

@@ -25,3 +25,12 @@ export * from './integrity/index.js';
 export * from './creator/index.js';
 export * from './credential/index.js';
 export * from './accreditation/index.js';
+
+// ── v2: learning-science layer ──
+// Each module maps to a row in docs/learning-science/README.md, which records
+// the effect size and — critically — the moderators that bound it.
+export * from './pedagogy/index.js';
+export * from './motivation/index.js';
+export * from './personalization/index.js';
+export * from './graph-evolution/index.js';
+export * from './generation/index.js';
