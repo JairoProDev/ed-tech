@@ -9,9 +9,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { loadCurriculumDirectory, type CompileResult } from './compiler.js';
+import { curriculaDir, generatedDir } from './repo-root.js';
 
-const DEFAULT_DIR = resolve(process.cwd(), 'curricula');
-const DEFAULT_OUT = resolve(process.cwd(), 'packages/curriculum/generated');
+// Derived from this file's location, not from the working directory: these
+// scripts are run both from the repo root and from a package directory, and a
+// cwd-relative default silently resolves to a path that does not exist.
+const DEFAULT_DIR = curriculaDir();
+const DEFAULT_OUT = generatedDir();
 
 function printIssues(result: CompileResult): void {
   const errors = result.issues.filter((i) => i.severity === 'error');

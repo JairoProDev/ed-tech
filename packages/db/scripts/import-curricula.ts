@@ -12,7 +12,7 @@
  * where nobody is watching.
  */
 
-import { loadCurriculumDirectory } from '@diveredu/curriculum';
+import { loadCurriculumDirectory, curriculaDir } from '@diveredu/curriculum';
 import { resolve } from 'node:path';
 import pg from 'pg';
 import { Kysely, PostgresDialect } from 'kysely';
@@ -27,7 +27,9 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const dir = process.argv[2] ? resolve(process.argv[2]) : resolve(process.cwd(), 'curricula');
+  // NOT cwd-relative. `pnpm --filter @diveredu/db run import` runs with the
+  // working directory set to packages/db, where there is no curricula/.
+  const dir = process.argv[2] ? resolve(process.argv[2]) : curriculaDir();
 
   console.log(`validating curricula in ${dir}`);
   const result = await loadCurriculumDirectory(dir);
