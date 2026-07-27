@@ -48,16 +48,20 @@ produced by code in this repo and reproduced in CI.
 
 | Component                                                     | State                                          |
 | ------------------------------------------------------------- | ---------------------------------------------- |
-| `@diveredu/domain` — the learning engine                      | 284 tests, 90% statement coverage              |
-| `@diveredu/contracts` — API contracts, answer-key containment | 15 tests                                       |
-| `@diveredu/db` — schema, migrations, evidence ledger          | 16 invariants verified against real PostgreSQL |
+| `@diveredu/domain` — the learning engine                      | 404 tests, 92% statement coverage              |
+| `@diveredu/contracts` — API contracts, answer-key containment | 32 tests                                       |
+| `@diveredu/db` — schema, migrations, evidence ledger          | 23 invariants verified against real PostgreSQL |
 | `@diveredu/curriculum` — YAML curricula and linter            | 15 tests, 3 curricula, 135 concepts            |
+| `@diveredu/web` — the API and product surfaces                | 10 routes, 22 tests                            |
+| `diveredu-analytics` — batch psychometrics (Python)           | 53 tests, 97% coverage, mypy strict            |
 | Predictive validity harness                                   | Runs in CI, blocks merge on regression         |
+| v1-vs-v2 engine comparison                                    | Runs in CI, reports per-population effect      |
 
 ```bash
 pnpm install
 pnpm run verify              # typecheck, lint, all unit tests
 pnpm run eval                # predictive validity simulation
+pnpm run compare             # v1 vs v2 learning-science engine
 pnpm run curriculum:report   # remote deliverability analysis
 ```
 
@@ -69,6 +73,32 @@ pnpm run db:migrate
 pnpm run db:import
 psql "$DATABASE_URL" -f packages/db/scripts/verify-invariants.sql
 ```
+
+The batch psychometrics service is a separate runtime, because IRT calibration
+holds an `n_examinees × n_items` matrix in memory for minutes and has no
+business inside a request path:
+
+```bash
+cd apps/analytics
+python -m venv .venv && .venv/bin/pip install -e '.[dev]'
+.venv/bin/pytest tests
+```
+
+### The API
+
+| Route                          | What it does                                                        |
+| ------------------------------ | ------------------------------------------------------------------- |
+| `POST /api/v1/sessions`        | Starts a session, returns the whole queue for offline use           |
+| `POST /api/v1/responses`       | Records one graded response; the write everything else rests on     |
+| `POST /api/v1/topics`          | "Teach me X" — routes, generates, or declines, and logs the demand  |
+| `POST /api/v1/contributions`   | Any of eleven content kinds, through one quarantine-aware write     |
+| `GET  /api/v1/contributions`   | A creator's work and its measured causal value-added                |
+| `GET  /api/v1/discussions`     | A concept's thread, ranked by measured helpfulness before votes     |
+| `POST /api/v1/discussions`     | Ask, answer, correct, or add an insight                             |
+| `GET  /api/v1/learner-model`   | What we measured about how this person learns — and what we did not |
+| `GET  /api/v1/graph/proposals` | The review queue for changes to the concept graph                   |
+| `POST /api/v1/graph/decisions` | Approve, reject, or revert one, with the actor recorded             |
+| `GET  /api/v1/demand`          | What learners asked for and did not get. The roadmap.               |
 
 ---
 
@@ -236,13 +266,15 @@ system we are replacing. **The curriculum linter rejects it as an error.**
 
 ## What is deliberately not built
 
-| Not building                                | Why                                                                                    |
-| ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Course marketplace                          | Coursera+Udemy has 290M users and is shrinking. That business is over.                 |
-| A chatbot that gives answers                | The Chegg model. Lost $14B. Evidence says unrestricted AI _harms_ unassisted learning. |
-| Live classes                                | Does not scale, not asynchronous, contradicts the entire product thesis.               |
-| Certificates without integrity verification | A forgeable certificate destroys the whole asset.                                      |
-| Content production at scale                 | Duolingo ships 20,500 course units a quarter with AI. Do not compete on supply.        |
+| Not building                                 | Why                                                                                                                                                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Course marketplace                           | Coursera+Udemy has 290M users and is shrinking. That business is over.                                                                                                                                                          |
+| A chatbot that gives answers                 | The Chegg model. Lost $14B. Evidence says unrestricted AI _harms_ unassisted learning.                                                                                                                                          |
+| Live classes                                 | Does not scale, not asynchronous, contradicts the entire product thesis.                                                                                                                                                        |
+| Certificates without integrity verification  | A forgeable certificate destroys the whole asset.                                                                                                                                                                               |
+| Content production at scale                  | Duolingo ships 20,500 course units a quarter with AI. Do not compete on supply.                                                                                                                                                 |
+| Learning-style matching                      | The meshing hypothesis fails every controlled test. `assertNotStyleBased` enforces it.                                                                                                                                          |
+| Points, streaks and leaderboards as the loop | Overjustification. Extrinsic rewards for something already interesting reduce the interest. Streaks exist, require real work to extend, accrue grace days that are never purchasable, and de-emphasise themselves past 60 days. |
 
 ---
 
