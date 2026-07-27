@@ -1,0 +1,801 @@
+﻿EXCELENTE. Ahora sí estamos hablando. Pasaste de "la startup más grande del mundo" a un nicho específico, grande y validable. Esto es pensamiento de founder real.
+Voy a mapear TODO lo que necesitas. Esto será largo pero completo.
+________________
+
+
+DIVEREDU: ARQUITECTURA COMPLETA
+I. VALIDACIÓN DEL PROBLEMA
+Las Preguntas Fundamentales que Debes Responder PRIMERO:
+Sobre el mercado:
+1. ¿Cuántos estudiantes rinden examen UNSAAC cada año en Cusco?
+2. ¿Cuánto pagan actualmente por academias preU? (rango S/X - S/Y por mes)
+3. ¿Cuántos meses estudian antes del examen? (define tu window de oportunidad)
+4. ¿Cuál es la tasa de ingreso promedio? (para medir tu impacto)
+5. ¿Qué % estudian en academias vs estudian solos vs con profes particulares?
+Sobre el comportamiento:
+1. ¿Los estudiantes preU ya usan YouTube/apps para estudiar? ¿Cuáles?
+2. ¿Qué es lo que MÁS odian de las academias actuales?
+3. ¿Qué es lo que MÁS valoran de las academias? (esto te dice qué NO eliminar)
+4. ¿Estudian solos o en grupo? (define si necesitas features sociales desde MVP)
+5. ¿Tienen smartphone + datos? (crítico para tu distribución)
+Sobre willingness to pay:
+1. ¿Pagarían S/30/mes por una app vs S/200/mes por academia?
+2. ¿Qué features justificarían ese pago para ellos?
+3. ¿Los padres deciden la compra o los estudiantes?
+4. ¿Preferirían pago único (S/300 hasta el examen) o mensual?
+ACCIÓN INMEDIATA: Antes de escribir 1 línea de código, entrevista a 20 estudiantes preU esta semana. Usa este script:
+"Hola, estoy creando una app para preparación preuniversitaria. ¿Tienes 10 minutos? Te regalo S/10 Yape por tu tiempo."
+________________
+
+
+II. MODELO DE NEGOCIO - OPCIONES Y DECISIONES
+Opción A: B2C Freemium (tu propuesta inicial)
+Revenue Streams:
+1. Gratis:
+
+   * Videos de teoría básicos
+   * 10 preguntas de práctica por día
+   * Monetizado con Publicadis (ads)
+   2. Premium S/39/mes:
+
+      * Preguntas ilimitadas
+      * Spaced repetition personalizado
+      * Simulacros completos semanales
+      * Sin ads
+      * Analytics de progreso
+      * Rutas adaptativas
+      3. Premium+ S/79/mes:
+
+         * Todo lo anterior +
+         * Comunidad privada
+         * Q&A semanal con profesores top
+         * Garantía: "Si no ingresas, te devolvemos el dinero"
+Pros: Escala rápido, viral, bajo CAC Contras: Conversión freemium es ~2-5%, necesitas volumen
+Opción B: B2B a Academias/Colegios
+Propuesta: "Diveredu para Instituciones" a S/30/estudiante/mes
+Pitch a academias:
+         * "Complementa tus clases presenciales con nuestra plataforma"
+         * Analytics para profesores (quién va mal, en qué temas)
+         * Reduce costos operativos (no necesitas imprimir simulacros)
+         * Mejora tus tasas de ingreso (tu mejor marketing)
+Pros: Ticket más grande, venta B2B es predecible Contras: Ciclo de venta lento, necesitas credibilidad primero
+Opción C: Híbrido (MI RECOMENDACIÓN)
+Fase 1 (Mes 1-3): B2C para validar producto y generar casos de éxito Fase 2 (Mes 4-6): B2B con data de "X% de nuestros usuarios ingresaron"
+________________
+
+
+III. ARQUITECTURA DEL PRODUCTO
+A. Content Layer (Cómo funciona el contenido)
+Universidad (ej: UNSAAC)
+  ├─ Grupo A (Ingenierías)
+  │   ├─ Matemática
+  │   │   ├─ Tema 1: Álgebra Básica
+  │   │   │   ├─ Subtema 1.1: Ecuaciones Lineales
+  │   │   │   │   ├─ Video Teoría 1 (Profesor Juan, 8 min)
+  │   │   │   │   ├─ Video Teoría 2 (Profesora María, 12 min)
+  │   │   │   │   ├─ Video Teoría 3 (Profesor Carlos, 6 min)
+  │   │   │   │   └─ Ejercicios Gamificados (15 preguntas)
+  │   │   │   └─ Subtema 1.2: Ecuaciones Cuadráticas
+  │   │   └─ Tema 2: Geometría
+  │   ├─ Física
+  │   ├─ Química
+  │   ├─ Biología  
+  │   ├─ Lenguaje
+  │   └─ Historia
+  ├─ Grupo B (Sociales)
+  ├─ Grupo C (Biológicas)
+  └─ Grupo D (Salud)
+
+
+Database Schema Crítico:
+// Estructura de contenido
+{
+  university: "UNSAAC",
+  group: "A",
+  subject: "Matemática",
+  topic: "Álgebra Básica",
+  subtopic: "Ecuaciones Lineales",
+  videos: [
+    {
+      id: "vid_001",
+      creator_id: "prof_juan",
+      duration: 480, // segundos
+      views: 1250,
+      avg_rating: 4.7,
+      completion_rate: 0.82,
+      learning_effectiveness: 0.75 // % que aprueban quiz después
+    }
+  ],
+  exercises: [
+    {
+      id: "ex_001",
+      question: "Resuelve: 2x + 5 = 13",
+      options: ["x=4", "x=6", "x=8", "x=9"],
+      correct: 0,
+      difficulty: "easy",
+      concept_tags: ["ecuaciones_lineales", "operaciones_básicas"]
+    }
+  ]
+}
+
+
+B. Learning Science Engine
+1. Sistema de Spaced Repetition (como Anki)
+# Algoritmo simplificado
+def next_review_date(card, response_quality):
+    if response_quality == "again":  # No sabía
+        card.interval = 1  # Revisar mañana
+    elif response_quality == "hard":
+        card.interval = card.interval * 1.2
+    elif response_quality == "good":
+        card.interval = card.interval * 2.5
+    elif response_quality == "easy":
+        card.interval = card.interval * 3.0
+    
+    card.next_review = today + card.interval
+    return card
+
+
+2. Adaptive Learning Path
+El sistema decide qué mostrar basándose en:
+         * Nivel actual del estudiante (test inicial)
+         * Temas donde falla más
+         * Tiempo hasta el examen
+         * Velocidad de aprendizaje
+         * Preferencia de profesores (quién le funciona mejor)
+3. Gamificación (como Duolingo)
+// Sistema de puntos y logros
+{
+  daily_streak: 15, // días consecutivos
+  total_xp: 8450,
+  level: 12,
+  achievements: [
+    "first_perfect_quiz",
+    "7_day_streak",
+    "math_master_bronze"
+  ],
+  leaderboard_rank: 247, // de 15,000 estudiantes
+  study_goal: "30min/day"
+}
+
+
+C. Assessment & Certification System
+Niveles de Certificación (tu innovación):
+🥉 BRONCE - Nivel Básico
+  - Completó 60% del contenido
+  - Promedio 70% en quizzes
+  - 50 horas de estudio
+  
+🥈 PLATA - Nivel Intermedio  
+  - Completó 85% del contenido
+  - Promedio 85% en quizzes
+  - 100 horas de estudio
+  - Aprobó 3 simulacros completos
+  
+🥇 ORO - Nivel Avanzado
+  - Completó 100% del contenido
+  - Promedio 90%+ en quizzes
+  - 150+ horas de estudio
+  - Top 20% en simulacros
+  - Respondió correctamente preguntas difíciles
+  
+💎 DIAMANTE - Elite
+  - Todo lo anterior +
+  - Top 5% nacional
+  - Mentoría activa a otros estudiantes
+  - Contribuyó contenido (explicaciones)
+
+
+Certificado Dinámico:
+No es un PDF estático. Es un perfil público tipo LinkedIn:
+diveredu.com/certificado/jairo-saul
+
+
+Jairo Saul Quispe - UNSAAC Grupo A
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🏆 Certificación: ORO
+📊 Puntaje Global: 92/100
+⏱️ Horas de Estudio: 178
+📈 Ranking: Top 8% nacional
+
+
+DESGLOSE POR MATERIA:
+Matemática:     ████████░░ 85% (Plata)
+Física:         ██████████ 95% (Oro)
+Química:        █████████░ 88% (Oro)
+Biología:       ███████░░░ 78% (Bronce)
+Lenguaje:       ████████░░ 82% (Plata)
+Historia:       █████████░ 91% (Oro)
+
+
+SIMULACROS RENDIDOS: 12
+Mejor puntaje: 187/200
+Promedio: 168/200
+Percentil: 89%
+
+
+RECONOCIMIENTOS:
+✅ Streak de 45 días
+✅ Perfect Score en Física
+✅ Top Contributor (14 explicaciones)
+
+
+________________
+
+
+IV. CREATOR ECONOMY - CÓMO PAGAR A PROFESORES
+Sistema de Compensación Multicapa
+1. Base por Views (40% del pago)
+         * S/0.002 por minuto visto completo
+         * Ejemplo: Video de 10 min visto por 1,000 estudiantes = S/20
+2. Bonus por Efectividad (40% del pago)
+         * Medido por: % de estudiantes que aprueban quiz después de tu video
+         * 90%+ aprobación = 2x multiplicador
+         * 70-89% = 1.5x multiplicador
+         * 50-69% = 1x multiplicador
+         * <50% = 0.5x multiplicador
+3. Bonus por Ratings (20% del pago)
+         * Estudiantes califican cada video
+         * 4.5+ estrellas = bonus completo
+         * 4.0-4.4 = 75% bonus
+         * <4.0 = sin bonus
+Ejemplo Real:
+Profesor Juan sube video de "Ecuaciones Lineales" (10 min):
+         * 5,000 estudiantes lo ven completo
+         * 92% aprueban el quiz después (2x multiplicador)
+         * Rating promedio: 4.7 estrellas
+Cálculo:
+         1. Base: 5,000 × 10 min × S/0.002 = S/100
+         2. Efectividad: S/100 × 2.0 = S/200
+         3. Rating bonus: (S/100 + S/200) × 0.20 = S/60
+         4. Total: S/360 por ese video
+Si ese video se usa por 6 meses, puede generar S/2,000+
+Revenue Share:
+         * 70% para el creador
+         * 30% para Diveredu (operación + plataforma)
+________________
+
+
+V. MONETIZACIÓN DETALLADA
+A. Publicadis Integration
+Dónde mostrar ads (usuarios free):
+         1. ❌ NO entre video y quiz (rompe el flujo de aprendizaje)
+         2. ✅ SÍ antes de simulacros completos
+         3. ✅ SÍ en pantalla de resultados
+         4. ✅ SÍ en feed de comunidad
+         5. ✅ SÍ como "sponsored content" (videos de academias)
+Cómo NO matar la experiencia:
+         * Máximo 1 ad cada 30 minutos de uso
+         * Ads relevantes (academias, universidades, libros)
+         * Skip después de 5 segundos
+Revenue esperado:
+         * CPM en Perú: ~S/3-5
+         * Usuario free promedio: 60 min/día
+         * 2 ads/día × 30 días = 60 impresiones/mes
+         * Revenue por usuario: S/0.18-0.30/mes
+Con 10,000 usuarios free = S/1,800-3,000/mes
+B. Suscripciones Premium
+Pricing Psychology:
+PLAN GRATIS
+✅ Todos los videos
+✅ 10 preguntas/día
+❌ Sin spaced repetition
+❌ Solo 1 simulacro/mes
+⚠️ Con publicidad
+
+
+PLAN MENSUAL - S/39/mes
+✅ Todo ilimitado
+✅ Spaced repetition
+✅ Simulacros ilimitados
+✅ Sin ads
+✅ Analytics detallado
+
+
+PLAN HASTA EL EXAMEN - S/299
+(Si el examen es en 4 meses = S/74/mes)
+✅ Todo del mensual
+✅ Garantía de devolución*
+✅ Comunidad premium
+✅ Q&A con profes
+
+
+*Si rindes y no ingresas, devolvemos S/200
+
+
+Conversión esperada:
+         * 100,000 usuarios gratis
+         * 3% convierte a premium = 3,000
+         * Revenue: 3,000 × S/39 = S/117,000/mes
+C. B2B a Instituciones
+Pitch Deck para Academia PreU:
+"Academia XYZ tiene 500 estudiantes pagando S/250/mes. Nuestra plataforma cuesta S/30/estudiante/mes.
+Lo que obtienes:
+         1. Tus estudiantes practican 24/7 en casa
+         2. Tú ves analytics: quién va mal, en qué temas
+         3. Reduces costos de materiales impresos
+         4. Mejoras tu tasa de ingreso = mejor marketing
+ROI para ti:
+         * Si mejoras ingreso del 35% → 40%, atraes 50 estudiantes más
+         * 50 × S/250 × 6 meses = S/75,000 ingresos extra
+         * Costo Diveredu: 500 × S/30 × 6 = S/90,000
+         * Pero ese costo se recupera con solo 60 estudiantes nuevos"
+Pricing B2B:
+         * 1-100 estudiantes: S/35/estudiante/mes
+         * 101-500: S/30/estudiante/mes
+         * 501-1000: S/25/estudiante/mes
+         * 1000+: Negociación custom
+________________
+
+
+VI. MVP - QUÉ CONSTRUIR PRIMERO
+Fase 0: Validación Manual (Semana 1-2)
+NO construyas nada todavía. Haz esto:
+         1. Crea un "simulacro" en Google Forms
+
+            * 50 preguntas tipo examen UNSAAC
+            * Envíalo a grupos de WhatsApp de estudiantes preU
+            * Ofrece: "Responde y te mando las respuestas correctas + mini clase de tus errores"
+            2. Resultado esperado:
+
+               * Si 50+ estudiantes lo completan = hay interés
+               * Si te piden más simulacros = hay disposición a pagar
+               * Si nadie lo hace = tu problema no es real
+               3. Graba 5 videos cortos (5-8 min cada uno)
+
+                  * Los 5 temas donde más fallaron en el simulacro
+                  * Súbelos a YouTube
+                  * Crea Landing Page: "Simulacros gratis + clases de refuerzo S/29/mes"
+                  4. Meta: 10 estudiantes pagando S/29/mes en 2 semanas
+
+                     * Si lo logras = construye el MVP
+                     * Si no = ajusta propuesta o nicho
+Fase 1: MVP Real (Mes 1-3)
+Features MÍNIMOS:
+✅ Registro/Login:
+                     * Email + contraseña
+                     * Google sign-in
+                     * Selecciona: Universidad, Grupo, Fecha de examen
+✅ Onboarding:
+                     * Test de nivel inicial (20 preguntas)
+                     * Define áreas débiles
+                     * Sugiere plan de estudio
+✅ Content Consumption:
+                     * Videos embebidos (YouTube/Vimeo al inicio)
+                     * Tracking de "visto completo"
+                     * Quiz después de cada video (5-10 preguntas)
+                     * Feedback inmediato
+✅ Practice Mode:
+                     * Banco de 500 preguntas (para empezar)
+                     * Por materia y tema
+                     * Sistema de respuesta con explicaciones
+                     * Track de progreso
+✅ Simulacros:
+                     * 1 simulacro completo por semana
+                     * 200 preguntas cronometradas
+                     * Resultados detallados
+✅ Gamificación Básica:
+                     * Puntos (XP)
+                     * Streak diario
+                     * Level-up
+                     * Leaderboard simple
+❌ NO incluir en MVP:
+                     * Spaced repetition (Fase 2)
+                     * Mobile app nativa (web responsive suficiente)
+                     * Comunidad/foros (Fase 2)
+                     * Múltiples profesores por tema (empieza con 1)
+                     * Certificaciones complejas (Fase 2)
+                     * Integración con Publicadis (Fase 2)
+Tech Stack para MVP:
+Frontend:
+- Next.js 14 (App Router)
+- Tailwind CSS
+- shadcn/ui components
+- React Query (data fetching)
+
+
+Backend:
+- Next.js API routes (para empezar)
+- PostgreSQL (Supabase hosted)
+- Prisma ORM
+
+
+Auth:
+- NextAuth.js
+
+
+Video:
+- Embed YouTube (gratis, después migrar a Mux/Vimeo)
+
+
+Payments:
+- Mercado Pago (Perú)
+- Stripe (internacional futuro)
+
+
+Hosting:
+- Vercel (frontend + API)
+- Supabase (DB + storage)
+
+
+Analytics:
+- PostHog (open source)
+
+
+Costo mensual MVP: ~$50-100
+________________
+
+
+VII. CONTENT STRATEGY - CÓMO CONSEGUIR CONTENIDO
+Opción A: Tú Creas el Contenido Inicial (RECOMENDADO para MVP)
+Plan de 30 días:
+Semana 1-2: Matemática
+                     * Graba 40 videos de 5-8 min (los 20 temas principales × 2 videos c/u)
+                     * No necesita producción perfecta: pizarra + celular + buena luz
+                     * Usa Canva para thumbnails consistentes
+Semana 3: Física y Química
+                     * 30 videos más
+Semana 4: Bio, Lenguaje, Historia
+                     * 30 videos más
+Total: 100 videos en 1 mes
+¿Imposible? No si delegas:
+                     * Contrata 2 estudiantes universitarios de UNSAAC (S/500 c/u)
+                     * Ellos graban bajo tu dirección
+                     * Tú editas y subes
+Opción B: Curación de Contenido Existente
+Usa YouTube como tu biblioteca inicial:
+                     1. Busca los mejores canales de PreU peruano
+                     2. Embebe sus videos (con permiso o fair use educativo)
+                     3. TÚ agregas valor: quizzes, estructura, seguimiento
+                     4. Después, creas tu propio contenido
+Ventaja: Lanzas en 2 semanas Desventaja: Dependes de contenido externo
+Opción C: Marketplace de Creadores (Fase 2)
+Una vez tengas tracción:
+Proceso de onboarding de profes:
+                     1. Aplicación:
+
+                        * Formulario: materia, experiencia, ejemplos de clases
+                        * Video demo de 5 min enseñando un tema
+                        2. Review:
+
+                           * Equipo Diveredu revisa calidad
+                           * Acepta o rechaza con feedback
+                           3. Onboarding:
+
+                              * Guía de estilo Diveredu
+                              * Template de clases
+                              * Acceso a plataforma de creators
+                              4. Revenue Share:
+
+                                 * 70/30 desde el primer view
+                                 * Pago mensual vía transferencia
+Cómo atraer creadores:
+                                 * Pitch: "Tienes 5,000 seguidores en YouTube ganando $0. Tráelos a Diveredu y gana S/500-2,000/mes"
+                                 * Incentivo inicial: Bonus de S/500 a primeros 10 creadores
+                                 * Gamificación: Leaderboard de creadores, insignias
+________________
+
+
+VIII. GO-TO-MARKET STRATEGY
+Mes 1: Guerrilla Marketing (S/500 budget)
+Tactic 1: WhatsApp Groups
+                                 * Infiltra 20 grupos de estudiantes preU
+                                 * Comparte simulacro gratuito
+                                 * Ofrece acceso early bird
+Tactic 2: Facebook Ads Hiperlocalizados
+                                 * Target: 16-19 años, viven en Cusco
+                                 * Intereses: "UNSAAC", "Academia Pre Universitaria"
+                                 * Creative: "Ingresé a la UNSAAC estudiando solo 30min/día. Te muestro cómo"
+                                 * Budget: S/15/día × 30 días = S/450
+                                 * Meta: 100 sign-ups gratis
+Tactic 3: Volantes en Academias
+                                 * Imprime 1,000 volantes (S/50)
+                                 * Reparte fuera de academias preU a la salida
+                                 * QR code directo a landing page
+Tactic 4: Alianzas con Influencers Locales
+                                 * Encuentra estudiante que recientemente ingresó a UNSAAC con buen puntaje
+                                 * Págale S/200 por testimonial en video
+                                 * Ese video es tu ad principal
+Mes 2-3: Content Marketing
+Estrategia de contenido:
+                                 1. Blog SEO:
+
+                                    * "Examen de admisión UNSAAC 2025: Guía completa"
+                                    * "20 ejercicios de matemática más frecuentes en UNSAAC"
+                                    * "Cómo estudiar física para el examen de admisión"
+                                    * Meta: 5,000 visitas/mes orgánico
+                                    2. YouTube Channel:
+
+                                       * Sube los mejores 20 videos gratis
+                                       * Cada video termina: "Más en diveredu.com"
+                                       * Meta: 500 subs en 3 meses
+                                       3. TikTok/Instagram Reels:
+
+                                          * Videos de 30-60 seg con tips rápidos
+                                          * "El error #1 que cometen en álgebra"
+                                          * "Truco para resolver este tipo de problema en 20 seg"
+                                          * Post 2-3 veces/semana
+Mes 4-6: Scaling Paid Ads
+Una vez validado el producto (retention >40%, conversión >2%):
+Facebook/Instagram Ads:
+                                          * Budget: S/50-100/día
+                                          * Funnel: Video testimonial → Landing page → Sign up
+                                          * Meta: 500 usuarios gratis/semana, 15 conversiones premium
+Google Ads:
+                                          * Keywords: "examen admisión unsaac", "academia pre universitaria cusco"
+                                          * Budget: S/30/día
+                                          * Meta: 100 clicks/semana, 10 conversiones
+Mes 7-12: Expansion Geográfica
+Roadmap:
+                                          1. Mes 1-3: Solo UNSAAC (Cusco)
+                                          2. Mes 4-6: + UNSA (Arequipa)
+                                          3. Mes 7-9: + UNMSM (Lima)
+                                          4. Mes 10-12: + PUCP, UNI (Lima)
+Por cada nueva ciudad:
+                                          * Contrata estudiante local como "embajador" (S/300/mes)
+                                          * Adapta contenido al formato de examen de esa U
+                                          * Replica estrategia de marketing
+________________
+
+
+IX. MÉTRICAS CLAVE (KPIs)
+Métricas de Producto:
+1. Engagement:
+                                          * DAU (Usuarios activos diarios)
+                                          * Tiempo promedio por sesión
+                                          * Streak promedio (días consecutivos)
+Target Año 1:
+                                          * DAU: 1,000
+                                          * Session time: 35 min/día
+                                          * Streak promedio: 12 días
+2. Learning Effectiveness:
+                                          * % mejora en simulacros (vs test inicial)
+                                          * % completación de rutas de estudio
+                                          * % aprobación en quizzes
+Target:
+                                          * 30%+ mejora en puntajes
+                                          * 60% completación
+                                          * 75% aprobación quizzes
+3. Conversión:
+                                          * Free → Premium: 3%
+                                          * Premium → Renovación: 70%
+                                          * Referrals: 0.3 por usuario (viral coefficient)
+Métricas de Negocio:
+MRR (Monthly Recurring Revenue):
+                                          * Mes 3: S/5,000
+                                          * Mes 6: S/30,000
+                                          * Mes 12: S/100,000
+CAC (Customer Acquisition Cost):
+                                          * Target: < S/40 por usuario premium
+                                          * LTV (Lifetime Value): S/150+ (4 meses retention)
+                                          * LTV:CAC ratio: 3.75:1 (saludable)
+Unit Economics:
+Usuario Premium promedio:
+- Paga: S/39/mes × 4 meses = S/156
+- CAC: S/40
+- Server costs: S/2
+- Payment processing (3%): S/5
+- Profit: S/156 - S/47 = S/109 por usuario
+
+
+________________
+
+
+X. ROADMAP TÉCNICO DETALLADO
+Sprint 1-2 (Semanas 1-2): Foundation
+Backend:
+✅ Setup Next.js project
+✅ Database schema design
+✅ Auth con NextAuth (email + Google)
+✅ API endpoints básicos:
+   - POST /api/auth/signup
+   - POST /api/auth/login
+   - GET /api/user/profile
+   - GET /api/content/subjects
+
+
+Frontend:
+✅ Landing page
+✅ Sign up / Login flows
+✅ Onboarding (selecciona U, grupo, fecha examen)
+✅ Dashboard principal
+✅ Responsive design (mobile-first)
+
+
+Features:
+✅ Test de nivel inicial (hardcoded 20 preguntas)
+✅ Resultados y recomendación de plan
+
+
+Sprint 3-4 (Semanas 3-4): Content & Learning
+Backend:
+✅ Content management:
+   - POST /api/content/upload (admin)
+   - GET /api/content/videos/{subject}/{topic}
+   - POST /api/progress/track
+   - GET /api/progress/user
+
+
+✅ Quiz engine:
+   - GET /api/quiz/generate
+   - POST /api/quiz/submit
+   - GET /api/quiz/results
+
+
+Frontend:
+✅ Video player page
+✅ Quiz interface
+✅ Progress tracking visual
+✅ Subject/topic navigation
+
+
+Features:
+✅ Watch tracking (marca como "visto" al 90%)
+✅ Quiz post-video con feedback inmediato
+✅ Progress bar por materia
+
+
+Sprint 5-6 (Semanas 5-6): Practice & Assessment
+Backend:
+✅ Practice mode:
+   - GET /api/practice/{subject}
+   - POST /api/practice/answer
+   - GET /api/practice/stats
+
+
+✅ Simulacros:
+   - GET /api/exam/generate
+   - POST /api/exam/submit
+   - GET /api/exam/results/{id}
+
+
+Frontend:
+✅ Practice interface (modo estudio)
+✅ Simulacro cronometrado
+✅ Results dashboard con analytics
+✅ Leaderboard
+
+
+Features:
+✅ Banco de 500 preguntas
+✅ 1 simulacro completo por semana (free)
+✅ Ilimitado para premium
+
+
+Sprint 7-8 (Semanas 7-8): Monetization & Polish
+Backend:
+✅ Payments integration:
+   - POST /api/payments/create-order
+   - POST /api/payments/webhook (Mercado Pago)
+   - GET /api/subscription/status
+
+
+✅ Admin panel:
+   - Content upload
+   - User management
+   - Analytics dashboard
+
+
+Frontend:
+✅ Pricing page
+✅ Checkout flow
+✅ Premium features gating
+✅ Profile/settings page
+
+
+Features:
+✅ Suscripción mensual (Mercado Pago)
+✅ Admin CMS básico
+✅ Email notifications (welcome, payment confirmed)
+
+
+Sprint 9-10 (Semanas 9-10): Launch & Iteration
+✅ Beta testing con 50 estudiantes
+✅ Bug fixes
+✅ Performance optimization
+✅ SEO básico
+✅ Analytics setup (PostHog)
+✅ Launch marketing materials
+
+
+________________
+
+
+XI. RIESGOS Y MITIGACIONES
+Riesgo 1: "No convierten de free a premium"
+Señales de alerta:
+                                          * Conversión <1% después de 1,000 usuarios
+                                          * Usuarios usan free pero no ven valor en premium
+Mitigación:
+                                          * A/B test diferentes paywalls
+                                          * Encuesta: "¿Qué feature te haría pagar?"
+                                          * Ofrece trial de 7 días premium gratis
+                                          * Reduce precio a S/29 si es necesario
+Riesgo 2: "No hay suficiente contenido de calidad"
+Señales:
+                                          * Quejas de que faltan temas
+                                          * Baja completación (<30%)
+                                          * Mal rating de videos
+Mitigación:
+                                          * Prioriza completitud sobre perfección
+                                          * Usa contenido curado + propio
+                                          * Acelera onboarding de creadores
+                                          * Co-crea con academias
+Riesgo 3: "Academias lo ven como competencia y nos bloquean"
+Señales:
+                                          * Nos prohíben hacer marketing fuera de sus locales
+                                          * Hablan mal de nosotros
+Mitigación:
+                                          * Posiciona como complemento, no reemplazo
+                                          * Ofrece licencias B2B atractivas
+                                          * Muestra data de mejora de resultados
+                                          * Alianza con 1-2 academias como pilots
+Riesgo 4: "Competidor con más funding nos copia"
+Señales:
+                                          * Platzi/Crehana lanza "PreU"
+                                          * Academia grande crea su app
+Mitigación:
+                                          * Ventaja de first mover: comunidad y contenido
+                                          * Doble down en local (Cusco) donde eres fuerte
+                                          * Superior execution en learning science
+                                          * Certificaciones únicas que toman tiempo construir
+Riesgo 5: "No aprueban el examen y piden devoluciones"
+Señales:
+                                          * 5% pide refund
+
+
+                                          * NPS negativo
+Mitigación:
+                                             * Garantía con condiciones claras:
+                                             * Solo si usaron app 80+ horas
+                                             * Solo si completaron 80%+ del contenido
+                                             * Solo plan "Hasta el examen"
+                                             * Tracking riguroso de uso
+                                             * Disclaimer: "Complemento, no garantía"
+________________
+
+
+XII. PREGUNTAS CRÍTICAS QUE DEBES RESPONDER ESTA SEMANA
+Antes de escribir código, responde esto:
+Sobre el problema:
+                                             1. ¿Hablaste con 10 estudiantes preU de Cusco? ¿Qué dijeron?
+                                             2. ¿Cuánto pagan actualmente por academias?
+                                             3. ¿Qué es lo que MÁS odian de las academias?
+                                             4. ¿Estudian en grupo o solos?
+                                             5. ¿Ya usan apps/YouTube para estudiar? ¿Cuáles?
+Sobre la solución:
+                                             6. ¿Por qué pagarían S/39/mes por tu app vs estudiar gratis en YouTube?
+                                             7. ¿Qué feature es el más importante para ellos?
+                                             8. ¿Preferirían pago mensual o único?
+                                             9. ¿Los padres deciden o ellos?
+                                             10. ¿Tienen smartphone + datos ilimitados?
+Sobre ti:
+                                             11. ¿Cuántas horas/día puedes dedicar a esto?
+                                             12. ¿Shantall trabajará contigo en esto? ¿Qué rol?
+                                             13. ¿Tienes presupuesto para contratar 1-2 personas? ¿Cuánto?
+                                             14. ¿Puedes grabar 100 videos en 30 días?
+                                             15. ¿Qué pasa con Buscadis/Publicadis mientras haces esto?
+________________
+
+
+MI PREGUNTA FINAL PARA TI
+Tienes 3 opciones:
+A) VALIDACIÓN RÁPIDA (2 semanas)
+                                             * Creas simulacro manual (Google Forms)
+                                             * 5 videos en YouTube
+                                             * Landing page simple
+                                             * Vendes acceso "early bird" S/29/mes
+                                             * Meta: 10 pagos = validado, construyes MVP
+B) MVP COMPLETO (10 semanas)
+                                             * Desarrollas plataforma completa
+                                             * Tú creas primeros 100 videos
+                                             * Lanzas con 500 preguntas
+                                             * Pagas S/500 en ads
+                                             * Meta: 100 usuarios gratis, 3 premium = ajustas
+C) HÍBRIDO (6 semanas)
+                                             * Semana 1-2: Validación manual
+                                             * Semana 3-6: MVP mínimo si validas
+                                             * Contenido curado + 30 videos propios
+                                             * Lanzas a pequeña escala
+¿Cuál eliges y por qué?
+Y la pregunta más importante: ¿Qué vas a hacer MAÑANA para avanzar esto?

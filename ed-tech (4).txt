@@ -1,0 +1,1016 @@
+﻿PERFECTO. Ahora estamos cocinando. Tienes:
+* Mercado validado (12-15K postulantes/año solo UNSAAC)
+* Willingness to pay demostrado (S/200/mes × 3 años = S/7,200 lifetime)
+* Visión clara: UNSAAC → 143 universidades Perú → Latam → Global → Todo conocimiento
+Y la pregunta clave sobre comunidad es donde está tu ventaja competitiva real.
+________________
+
+
+ESTRATEGIA DE COMUNIDAD & CONTENIDO GENERADO POR USUARIOS
+I. EL MODELO STACKOVERFLOW/WIKIPEDIA PARA EDUCACIÓN
+Tu insight es brillante: Los estudiantes ya tienen el contenido (fichas, exámenes, ejercicios). Solo necesitas:
+1. Sistema para digitalizarlo
+2. Incentivos para compartirlo
+3. Control de calidad
+4. Estructura para organizarlo
+El Flywheel de Contenido:
+Estudiante A sube pregunta difícil que le salió
+    ↓
+Estudiante B la responde con explicación
+    ↓
+5 estudiantes más upvotean esa explicación
+    ↓
+Sistema detecta: "Esta es la mejor explicación de este tema"
+    ↓
+Se vuelve contenido oficial en la ruta de aprendizaje
+    ↓
+Estudiante B gana XP, badges, sube en leaderboard
+    ↓
+Más estudiantes quieren contribuir para ganar XP
+    ↓
+Más contenido = más valor = más usuarios = más contenido
+
+
+Sistema de Contribución por Niveles:
+NIVEL 1: CONSUMER (todos empiezan aquí)
+* Solo consume contenido
+* Puede: ver videos, hacer quizzes, simulacros
+* Puede: votar (upvote/downvote) explicaciones de otros
+NIVEL 2: CONTRIBUTOR (desbloquea después de 50 horas estudio)
+* Puede: subir preguntas nuevas
+* Puede: responder preguntas de otros
+* Puede: sugerir correcciones a contenido existente
+* Gana: 10 XP por pregunta aprobada, 25 XP por explicación upvoteada
+NIVEL 3: CURATOR (top 10% de contributors)
+* Puede: aprobar/rechazar contribuciones de nivel 2
+* Puede: editar contenido oficial
+* Puede: crear "collections" (listas de ejercicios curados)
+* Gana: 50 XP por curación, acceso premium gratis
+NIVEL 4: CREATOR (invitación exclusiva)
+* Puede: subir videos educativos
+* Puede: crear rutas de aprendizaje completas
+* Revenue share: 70% de ingresos generados por su contenido
+* Badge especial: "Diveredu Creator" visible en perfil
+________________
+
+
+II. ARQUITECTURA DE CONTENIDO COLABORATIVO
+A. Sistema de Preguntas & Respuestas (Q&A)
+Feature: "Sube tu examen"
+Flow del usuario:
+
+
+1. Estudiante saca foto de su examen/ficha de academia
+   
+2. OCR automático (Google Vision API) extrae:
+   - Texto de la pregunta
+   - 5 alternativas
+   - Materia/tema detectado automáticamente
+
+
+3. Estudiante revisa y corrige lo que OCR detectó mal
+   
+4. Sistema pregunta: "¿Sabes la respuesta?"
+   - Si SÍ → marca respuesta correcta + sube explicación (opcional)
+   - Si NO → pregunta va a cola pública "Preguntas sin resolver"
+
+
+5. Otros estudiantes responden/explican
+
+
+6. Comunidad vota mejor explicación
+
+
+7. Pregunta aprobada → entra al banco de ejercicios oficial
+
+
+Gamificación del proceso:
+Subir pregunta nueva: +10 XP
+Dar respuesta correcta: +15 XP
+Explicación upvoteada 10 veces: +50 XP
+Tu pregunta usada en simulacro: +100 XP
+Llegar a 1,000 XP: Badge "Contributor Bronze"
+
+
+B. Sistema de Explicaciones Multimodales
+Para cada pregunta, múltiples formatos:
+Pregunta: "Resuelve: ∫(2x + 3)dx"
+
+
+Explicaciones disponibles:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📹 VIDEO (3 opciones)
+  ├─ Prof. Juan (8 min) ⭐4.8 👍 850
+  ├─ Estudiante María (5 min) ⭐4.9 👍 1,240  ← MÁS VOTADA
+  └─ Prof. Carlos (12 min) ⭐4.3 👍 320
+
+
+📝 TEXTO (5 opciones)
+  ├─ Explicación paso a paso (Jorge) 👍 640
+  ├─ Truco rápido (Ana) 👍 890  ← MÁS VOTADA
+  └─ Demostración formal (Luis) 👍 120
+
+
+🖼️ INFOGRAFÍA
+  └─ Diagrama visual (Sofía) 👍 450
+
+
+💬 DISCUSIÓN (24 comentarios)
+  └─ "Yo lo resuelvo así..." 
+
+
+Cómo funciona el voto:
+* Cada vez que resuelves una pregunta, sistema te muestra explicación
+* Al final: "¿Te sirvió esta explicación?" 👍👎
+* Si 👎: "¿Cuál fue el problema?" → feedback para mejorar
+* Si 👍: +1 voto a esa explicación, sube en ranking
+C. Sistema de Verificación de Calidad
+El problema: Estudiantes pueden subir contenido incorrecto
+La solución: Verificación multinivel
+FLUJO DE APROBACIÓN:
+
+
+Contenido nuevo (pregunta/explicación)
+    ↓
+Estado: "En revisión" (no visible públicamente)
+    ↓
+Necesita 3 aprobaciones de:
+  - 2 Curators (estudiantes nivel 3)
+  - 1 Admin/Profesor verificado
+    ↓
+Si aprobado: Estado "Verificado ✓"
+    ↓
+Si rechazado: Feedback al creador
+    ↓
+Creador puede editar y reenviar
+
+
+Incentivos para curadores:
+* Cada revisión correcta: +25 XP
+* Si rechazas contenido malo: +50 XP
+* Si apruebas algo que luego recibe 100+ upvotes: +100 XP bonus
+* Top curator del mes: Acceso premium gratis + mención en newsletter
+D. Collections & Playlists (como Spotify)
+Feature: "Crea tu playlist de estudio"
+Estudiante María crea:
+"🔥 Los 50 ejercicios MÁS DIFÍCILES de Álgebra que SÍ salen en el examen"
+
+
+Contenido:
+- 50 preguntas seleccionadas por ella
+- Ordenadas por dificultad
+- Con sus tips personales
+- Tiempo estimado: 3 horas
+
+
+Otros pueden:
+- Seguir esa playlist
+- Forkearla (crear su versión)
+- Comentar
+- Compartir
+
+
+María gana XP cada vez que alguien completa su playlist
+
+
+Collections oficiales de Diveredu:
+📚 "UNSAAC Ordinario 2025 - Preparación Completa"
+   ├─ Matemática: 200 ejercicios esenciales
+   ├─ Física: 150 problemas tipo examen
+   ├─ Química: 180 ejercicios + teoría
+   ├─ Biología: 160 preguntas más frecuentes
+   ├─ Lenguaje: 140 ejercicios + reglas
+   └─ Historia: 120 preguntas clave
+
+
+🎯 "Último Mes - Repaso Intensivo"
+   └─ Solo lo MÁS importante (400 preguntas)
+
+
+⚡ "Ejercicios Rápidos - 15 min/día"
+   └─ 20 preguntas diarias durante 60 días
+
+
+________________
+
+
+III. ARQUITECTURA TÉCNICA PARA ESCALAR SIN ESFUERZO
+A. Sistema de Templates por Universidad
+El problema: 143 universidades = 143 estructuras de examen diferentes
+La solución: Sistema de plantillas configurable
+// Configuración UNSAAC (JSON)
+{
+  "university_id": "unsaac",
+  "name": "Universidad Nacional de San Antonio Abad del Cusco",
+  "exam_structure": {
+    "total_questions": 200,
+    "time_minutes": 180,
+    "groups": [
+      {
+        "id": "group_a",
+        "name": "Ingenierías",
+        "subjects": [
+          {
+            "id": "math",
+            "name": "Matemática",
+            "questions": 40,
+            "topics": [
+              "Álgebra", "Geometría", "Trigonometría", 
+              "Aritmética", "Razonamiento Matemático"
+            ]
+          },
+          {
+            "id": "physics",
+            "name": "Física",
+            "questions": 30,
+            "topics": ["Mecánica", "Calor", "Ondas", "Electricidad"]
+          }
+          // ... más materias
+        ]
+      }
+      // ... más grupos
+    ]
+  },
+  "admission_modes": [
+    "ordinario", "primera_oportunidad", "cepre", "dirimencia"
+  ],
+  "scoring": {
+    "correct": 20,
+    "wrong": -1.125,
+    "blank": 0
+  }
+}
+
+
+Cómo agregar nueva universidad:
+1. Admin entra a panel
+2. "Agregar Universidad"
+3. Llena formulario:
+   * Nombre
+   * Logo
+   * Estructura de examen (wizard guiado)
+   * Sistema de puntaje
+4. Importa banco de preguntas inicial (opcional)
+5. Publica
+6. Estudiantes de esa U ya pueden usar la app
+Tiempo para agregar universidad: 30 minutos
+B. Sistema de Contenido Modular
+Concepto: Contenido como LEGO
+Unidad mínima: CONCEPTO
+  Ejemplo: "Ecuaciones lineales"
+  
+Concepto contiene:
+  ├─ Definición (texto)
+  ├─ Videos explicativos (múltiples)
+  ├─ Ejercicios (banco de preguntas)
+  ├─ Explicaciones (texto/video)
+  └─ Relaciones (conceptos prerequisitos y siguientes)
+
+
+Los conceptos son REUTILIZABLES:
+  - "Ecuaciones lineales" se usa en:
+    * UNSAAC - Grupo A - Matemática
+    * UNSA - Ingeniería - Álgebra
+    * UNMSM - Ciencias - Matemática I
+    * Colegio - 3ro Secundaria - Álgebra
+
+
+Ventaja: Creas contenido UNA VEZ, se usa en MÚLTIPLES contextos
+Base de datos de conceptos:
+{
+  "concept_id": "ecuaciones_lineales",
+  "name": "Ecuaciones Lineales",
+  "description": "Ecuaciones de primer grado con una incógnita",
+  "difficulty": "basic",
+  "prerequisites": ["operaciones_basicas", "despeje_de_variables"],
+  "related_concepts": ["ecuaciones_cuadraticas", "sistemas_ecuaciones"],
+  "content": {
+    "videos": ["vid_001", "vid_002", "vid_003"],
+    "exercises": ["ex_001", "ex_002", ...],
+    "definitions": "...",
+    "tips": "..."
+  },
+  "used_in": [
+    {"university": "unsaac", "group": "A", "subject": "math"},
+    {"university": "unsa", "group": "engineering", "subject": "algebra"},
+    {"school": "secondary", "grade": "3", "subject": "math"}
+  ]
+}
+
+
+C. Sistema de Rutas Adaptativas (AI-Powered)
+Cada estudiante tiene su ruta personalizada:
+def generate_learning_path(student):
+    """
+    Genera ruta personalizada basada en:
+    - Test inicial (fortalezas/debilidades)
+    - Tiempo hasta el examen
+    - Velocidad de aprendizaje
+    - Temas donde falla más
+    - Preferencias de profesores
+    """
+    
+    # 1. Evaluar nivel actual
+    strengths, weaknesses = analyze_initial_test(student)
+    
+    # 2. Calcular tiempo disponible
+    days_until_exam = (student.exam_date - today).days
+    study_hours_per_day = student.daily_goal  # ej: 2 horas/día
+    total_hours = days_until_exam * study_hours_per_day
+    
+    # 3. Priorizar temas
+    topics_to_cover = prioritize_topics(
+        weaknesses, 
+        exam_frequency,  # qué sale más en exámenes
+        available_hours=total_hours
+    )
+    
+    # 4. Asignar contenido
+    path = []
+    for topic in topics_to_cover:
+        # Selecciona mejor video para este estudiante
+        best_video = select_video(
+            topic, 
+            student.preferred_teachers,
+            student.learning_style  # visual, detallado, rápido, etc.
+        )
+        
+        # Selecciona ejercicios apropiados
+        exercises = select_exercises(
+            topic,
+            student.current_level,
+            quantity=calculate_practice_needed(student, topic)
+        )
+        
+        path.append({
+            "topic": topic,
+            "video": best_video,
+            "exercises": exercises,
+            "estimated_time": estimate_time(best_video, exercises)
+        })
+    
+    return path
+
+
+La ruta se ADAPTA constantemente:
+Si estudiante falla 3 veces seguidas en "Geometría":
+  → Sistema detecta: necesita más práctica
+  → Inserta: 10 ejercicios extra de geometría básica
+  → Recomienda: video alternativo (otro profesor)
+  → Ajusta: reduce tiempo en temas que ya domina
+
+
+Si estudiante acelera en "Física":
+  → Sistema detecta: va rápido
+  → Adelanta: temas avanzados antes de lo planeado
+  → Libera: tiempo para temas más difíciles
+
+
+________________
+
+
+IV. MONETIZACIÓN CON COMUNIDAD
+A. Modelo Freemium Optimizado para UGC
+GRATIS:
+* ✅ Consumir TODO el contenido de la comunidad
+* ✅ Subir preguntas (max 5/día)
+* ✅ Responder/explicar (ilimitado)
+* ✅ Votar (ilimitado)
+* ✅ 10 ejercicios de práctica/día
+* ✅ 1 simulacro/mes
+* ⚠️ CON publicidad (Publicadis)
+PREMIUM S/39/mes:
+* ✅ Todo lo gratis +
+* ✅ Subir preguntas ilimitadas
+* ✅ Práctica ilimitada
+* ✅ Simulacros ilimitados
+* ✅ Spaced repetition
+* ✅ Rutas adaptativas (AI)
+* ✅ Analytics detallado
+* ✅ Sin publicidad
+* ✅ Acceso a collections premium
+PREMIUM+ S/79/mes:
+* ✅ Todo Premium +
+* ✅ Mentorías grupales semanales (Q&A live)
+* ✅ Garantía de reembolso (si no ingresas)
+* ✅ Badge "Premium" en perfil
+* ✅ Comunidad exclusiva (Discord/WhatsApp)
+* ✅ Early access a nuevas features
+B. Revenue de Contenido Generado
+Sistema de recompensas para contributors:
+Opciones de pago para creators:
+
+
+1. XP → Acceso Premium
+   - 5,000 XP acumulados = 1 mes premium gratis
+   - Top contributor del mes = 3 meses premium
+
+
+2. XP → Dinero (para creators nivel 4)
+   - 1,000 XP = S/10
+   - Pago mensual vía Yape/transferencia
+   - Mínimo: S/50 para retirar
+
+
+3. Tipeos directos
+   - Estudiantes pueden dar "propina" a explicaciones útiles
+   - S/1, S/2, S/5, S/10
+   - 80% para creator, 20% para Diveredu
+
+
+4. Sponsored content
+   - Academias/profes pagan S/50 para destacar su contenido
+   - Marcado claramente como "Patrocinado"
+
+
+C. B2B potenciado por comunidad
+Propuesta a academias:
+"Tus 500 estudiantes YA están creando contenido en Diveredu. ¿Por qué no aprovecharlo?"
+Licencia Institucional S/25/estudiante/mes incluye:
+1. Dashboard para profesores:
+   * Ver qué temas dominan/fallan sus estudiantes
+   * Analytics en tiempo real
+   * Banco de preguntas de la comunidad
+2. White-label parcial:
+   * Logo de la academia en la app
+   * "Powered by Diveredu"
+3. Contenido exclusivo:
+   * Academia puede subir su material exclusivo
+   * Solo visible para sus estudiantes
+4. Competencias internas:
+   * Leaderboards por salón
+   * Simulacros grupales
+   * Gamificación institucional
+________________
+
+
+V. ROADMAP DE EXPANSIÓN SIN ESFUERZO
+FASE 1: UNSAAC Domination (Mes 1-6)
+Objetivo: 2,000 usuarios activos, 5% premium (100 pagando)
+Acciones:
+* Contenido inicial: 100 videos + 500 preguntas (tú y 2 colaboradores)
+* Marketing: guerrilla + Facebook ads locales
+* Comunidad: primeros 500 usuarios suben 2,000 preguntas más
+* B2B: cierra 2 academias pilot (200 estudiantes c/u)
+Revenue Mes 6: S/30,000/mes
+* 100 premium × S/39 = S/3,900
+* 400 B2B × S/25 = S/10,000
+* Publicadis (2,000 free users) = S/6,000
+* Creadores/contributors: -S/5,000
+* Net: S/14,900/mes
+FASE 2: Perú Expansion (Mes 7-12)
+Objetivo: 15 universidades, 10,000 usuarios, 500 premium
+Cómo escalar SIN crear todo el contenido:
+Estrategia de lanzamiento por universidad:
+
+
+1. Selecciona siguiente U (ej: UNSA Arequipa)
+   
+2. Recluta "Embajador Diveredu" local:
+   - Estudiante que YA ingresó a UNSA
+   - Le pagas S/500/mes
+   - Su trabajo:
+     * Reclutar primeros 100 usuarios
+     * Subir 50 preguntas iniciales
+     * Hacer marketing local
+     * Moderar comunidad de esa U
+
+
+3. Clonas estructura de examen UNSAAC:
+   - Ajustas temas según UNSA
+   - Reutilizas contenido modular existente
+   - Nuevos conceptos = comunidad los llena
+
+
+4. Soft launch (1 mes):
+   - Solo usuarios early bird
+   - Gratis para primeros 100
+   - Objetivo: banco de 500 preguntas crowdsourced
+
+
+5. Full launch:
+   - Ya tienes contenido básico
+   - Comunidad activa
+   - Campaña de ads locales
+
+
+Timeline:
+* Mes 7-8: UNSA (Arequipa)
+* Mes 9: UNMSM (Lima)
+* Mes 10: PUCP (Lima)
+* Mes 11: UNI (Lima)
+* Mes 12: 10 universidades regionales
+Revenue Mes 12: S/150,000/mes
+* 500 premium × S/39 = S/19,500
+* 2,000 B2B × S/25 = S/50,000
+* Publicadis (10K free) = S/30,000
+* Creadores: -S/15,000
+* Net: S/84,500/mes = ~$1M ARR
+FASE 3: Product Expansion (Año 2)
+Ya tienes la plataforma + comunidad. Expandes a:
+1. Colegios (secundaria completa)
+* Mismo modelo, diferente temario
+* 4to y 5to secundaria se preparan para PreU
+* Revenue adicional: S/100,000/mes
+2. Carreras universitarias
+* Estudiantes suben apuntes, exámenes, trabajos
+* Monetización: B2B con universidades
+* Revenue adicional: S/200,000/mes
+3. Certificaciones/Cursos técnicos
+* Contabilidad, programación, marketing, etc.
+* Modelo creator economy puro
+* Revenue adicional: S/50,000/mes
+4. Otros países Latam
+* Colombia, Chile, México, Argentina
+* Mismo playbook de expansión
+* Revenue: 3x (3 países = S/250,000/mes cada uno)
+Revenue Año 2: S/800,000/mes = ~$10M ARR
+FASE 4: Global Domination (Año 3+)
+Diveredu se convierte en:
+"GitHub de la educación"
+* Cualquiera puede crear/consumir conocimiento
+* Estructura modular y reutilizable
+* Verificación comunitaria
+* Monetización justa para creadores
+* Certificaciones prestigiosas
+Mercados:
+* Latam: $50B TAM
+* USA/Europa: $200B TAM
+* Asia: $300B TAM
+* África: $30B TAM
+________________
+
+
+VI. ARQUITECTURA DE DATOS PARA COMUNIDAD
+Schema de Base de Datos (PostgreSQL)
+-- USERS
+CREATE TABLE users (
+  id UUID PRIMARY KEY,
+  email VARCHAR UNIQUE,
+  name VARCHAR,
+  university_id VARCHAR,
+  group_id VARCHAR,
+  exam_date DATE,
+  daily_goal INT, -- minutos/día
+  xp_total INT DEFAULT 0,
+  level INT DEFAULT 1,
+  streak_days INT DEFAULT 0,
+  role ENUM('student', 'contributor', 'curator', 'creator', 'admin'),
+  premium_until DATE,
+  created_at TIMESTAMP
+);
+
+
+-- CONCEPTS (contenido modular)
+CREATE TABLE concepts (
+  id UUID PRIMARY KEY,
+  slug VARCHAR UNIQUE,
+  name VARCHAR,
+  description TEXT,
+  difficulty ENUM('basic', 'intermediate', 'advanced'),
+  created_at TIMESTAMP
+);
+
+
+-- PREREQUISITES (relaciones entre conceptos)
+CREATE TABLE concept_prerequisites (
+  concept_id UUID REFERENCES concepts(id),
+  prerequisite_id UUID REFERENCES concepts(id),
+  PRIMARY KEY (concept_id, prerequisite_id)
+);
+
+
+-- VIDEOS
+CREATE TABLE videos (
+  id UUID PRIMARY KEY,
+  concept_id UUID REFERENCES concepts(id),
+  creator_id UUID REFERENCES users(id),
+  title VARCHAR,
+  url VARCHAR,
+  duration INT, -- segundos
+  views INT DEFAULT 0,
+  avg_rating DECIMAL(3,2),
+  effectiveness_score DECIMAL(3,2), -- % que aprueban después
+  status ENUM('pending', 'approved', 'rejected'),
+  created_at TIMESTAMP
+);
+
+
+-- QUESTIONS (banco de preguntas)
+CREATE TABLE questions (
+  id UUID PRIMARY KEY,
+  concept_id UUID REFERENCES concepts(id),
+  creator_id UUID REFERENCES users(id),
+  question_text TEXT,
+  option_a TEXT,
+  option_b TEXT,
+  option_c TEXT,
+  option_d TEXT,
+  option_e TEXT,
+  correct_option CHAR(1),
+  difficulty ENUM('easy', 'medium', 'hard'),
+  times_answered INT DEFAULT 0,
+  times_correct INT DEFAULT 0,
+  status ENUM('pending', 'approved', 'rejected'),
+  created_at TIMESTAMP
+);
+
+
+-- EXPLANATIONS (explicaciones de respuestas)
+CREATE TABLE explanations (
+  id UUID PRIMARY KEY,
+  question_id UUID REFERENCES questions(id),
+  creator_id UUID REFERENCES users(id),
+  explanation_type ENUM('text', 'video', 'image'),
+  content TEXT, -- texto o URL
+  upvotes INT DEFAULT 0,
+  downvotes INT DEFAULT 0,
+  status ENUM('pending', 'approved', 'rejected'),
+  created_at TIMESTAMP
+);
+
+
+-- COLLECTIONS (playlists de estudio)
+CREATE TABLE collections (
+  id UUID PRIMARY KEY,
+  creator_id UUID REFERENCES users(id),
+  title VARCHAR,
+  description TEXT,
+  is_public BOOLEAN DEFAULT true,
+  followers INT DEFAULT 0,
+  created_at TIMESTAMP
+);
+
+
+-- COLLECTION_ITEMS
+CREATE TABLE collection_items (
+  collection_id UUID REFERENCES collections(id),
+  item_type ENUM('question', 'video', 'concept'),
+  item_id UUID,
+  order_index INT,
+  PRIMARY KEY (collection_id, item_id)
+);
+
+
+-- USER_PROGRESS
+CREATE TABLE user_progress (
+  user_id UUID REFERENCES users(id),
+  concept_id UUID REFERENCES concepts(id),
+  mastery_level DECIMAL(3,2), -- 0.00 a 1.00
+  last_practiced DATE,
+  next_review DATE, -- spaced repetition
+  times_practiced INT DEFAULT 0,
+  PRIMARY KEY (user_id, concept_id)
+);
+
+
+-- ACTIVITY_LOG (para analytics y XP)
+CREATE TABLE activity_log (
+  id UUID PRIMARY KEY,
+  user_id UUID REFERENCES users(id),
+  activity_type VARCHAR, -- 'video_watched', 'question_answered', 'explanation_created', etc.
+  item_id UUID,
+  xp_earned INT DEFAULT 0,
+  metadata JSONB, -- datos adicionales
+  created_at TIMESTAMP
+);
+
+
+-- VOTES (sistema de votación)
+CREATE TABLE votes (
+  user_id UUID REFERENCES users(id),
+  item_type ENUM('video', 'explanation'),
+  item_id UUID,
+  vote_type ENUM('up', 'down'),
+  created_at TIMESTAMP,
+  PRIMARY KEY (user_id, item_type, item_id)
+);
+
+
+________________
+
+
+VII. FEATURES DE COMUNIDAD - DETALLE
+A. Sistema de Reputación (Stack Overflow style)
+// Cálculo de reputación
+const REPUTATION_ACTIONS = {
+  question_upvoted: 5,
+  answer_upvoted: 10,
+  answer_accepted: 15,
+  question_answered: 2,
+  helpful_flag: 1,
+  
+  question_downvoted: -2,
+  answer_downvoted: -2,
+  spam_flagged: -100,
+  
+  // Milestones
+  first_question: 10,
+  first_answer: 10,
+  100_upvotes: 50,
+  helpful_user_badge: 100
+};
+
+
+// Niveles de privilegios
+const PRIVILEGES = {
+  1: ['ask_question', 'answer_question'],
+  50: ['vote_up'],
+  100: ['vote_down', 'comment'],
+  250: ['flag_content'],
+  500: ['edit_others_posts'],
+  1000: ['review_content', 'curator_access'],
+  5000: ['creator_access', 'revenue_share'],
+  10000: ['moderator_tools']
+};
+
+
+B. Moderación Comunitaria
+Sistema de flags/reportes:
+Usuario puede reportar contenido por:
+  ├─ Incorrecto (respuesta equivocada)
+  ├─ Spam
+  ├─ Inapropiado
+  ├─ Duplicado
+  └─ Off-topic
+
+
+Proceso:
+  1. 3 usuarios reportan → va a cola de moderación
+  2. Curators revisan (necesitan 2 aprobaciones)
+  3. Si confirmado: contenido removido + penalización a creador
+  4. Si falsa alarma: penalización a quienes reportaron mal
+
+
+C. Gamificación Avanzada
+Sistema de Badges:
+const BADGES = {
+  // Contribución
+  first_question: {
+    name: "Primer Paso",
+    description: "Subiste tu primera pregunta",
+    xp: 10
+  },
+  100_questions: {
+    name: "Banco de Preguntas",
+    description: "Has subido 100 preguntas aprobadas",
+    xp: 500
+  },
+  
+  // Calidad
+  helpful: {
+    name: "Explicador Útil",
+    description: "Tus explicaciones tienen 90%+ upvotes",
+    xp: 200
+  },
+  top_creator: {
+    name: "Creator Elite",
+    description: "Top 1% de creators por efectividad",
+    xp: 1000
+  },
+  
+  // Aprendizaje
+  streak_7: {
+    name: "Una Semana Fuerte",
+    description: "7 días consecutivos de estudio",
+    xp: 50
+  },
+  perfect_exam: {
+    name: "Puntaje Perfecto",
+    description: "200/200 en un simulacro",
+    xp: 500
+  },
+  
+  // Comunidad
+  mentor: {
+    name: "Mentor",
+    description: "Ayudaste a 10 estudiantes",
+    xp: 150
+  },
+  ambassador: {
+    name: "Embajador Diveredu",
+    description: "Referiste 50 estudiantes",
+    xp: 300
+  }
+};
+
+
+Leaderboards múltiples:
+Global:
+  ├─ Top XP de todos los tiempos
+  ├─ Top XP del mes
+  └─ Top Contributors del mes
+
+
+Por Universidad:
+  ├─ Top UNSAAC
+  ├─ Top UNSA
+  └─ ...
+
+
+Por Materia:
+  ├─ Top Matemática
+  ├─ Top Física
+  └─ ...
+
+
+Por Salón (para B2B academias):
+  └─ Rankings internos de cada academia
+
+
+________________
+
+
+VIII. GO-TO-MARKET CON COMUNIDAD
+Estrategia de Lanzamiento en 3 Ondas
+ONDA 1: Closed Beta - "Los Fundadores" (Semana 1-2)
+Recluta 50 estudiantes beta testers:
+Mensaje de reclutamiento:
+
+
+"🚀 BUSCAMOS 50 FUNDADORES DE DIVEREDU
+
+
+Estamos creando la app que revolucionará la preparación 
+preuniversitaria. Necesitamos a los primeros 50 estudiantes 
+que quieran:
+
+
+✅ Acceso gratuito de por vida
+✅ Badge especial "Founder"
+✅ Tu nombre en nuestra página "Hall of Fame"
+✅ Influir en el desarrollo del producto
+
+
+A cambio necesitamos que:
+- Usen la app 30 min/día durante 2 semanas
+- Suban al menos 10 preguntas cada uno
+- Nos den feedback brutal (lo bueno y lo malo)
+
+
+Cupos: 50 (quedan 23)
+Inscríbete: diveredu.com/founders
+
+
+Qué logras:
+* 50 usuarios comprometidos
+* 500 preguntas iniciales (50 × 10)
+* Feedback para iterar
+* Evangelistas para Onda 2
+ONDA 2: Open Beta - "Early Adopters" (Semana 3-4)
+Mensaje (enviado POR los Founders):
+
+
+"Después de 2 semanas usando Diveredu en beta privada, 
+puedo confirmar: esto cambia el juego 🔥
+
+
+Ya subimos 500 preguntas entre todos y la app se está 
+poniendo cada vez mejor.
+
+
+Hoy se abre para 500 personas más.
+
+
+Gratis hasta el lanzamiento oficial.
+Link: diveredu.com/beta (código: EARLYBIRD)
+
+
+Qué logras:
+* 500 usuarios más
+* 5,000 preguntas más (viralidad 10x)
+* Primeros casos de éxito
+* Traction para inversores/prensa
+ONDA 3: Lanzamiento Público (Semana 5)
+Landing page:
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎓 DIVEREDU
+La mayor comunidad de preparación preuniversitaria del Perú
+
+
+📊 5,500 preguntas reales de examen
+👥 550 estudiantes ya preparándose
+⭐ 4.9/5 estrellas promedio
+🏆 73% de nuestros beta testers aprobaron simulacros
+
+
+Empieza GRATIS hoy
+[Registrarme →]
+
+
+"Diveredu tiene las mismas preguntas que me salieron 
+en el examen. Ingresé a Medicina UNSAAC 🎉"
+- María, Fundadora #23
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+Viralidad Incorporada
+Features virales:
+1. Referral Program:
+Invita amigos, gana beneficios:
+- 1 amigo se registra → +100 XP
+- 3 amigos → 1 semana premium gratis
+- 10 amigos → 1 mes premium gratis
+- 50 amigos → 1 año premium gratis + Badge "Embajador"
+
+
+2. Compartir logros en redes:
+Cada vez que:
+- Subes de nivel
+- Consigues un badge
+- Completas una ruta
+- Sacas puntaje perfecto en simulacro
+
+
+→ Botón "Compartir en FB/IG/TikTok"
+→ Imagen auto-generada con tu logro + "via Diveredu"
+
+
+3. Competencias entre amigos:
+"Reto a mis amigos":
+- Invitas a 5 amigos a un simulacro
+- Compiten en tiempo real
+- Ganador aparece en leaderboard
+- Todos comparten resultados
+
+
+4. Contenido shareable:
+Cada semana Diveredu publica:
+"Top 10 preguntas MÁS DIFÍCILES de la semana"
+
+
+Formato:
+- Imagen viral (Instagram carousel)
+- "Solo 3% respondió correctamente. ¿Tú puedes?"
+- Link a respuesta en app
+- Usuario debe registrarse para ver solución
+
+
+________________
+
+
+IX. VALIDACIÓN ESTA SEMANA
+TU PLAN DE ACCIÓN - PRÓXIMOS 7 DÍAS:
+Día 1 (Mañana): Research
+□ Entrevista a 10 estudiantes preU
+* Usa el script que te di antes
+* Pregunta específicamente sobre comunidad:
+   * "¿Compartirías tus fichas de academia en una app?"
+   * "¿Ayudarías a otros explicando ejercicios?"
+   * "¿Qué te motivaría a hacerlo?"
+Día 2-3: Prototipo Manual
+□ Crea grupo de WhatsApp "Diveredu Beta" □ Recluta 20 estudiantes □ Regla simple: "Cada uno comparte 1 pregunta difícil por día" □ Otros deben responder/explicar □ Quien más explique = premio S/50
+Aprendizajes esperados:
+* ¿Participan activamente?
+* ¿La calidad de explicaciones es buena?
+* ¿Se ayudan genuinamente?
+* ¿Piden más features?
+Día 4-5: Landing Page + Waitlist
+□ Crea landing en Framer/Carrd (2 horas) □ Headline: "La comunidad de estudiantes preU más grande de Cusco" □ Features: contenido colaborativo, gamificación, simulacros □ CTA: "Únete a la lista de espera" □ Meta: 100 emails en 48 horas
+Día 6-7: Decisión GO/NO-GO
+Si conseguiste:
+* ✅ 10+ entrevistas con feedback positivo
+* ✅ 20 personas en WhatsApp participando
+* ✅ 100+ emails en waitlist → GO: Empieza a construir MVP
+Si NO conseguiste:
+* ❌ Menos de 5 entrevistas
+* ❌ Grupo de WhatsApp muerto
+* ❌ <50 emails → PIVOT: El problema no es lo suficientemente agudo
+________________
+
+
+X. MIS PREGUNTAS FINALES PARA TI
+Antes de que empieces a programar NADA:
+Sobre Compromiso:
+1. ¿Puedes dedicar 40+ horas/semana a esto los próximos 6 meses?
+
+   * Si sí: perfecto
+   * Si no: ¿cuántas horas realmente?
+   2. ¿Qué pasa con Buscadis/Publicadis/AcelerIA?
+
+      * ¿Los pausas completamente?
+      * ¿Shantall los mantiene?
+      * ¿Los cierras?
+      3. ¿Tienes runway financiero?
+
+         * ¿Cuántos meses puedes subsistir sin ingresos?
+         * ¿Necesitas mantener Publicadis activo para pagar cuentas?
+Sobre Ejecución:
+         4. ¿Shantall trabaja contigo en Diveredu?
+
+            * Si sí: ¿qué rol específico? (contenido, marketing, comunidad, ops)
+            * Si no: ¿por qué no?
+            5. ¿Puedes grabar 100 videos en 30 días?
+
+               * ¿Tienes el equipo mínimo? (celular + luz + pizarra)
+               * ¿Dominas los temas o necesitas estudiar primero?
+               6. ¿Tienes acceso a estudiantes preU?
+
+                  * ¿Conoces grupos de WhatsApp/FB activos?
+                  * ¿Tienes contactos en academias?
+                  * ¿Conoces influencers locales (estudiantes que ingresaron)?
+La Pregunta Más Importante:
+                  7. ¿Por qué Diveredu y no tus otros 5 proyectos?
+Dame respuestas honestas. Sin bullshit. Esto determina si deberías construir Diveredu o iterar en otra idea.
