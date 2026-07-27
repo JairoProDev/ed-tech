@@ -1,0 +1,25 @@
+{
+  "name": "@diveredu/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API contracts, Zod validation schemas, and the SafeItem type that makes answer-key leakage structurally impossible.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
