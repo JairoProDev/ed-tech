@@ -87,7 +87,10 @@ describe('descriptive statistics', () => {
   it('keeps percentiles monotone in p', () => {
     fc.assert(
       fc.property(
-        fc.array(fc.double({ min: -1000, max: 1000, noNaN: true }), { minLength: 1, maxLength: 60 }),
+        fc.array(fc.double({ min: -1000, max: 1000, noNaN: true }), {
+          minLength: 1,
+          maxLength: 60,
+        }),
         fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 0, max: 100 }),
         (xs, a, b) => {

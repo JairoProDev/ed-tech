@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { predictExamOutcome, predictWithCompletedPlan, type PredictionInput } from './exam-simulation.js';
-import { emptyMasteryState, type ExamBlueprint, type MasteryState, type ProgramConcept } from '../types.js';
+import {
+  predictExamOutcome,
+  predictWithCompletedPlan,
+  type PredictionInput,
+} from './exam-simulation.js';
+import {
+  emptyMasteryState,
+  type ExamBlueprint,
+  type MasteryState,
+  type ProgramConcept,
+} from '../types.js';
 
 const blueprint: ExamBlueprint = {
   totalItems: 100,
@@ -15,9 +24,18 @@ const blueprint: ExamBlueprint = {
 
 const programConcepts = (): ReadonlyMap<string, ProgramConcept> =>
   new Map([
-    ['m1', { conceptId: 'm1', subject: 'matematica', topic: null, examFrequency: 25, expectedPoints: 8 }],
-    ['m2', { conceptId: 'm2', subject: 'matematica', topic: null, examFrequency: 25, expectedPoints: 8 }],
-    ['f1', { conceptId: 'f1', subject: 'fisica', topic: null, examFrequency: 50, expectedPoints: 10 }],
+    [
+      'm1',
+      { conceptId: 'm1', subject: 'matematica', topic: null, examFrequency: 25, expectedPoints: 8 },
+    ],
+    [
+      'm2',
+      { conceptId: 'm2', subject: 'matematica', topic: null, examFrequency: 25, expectedPoints: 8 },
+    ],
+    [
+      'f1',
+      { conceptId: 'f1', subject: 'fisica', topic: null, examFrequency: 50, expectedPoints: 10 },
+    ],
   ]);
 
 /**

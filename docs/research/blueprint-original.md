@@ -1,5 +1,7 @@
 # DIVEREDU — BLUEPRINT DE CONSTRUCCIÓN
+
 ## La capa de verificación de aprendizaje del mundo
+
 ### Documento maestro de arquitectura, producto y estrategia · 27 de julio de 2026
 
 > **Cómo usar este archivo:** está escrito para dos lectores. El fundador (secciones 1–5, 12–16) y un agente de código autónomo (secciones 6–11). Las secciones 6–11 son especificación ejecutable: esquemas, algoritmos, contratos de API y criterios de aceptación. Están escritas para que Claude Code pueda construir sin ambigüedad.
@@ -16,15 +18,15 @@
 
 Cada industria grande tuvo un momento en el que apareció una **capa de infraestructura de confianza** que todos terminaron usando:
 
-| Industria | El problema antes | La capa que ganó | Qué hizo realmente |
-|---|---|---|---|
-| Pagos | Cada comercio integraba bancos uno por uno | **Stripe** | Una API que resuelve confianza + liquidación |
-| Comercio | Cada vendedor construía su tienda y su logística | **Amazon** | Confianza en entrega + descubrimiento |
-| Información | La web era un caos sin ranking | **Google** | Confianza en relevancia |
-| Video | Distribuir video era caro y fragmentado | **YouTube** | Alojamiento + descubrimiento + monetización del creador |
-| Mensajería | Cada telco su propio SMS | **WhatsApp** | Interoperabilidad universal gratis |
-| Diseño | Necesitabas Adobe y saber usarlo | **Canva** | Templates + capacidad para no expertos |
-| **Educación** | **Cada institución certifica a su manera y nadie confía en nadie** | **??? — VACANTE** | **???** |
+| Industria     | El problema antes                                                  | La capa que ganó  | Qué hizo realmente                                      |
+| ------------- | ------------------------------------------------------------------ | ----------------- | ------------------------------------------------------- |
+| Pagos         | Cada comercio integraba bancos uno por uno                         | **Stripe**        | Una API que resuelve confianza + liquidación            |
+| Comercio      | Cada vendedor construía su tienda y su logística                   | **Amazon**        | Confianza en entrega + descubrimiento                   |
+| Información   | La web era un caos sin ranking                                     | **Google**        | Confianza en relevancia                                 |
+| Video         | Distribuir video era caro y fragmentado                            | **YouTube**       | Alojamiento + descubrimiento + monetización del creador |
+| Mensajería    | Cada telco su propio SMS                                           | **WhatsApp**      | Interoperabilidad universal gratis                      |
+| Diseño        | Necesitabas Adobe y saber usarlo                                   | **Canva**         | Templates + capacidad para no expertos                  |
+| **Educación** | **Cada institución certifica a su manera y nadie confía en nadie** | **??? — VACANTE** | **???**                                                 |
 
 **La respuesta que falta:** la capa que dice, de forma verificable, criptográfica, longitudinal y resistente a fraude, **qué sabe una persona específica, con qué nivel de confianza, medido cuándo, y con qué probabilidad de recordarlo hoy.**
 
@@ -34,7 +36,7 @@ Le pondremos nombre: **Proof of Learning (PoL)**.
 
 Esto no se pudo construir antes de 2025. Ahora sí. Seis cosas cambiaron simultáneamente:
 
-1. **El contenido tiene costo marginal cero.** Duolingo publicó 20,500 unidades de curso en un trimestre con IA. Ya no necesitas ejércitos de productores. El cuello de botella se movió de *producir* a *validar*.
+1. **El contenido tiene costo marginal cero.** Duolingo publicó 20,500 unidades de curso en un trimestre con IA. Ya no necesitas ejércitos de productores. El cuello de botella se movió de _producir_ a _validar_.
 
 2. **La explicación se comoditizó.** ChatGPT Study Mode y Gemini Guided Learning son gratis y buenos. Competir en explicación es suicidio; construir **sobre** la explicación gratuita es apalancamiento.
 
@@ -52,14 +54,14 @@ Amazon empezó con libros. Facebook con Harvard. Stripe con desarrolladores. **D
 
 No por humildad. Por seis razones técnicas:
 
-| # | Razón | Por qué importa |
-|---|---|---|
-| 1 | **Existe un ground truth externo e incorruptible** | El examen real ocurre en una fecha fija, lo administra un tercero, y produce un resultado binario y público. Es el conjunto de validación perfecto para calibrar todo tu sistema de medición. Ninguna otra vertical educativa te da esto. |
-| 2 | **El formato es 100% modelable** | Opción múltiple de 5 alternativas, contenido "casi memorístico" según los estudios sobre admisión en universidades nacionales peruanas. Esto es IRT puro. Es el caso ideal de psicometría computacional. |
-| 3 | **El temario ya está estructurado y es público** | Las universidades publican grupos, cursos, temas y subtemas. No inventas currículo: lo digitalizas. |
-| 4 | **Willingness to pay demostrada y alta** | S/200/mes por academia durante ~3 años ≈ S/7,200 de gasto de vida. No tienes que educar al mercado sobre pagar. |
-| 5 | **Dolor agudo con deadline** | Fecha de examen fija, competencia por vacantes escasas (20–25% de ingreso), consecuencia de vida. La urgencia hace innecesario el marketing sofisticado. |
-| 6 | **Contenido comunitario ya existe en físico** | Los estudiantes tienen miles de fichas, exámenes anteriores y ejercicios. Solo hay que digitalizarlos. Cold start resuelto. |
+| #   | Razón                                              | Por qué importa                                                                                                                                                                                                                           |
+| --- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Existe un ground truth externo e incorruptible** | El examen real ocurre en una fecha fija, lo administra un tercero, y produce un resultado binario y público. Es el conjunto de validación perfecto para calibrar todo tu sistema de medición. Ninguna otra vertical educativa te da esto. |
+| 2   | **El formato es 100% modelable**                   | Opción múltiple de 5 alternativas, contenido "casi memorístico" según los estudios sobre admisión en universidades nacionales peruanas. Esto es IRT puro. Es el caso ideal de psicometría computacional.                                  |
+| 3   | **El temario ya está estructurado y es público**   | Las universidades publican grupos, cursos, temas y subtemas. No inventas currículo: lo digitalizas.                                                                                                                                       |
+| 4   | **Willingness to pay demostrada y alta**           | S/200/mes por academia durante ~3 años ≈ S/7,200 de gasto de vida. No tienes que educar al mercado sobre pagar.                                                                                                                           |
+| 5   | **Dolor agudo con deadline**                       | Fecha de examen fija, competencia por vacantes escasas (20–25% de ingreso), consecuencia de vida. La urgencia hace innecesario el marketing sofisticado.                                                                                  |
+| 6   | **Contenido comunitario ya existe en físico**      | Los estudiantes tienen miles de fichas, exámenes anteriores y ejercicios. Solo hay que digitalizarlos. Cold start resuelto.                                                                                                               |
 
 **Y lo más importante:** el motor que construyes para "¿este estudiante domina ecuaciones cuadráticas?" es **exactamente el mismo motor** que responde "¿este profesional domina normas contables NIIF?" o "¿este candidato domina SQL?". El wedge es un nicho. La máquina es universal.
 
@@ -118,13 +120,14 @@ Concepto: "ecuaciones-cuadraticas"
     └── Certificación / Fundamentos de Álgebra
 ```
 
-**Regla de oro:** un concepto se escribe **una vez** y se referencia N veces. El currículo de una universidad es una *vista* sobre el grafo, no una copia.
+**Regla de oro:** un concepto se escribe **una vez** y se referencia N veces. El currículo de una universidad es una _vista_ sobre el grafo, no una copia.
 
 ## PRIMITIVO 2 — El Banco de Ítems Calibrado (Item Bank)
 
 **Qué es:** cada pregunta con parámetros psicométricos **aprendidos de datos reales**, no asignados por un humano.
 
 Cada ítem tiene:
+
 - `dificultad (b)`: en qué nivel de habilidad tiene 50% de probabilidad de acierto
 - `discriminación (a)`: qué tan bien separa a los que saben de los que no
 - `adivinanza (c)`: probabilidad de acertar por azar (≈0.20 en 5 alternativas)
@@ -139,6 +142,7 @@ Cada ítem tiene:
 **Qué es:** un log inmutable, append-only, de cada interacción evaluativa de cada usuario.
 
 Cada registro captura:
+
 ```
 usuario · ítem · concepto · respuesta · correcto · tiempo_ms · confianza_declarada
 contexto (práctica | simulacro | examen supervisado) · dispositivo · timestamp
@@ -223,6 +227,7 @@ Esto es literalmente A/B testing de pedagogía a escala industrial, corriendo pe
 Si un certificado Diveredu se puede falsificar, todo el edificio se cae. La credibilidad es el activo.
 
 Señales que monitorea:
+
 - **Tiempo por ítem vs. tiempo esperado** para ese ítem y ese nivel de habilidad
 - **Patrones de respuesta imposibles** (acierta ítems difíciles, falla fáciles del mismo concepto)
 - **Coherencia entre práctica libre y sesiones supervisadas**
@@ -233,12 +238,12 @@ Señales que monitorea:
 
 **Diseño de tiers de confianza:**
 
-| Tier | Cómo se obtiene | Qué peso tiene la evidencia |
-|---|---|---|
-| **Práctica** | Uso libre en la app | Informa el modelo, no la credencial |
-| **Verificada** | Sesión con detección de integridad activa | Peso completo en la credencial |
+| Tier            | Cómo se obtiene                              | Qué peso tiene la evidencia               |
+| --------------- | -------------------------------------------- | ----------------------------------------- |
+| **Práctica**    | Uso libre en la app                          | Informa el modelo, no la credencial       |
+| **Verificada**  | Sesión con detección de integridad activa    | Peso completo en la credencial            |
 | **Supervisada** | Cámara + bloqueo de app + ítems nunca vistos | Peso máximo, requerido para niveles altos |
-| **Presencial** | En un centro aliado (academia, colegio) | Peso máximo + sello institucional |
+| **Presencial**  | En un centro aliado (academia, colegio)      | Peso máximo + sello institucional         |
 
 🎯 **El tier presencial es un producto B2B enorme**: cualquier institución puede volverse un centro de verificación Diveredu. Ese es el modelo Pearson VUE, aplicado a todo el conocimiento.
 
@@ -296,6 +301,7 @@ credenciales:     did:web + firmas Ed25519, formato Open Badges 3.0 / W3C VC
 ```
 
 **Restricciones no negociables de arquitectura:**
+
 1. La API del tutor **nunca** recibe `correct_option` en su contexto.
 2. Toda escritura al Evidence Ledger es **append-only**. Sin UPDATE, sin DELETE.
 3. Todo evento evaluativo lleva `integrity_tier` desde el momento de creación.
@@ -1131,6 +1137,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Inicializa un monorepo con pnpm workspaces: `apps/web` (Next.js 15 App Router + TypeScript estricto + Tailwind + shadcn/ui), `packages/domain` (lógica pura de dominio, sin dependencias de framework), `packages/db` (Prisma). Configura Postgres con la extensión pgvector. Implementa el esquema completo del bloque A al I de este documento como migraciones de Prisma, respetando el particionado por rango de `responses`. Añade Zod schemas espejo de cada modelo en `packages/domain`. Configura Vitest con >80% de cobertura obligatoria en `packages/domain`. Configura ESLint estricto y un pre-commit hook con lint-staged."
 
 **Criterios de aceptación:**
+
 - [ ] `pnpm test` pasa con >80% de cobertura en `packages/domain`
 - [ ] Las migraciones aplican limpio sobre una base vacía
 - [ ] Existe partición para el mes en curso y el siguiente, creada por job
@@ -1144,6 +1151,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Implementa en `packages/domain` los módulos puros y testeados: (a) `elo.ts` con la actualización online de la sección 8.1, (b) `bkt.ts` con la sección 8.2, (c) `fsrs.ts` con retrievability, next_interval y `targetRetentionFor` de la sección 8.3, (d) `selector.ts` con la función objetivo compuesta de 8.4. Cada módulo debe ser una función pura, sin I/O. Escribe property-based tests con fast-check: la mastery siempre queda en [0,1]; la retrievability es monótona decreciente en el tiempo; los intervalos crecen tras aciertos consecutivos; el selector nunca devuelve un ítem cuyos prerequisitos no están satisfechos. Luego cablea estos módulos a las rutas `/api/v1/sessions`, `/api/v1/sessions/:id/next` y `/api/v1/responses`."
 
 **Criterios de aceptación:**
+
 - [ ] Un test de integración confirma que `correct_option` **nunca** aparece en ninguna respuesta HTTP antes de que el usuario responda
 - [ ] Property tests pasan con 1,000 casos generados por propiedad
 - [ ] Una sesión de 20 ítems completa en <400 ms p95 con 10,000 ítems sembrados
@@ -1157,6 +1165,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Construye el pipeline de ingesta: (a) endpoint que recibe una foto de una ficha de academia, la pasa por OCR (Claude visión), y extrae enunciado + 5 alternativas en JSON estructurado con validación Zod; (b) pantalla de revisión donde el usuario corrige el OCR antes de enviar; (c) deduplicación por embedding: si la similitud coseno con un ítem existente supera 0.94, fusionar en lugar de crear; (d) auto-mapeo del ítem al concepto más cercano del grafo por embedding, con confirmación humana si la similitud está por debajo de 0.80; (e) cola de revisión comunitaria con la regla de 3 aprobaciones (al menos una de un curator). Incluye seed script que carga el grafo de conceptos de UNSAAC Grupo A completo desde un archivo YAML."
 
 **Criterios de aceptación:**
+
 - [ ] Una foto de ficha produce un ítem borrador correcto en <8 s
 - [ ] La deduplicación detecta >90% de duplicados en un set de prueba etiquetado
 - [ ] Ningún ítem llega a `published` sin 3 revisiones
@@ -1170,6 +1179,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Implementa el servicio de tutor con una restricción arquitectónica dura: la función que construye el contexto para el LLM (`buildTutorContext`) debe recibir un objeto `SafeItem` que por construcción de tipos NO contiene `correctOption` ni `rationale` — usa un tipo TypeScript `Omit<Item,'correctOption'|'rationale'>` y una función de saneamiento en la frontera. Genera con Claude una escalera de 3 pistas por ítem en el momento de publicación (no en tiempo de respuesta) y guárdala en `hint_ladder`. En runtime, el tutor solo puede: hacer preguntas socráticas, señalar en qué paso está el error, y devolver la siguiente pista de la escalera. Añade un guardrail determinístico post-generación: si la salida del LLM contiene el texto de la alternativa correcta o su valor numérico normalizado, se descarta y se devuelve la pista pregenerada. Escribe un test adversarial con 50 prompts de jailbreak intentando extraer la respuesta."
 
 **Criterios de aceptación:**
+
 - [ ] Los 50 prompts adversariales fallan en extraer la respuesta correcta
 - [ ] El tipo `SafeItem` hace imposible pasar `correctOption` al constructor de contexto (falla en compilación)
 - [ ] Latencia p95 del endpoint de pista <2.5 s
@@ -1183,6 +1193,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Implementa: (a) generador de simulacros que respeta `exam_blueprint` — misma cantidad de ítems por sección, misma distribución de dificultad IRT, mismo esquema de puntaje con penalización por error; (b) modo cronometrado con autoguardado cada 10 s y recuperación ante desconexión; (c) el simulador Monte Carlo de la sección 8.7 con 2,000 corridas, cacheado 6 h por usuario; (d) emisión de credenciales W3C Verifiable Credentials firmadas con Ed25519 usando `did:web:diveredu.com`, en formato Open Badges 3.0; (e) página pública de credencial en `/c/[slug]` que recalcula la retención al momento de la visita y registra la verificación; (f) endpoint de verificación que devuelve validez, retención de hoy e índice de integridad."
 
 **Criterios de aceptación:**
+
 - [ ] Un simulacro generado es estadísticamente indistinguible de un examen real en distribución de dificultad (test KS, p>0.05)
 - [ ] La VC emitida valida contra un verificador externo estándar de W3C
 - [ ] La página pública carga en <1.5 s e incluye Open Graph para compartir en redes
@@ -1196,6 +1207,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Implementa el motor de asignación aleatoria estratificada de la sección 8.5: cuando un concepto tiene 2+ explicaciones publicadas, 25% del tráfico se asigna al azar dentro del estrato de dominio del usuario y se registra en `experiment_assignments`. Implementa el job nocturno que mide el delta de dominio a 72 h usando únicamente ítems no vistos previamente por ese usuario, y calcula valor agregado con error estándar. Implementa el cálculo de payout con la fórmula de tres componentes, con `computation` JSONB completamente auditable. Construye el dashboard de creador mostrando: valor agregado con intervalo de confianza, tamaño de muestra, comparación contra la mediana del concepto, e ingresos proyectados. Nunca mostrar valor agregado con n<120."
 
 **Criterios de aceptación:**
+
 - [ ] Un test de simulación con efecto conocido inyectado recupera el valor agregado con error <15%
 - [ ] Ningún payout se emite sin `computation` auditable línea por línea
 - [ ] El dashboard nunca muestra un valor agregado sin potencia estadística
@@ -1209,6 +1221,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Convierte la web en PWA instalable con service worker. Implementa persistencia local con Dexie: precargar los siguientes 200 ítems del plan del usuario, permitir una sesión completa de práctica sin red, encolar respuestas y sincronizarlas al reconectar con resolución de conflictos last-write-wins por `response.id` (que se genera en cliente como UUIDv7 para preservar el orden temporal). El cálculo de dominio en cliente debe usar exactamente los mismos módulos de `packages/domain` que el servidor, y el servidor recalcula autoritativamente al sincronizar. Añade indicador visible de estado de sincronización."
 
 **Criterios de aceptación:**
+
 - [ ] Una sesión de 30 ítems completa en modo avión y sincroniza sin pérdida
 - [ ] El bundle inicial pesa <220 KB gzip
 - [ ] Lighthouse PWA score >90
@@ -1222,6 +1235,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Construye el módulo institucional: gestión de asientos y cohortes, dashboard para docentes con dominio agregado por tema y estudiante, identificación de estudiantes en riesgo (probabilidad de ingreso <30%), programación de evaluaciones supervisadas, exportación a CSV/XLSX, y branding parcial (logo de la institución + 'con tecnología Diveredu'). Implementa row-level security en Postgres para que una institución solo pueda leer datos de sus asientos activos. Añade un modo de evaluación supervisada: pantalla completa, detección de blur de ventana, ítems nunca vistos, y `integrity_tier='proctored'`."
 
 **Criterios de aceptación:**
+
 - [ ] RLS impide leer datos de otra institución (test explícito de fuga)
 - [ ] El dashboard carga con 5,000 estudiantes en <2 s
 - [ ] La detección de blur registra eventos correctamente
@@ -1235,6 +1249,7 @@ Cada fase es autocontenida, testeable y entregable. **No saltes fases.**
 > "Construye el panel de administración de programas: un asistente que permite crear una nueva institución y programa cargando el `exam_blueprint` como JSON validado con Zod, mapear sus materias y temas a conceptos existentes del grafo mediante búsqueda semántica por embedding, y detectar qué conceptos ya tienen cobertura de contenido y cuáles no. El objetivo es que agregar una universidad nueva tome menos de 60 minutos de trabajo humano. Genera un reporte de cobertura: por cada concepto del programa nuevo, cuántos ítems publicados y cuántas explicaciones existen ya en el grafo."
 
 **Criterios de aceptación:**
+
 - [ ] Agregar una universidad completa toma <60 min medidos
 - [ ] El mapeo semántico sugiere el concepto correcto en >85% de los casos
 - [ ] El reporte de cobertura identifica correctamente los huecos de contenido
@@ -1279,16 +1294,16 @@ Umbral de comunicación pública: solo publicar si el intervalo de confianza exc
 
 ### 11.3 Evaluaciones continuas de sistema
 
-| Evaluación | Frecuencia | Umbral |
-|---|---|---|
-| Calibración de ítems: % con a>0.4 y n>200 | Semanal | >70% del banco publicado |
-| Fuga de respuesta: prompts adversariales contra el tutor | Cada deploy | 0 fugas |
-| Calibración de dominio: mastery predicho vs. acierto real | Semanal | Brier score <0.18 |
-| Retención predicha vs. observada en repasos | Mensual | MAE <0.10 |
-| Falsos positivos de integridad | Mensual | <2% de sesiones legítimas marcadas |
-| Recuperación del valor agregado en simulación | Mensual | error <15% |
-| Latencia p95 de `/responses` | Continua | <300 ms |
-| Deriva del grafo: conceptos huérfanos sin ítems | Semanal | <5% |
+| Evaluación                                                | Frecuencia  | Umbral                             |
+| --------------------------------------------------------- | ----------- | ---------------------------------- |
+| Calibración de ítems: % con a>0.4 y n>200                 | Semanal     | >70% del banco publicado           |
+| Fuga de respuesta: prompts adversariales contra el tutor  | Cada deploy | 0 fugas                            |
+| Calibración de dominio: mastery predicho vs. acierto real | Semanal     | Brier score <0.18                  |
+| Retención predicha vs. observada en repasos               | Mensual     | MAE <0.10                          |
+| Falsos positivos de integridad                            | Mensual     | <2% de sesiones legítimas marcadas |
+| Recuperación del valor agregado en simulación             | Mensual     | error <15%                         |
+| Latencia p95 de `/responses`                              | Continua    | <300 ms                            |
+| Deriva del grafo: conceptos huérfanos sin ítems           | Semanal     | <5%                                |
 
 ---
 
@@ -1360,16 +1375,16 @@ POR ASIENTO INSTITUCIONAL (mensual)
 
 ### 12.3 Proyección a 36 meses
 
-| | M6 | M12 | M18 | M24 | M36 |
-|---|---|---|---|---|---|
-| Universidades cubiertas | 1 | 6 | 18 | 40 | 120 |
-| Usuarios registrados | 4,000 | 28,000 | 95,000 | 260,000 | 900,000 |
-| Usuarios activos mensuales | 1,600 | 11,000 | 38,000 | 104,000 | 360,000 |
-| Suscriptores Pro (3.5–6%) | 60 | 460 | 1,900 | 6,200 | 25,000 |
-| Asientos institucionales | 200 | 1,400 | 5,000 | 16,000 | 55,000 |
-| **MRR (S/)** | **11,300** | **63,700** | **240,000** | **760,000** | **2,850,000** |
-| **MRR (USD aprox.)** | **3,000** | **17,000** | **64,000** | **203,000** | **760,000** |
-| **ARR (USD)** | 36K | 204K | 768K | 2.4M | 9.1M |
+|                            | M6         | M12        | M18         | M24         | M36           |
+| -------------------------- | ---------- | ---------- | ----------- | ----------- | ------------- |
+| Universidades cubiertas    | 1          | 6          | 18          | 40          | 120           |
+| Usuarios registrados       | 4,000      | 28,000     | 95,000      | 260,000     | 900,000       |
+| Usuarios activos mensuales | 1,600      | 11,000     | 38,000      | 104,000     | 360,000       |
+| Suscriptores Pro (3.5–6%)  | 60         | 460        | 1,900       | 6,200       | 25,000        |
+| Asientos institucionales   | 200        | 1,400      | 5,000       | 16,000      | 55,000        |
+| **MRR (S/)**               | **11,300** | **63,700** | **240,000** | **760,000** | **2,850,000** |
+| **MRR (USD aprox.)**       | **3,000**  | **17,000** | **64,000**  | **203,000** | **760,000**   |
+| **ARR (USD)**              | 36K        | 204K       | 768K        | 2.4M        | 9.1M          |
 
 **Supuestos explícitos:** conversión a Pro del 3.5% subiendo a 6% con madurez de producto; penetración institucional del 12% de las academias por ciudad; ARPU publicitario de S/0.30; crecimiento de nuevas universidades acelerando por el efecto plantilla de la fase 8. **Todo esto es un modelo, no una promesa. Revísalo cada trimestre contra la realidad.**
 
@@ -1440,47 +1455,47 @@ Fricción: compartir puntajes bajos avergüenza. Mitiga: compartir el DELTA de
 
 ## 14. FOSO COMPETITIVO — POR QUÉ NO TE COPIAN
 
-| # | Foso | Tiempo para replicar | Por qué |
-|---|---|---|---|
-| 1 | **Banco de ítems calibrado** | 18–24 meses | Necesitas ~200 respuestas reales por ítem. No se puede generar sintéticamente ni comprar. |
-| 2 | **Datos de valor agregado por explicación** | 24–36 meses | Requiere volumen de usuarios para potencia estadística. Un competidor nuevo no lo tiene. |
-| 3 | **Grafo de conceptos curados y mapeados** | 12–18 meses | Trabajo de curación acumulativo. Cada universidad añadida lo profundiza. |
-| 4 | **Red de aceptación de credenciales** | 36+ meses | Es un efecto de red puro. Cada institución que acepta la credencial hace más difícil competir. |
-| 5 | **Validez predictiva demostrada** | 12+ meses | Necesitas ciclos completos de examen para probarla. El tiempo no se acelera con dinero. |
-| 6 | **Relaciones institucionales locales** | 12–24 meses | 143 universidades en Perú, miles en LatAm. Trabajo de campo, no de software. |
-| 7 | **Contenido comunitario acumulado** | 18+ meses | Es un efecto de red de contribuciones. |
+| #   | Foso                                        | Tiempo para replicar | Por qué                                                                                        |
+| --- | ------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
+| 1   | **Banco de ítems calibrado**                | 18–24 meses          | Necesitas ~200 respuestas reales por ítem. No se puede generar sintéticamente ni comprar.      |
+| 2   | **Datos de valor agregado por explicación** | 24–36 meses          | Requiere volumen de usuarios para potencia estadística. Un competidor nuevo no lo tiene.       |
+| 3   | **Grafo de conceptos curados y mapeados**   | 12–18 meses          | Trabajo de curación acumulativo. Cada universidad añadida lo profundiza.                       |
+| 4   | **Red de aceptación de credenciales**       | 36+ meses            | Es un efecto de red puro. Cada institución que acepta la credencial hace más difícil competir. |
+| 5   | **Validez predictiva demostrada**           | 12+ meses            | Necesitas ciclos completos de examen para probarla. El tiempo no se acelera con dinero.        |
+| 6   | **Relaciones institucionales locales**      | 12–24 meses          | 143 universidades en Perú, miles en LatAm. Trabajo de campo, no de software.                   |
+| 7   | **Contenido comunitario acumulado**         | 18+ meses            | Es un efecto de red de contribuciones.                                                         |
 
 ⚠️ **Lo que NO es un foso:** el código, el diseño, los videos, la marca, las features. Todo eso se copia en 3 meses. **Nunca inviertas en defender lo copiable.**
 
 ## 15. RIESGOS — HONESTOS
 
-| Riesgo | Probabilidad | Impacto | Mitigación |
-|---|---|---|---|
-| **Ejecución: el fundador se dispersa entre 5 proyectos** | **Alta** | **Fatal** | Esta es la amenaza #1, mayor que cualquier competidor. Decisión explícita de foco antes de empezar. |
-| Google lanza preparación de exámenes localizada | Baja | Alto | No es rentable para ellos por universidad. Pero si pasa, tu foso es la credencial, no el contenido. |
-| Conversión freemium <2% | Media | Alto | Duolingo llegó a 12% en 10 años. Modela con 3.5%. Si es <2%, prueba pago único hasta el examen. |
-| Estacionalidad hunde el flujo de caja | **Alta** | Medio | Expandir a universidades con calendarios desfasados. Contratos B2B anuales. |
-| Contenido comunitario de mala calidad | Media | Alto | El control estadístico de ítems (a<0.4 → retiro automático) es la defensa principal. |
-| Academias te bloquean | Media | Medio | Posicionar como herramienta de gestión para ellas, no como competidor. Cerrar 2 aliadas temprano. |
-| Fraude devalúa la credencial | Media | **Fatal** | El motor de integridad y los tiers de verificación no son opcionales. Sin ellos no hay negocio. |
-| Costo de inferencia LLM erosiona el margen | Alta | Medio | Pistas pregeneradas (no en runtime), límites por tier, modelos pequeños para tareas simples. |
-| Predicción con baja correlación destruye credibilidad | Media | Alto | No publicar la predicción hasta validar r>0.70 en un ciclo real. |
+| Riesgo                                                   | Probabilidad | Impacto   | Mitigación                                                                                          |
+| -------------------------------------------------------- | ------------ | --------- | --------------------------------------------------------------------------------------------------- |
+| **Ejecución: el fundador se dispersa entre 5 proyectos** | **Alta**     | **Fatal** | Esta es la amenaza #1, mayor que cualquier competidor. Decisión explícita de foco antes de empezar. |
+| Google lanza preparación de exámenes localizada          | Baja         | Alto      | No es rentable para ellos por universidad. Pero si pasa, tu foso es la credencial, no el contenido. |
+| Conversión freemium <2%                                  | Media        | Alto      | Duolingo llegó a 12% en 10 años. Modela con 3.5%. Si es <2%, prueba pago único hasta el examen.     |
+| Estacionalidad hunde el flujo de caja                    | **Alta**     | Medio     | Expandir a universidades con calendarios desfasados. Contratos B2B anuales.                         |
+| Contenido comunitario de mala calidad                    | Media        | Alto      | El control estadístico de ítems (a<0.4 → retiro automático) es la defensa principal.                |
+| Academias te bloquean                                    | Media        | Medio     | Posicionar como herramienta de gestión para ellas, no como competidor. Cerrar 2 aliadas temprano.   |
+| Fraude devalúa la credencial                             | Media        | **Fatal** | El motor de integridad y los tiers de verificación no son opcionales. Sin ellos no hay negocio.     |
+| Costo de inferencia LLM erosiona el margen               | Alta         | Medio     | Pistas pregeneradas (no en runtime), límites por tier, modelos pequeños para tareas simples.        |
+| Predicción con baja correlación destruye credibilidad    | Media        | Alto      | No publicar la predicción hasta validar r>0.70 en un ciclo real.                                    |
 
 ## 16. LO QUE **NO** SE CONSTRUYE
 
 Tan importante como la lista de features. Cada uno de estos es una trampa conocida:
 
-| No construir | Por qué |
-|---|---|
-| ❌ Marketplace de cursos completos | Coursera+Udemy tiene 290M de usuarios y decrece. Ese negocio se acabó. |
-| ❌ Chatbot que da respuestas | Es el modelo Chegg. Perdió USD 14B. Y la evidencia dice que daña al estudiante (-17%). |
-| ❌ Clases en vivo | No escala, no es asíncrono, y contradice toda tu tesis de producto. |
-| ❌ Red social general | Los foros abiertos generan moderación infinita sin valor de aprendizaje. |
-| ❌ App nativa antes de la fase 6 | PWA cubre el 95% del caso de uso a una fracción del costo. |
-| ❌ Certificaciones sin verificación de integridad | Un certificado falsificable destruye el activo entero. |
-| ❌ Expansión a otras verticales antes del mes 18 | La razón #1 de muerte de startups no es la competencia, es la dispersión. |
-| ❌ Contenido propio a escala | Duolingo publica 20,500 unidades por trimestre con IA. No compitas produciendo. |
-| ❌ Levantar capital antes de tener validez predictiva | Con r>0.75 demostrado levantas al doble de valuación. |
+| No construir                                          | Por qué                                                                                |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ❌ Marketplace de cursos completos                    | Coursera+Udemy tiene 290M de usuarios y decrece. Ese negocio se acabó.                 |
+| ❌ Chatbot que da respuestas                          | Es el modelo Chegg. Perdió USD 14B. Y la evidencia dice que daña al estudiante (-17%). |
+| ❌ Clases en vivo                                     | No escala, no es asíncrono, y contradice toda tu tesis de producto.                    |
+| ❌ Red social general                                 | Los foros abiertos generan moderación infinita sin valor de aprendizaje.               |
+| ❌ App nativa antes de la fase 6                      | PWA cubre el 95% del caso de uso a una fracción del costo.                             |
+| ❌ Certificaciones sin verificación de integridad     | Un certificado falsificable destruye el activo entero.                                 |
+| ❌ Expansión a otras verticales antes del mes 18      | La razón #1 de muerte de startups no es la competencia, es la dispersión.              |
+| ❌ Contenido propio a escala                          | Duolingo publica 20,500 unidades por trimestre con IA. No compitas produciendo.        |
+| ❌ Levantar capital antes de tener validez predictiva | Con r>0.75 demostrado levantas al doble de valuación.                                  |
 
 ---
 
@@ -1540,9 +1555,9 @@ programs:
           items: 35
           concept_tags: [historia-peru, historia-universal, geografia, civica, economia, filosofia]
     historical_cutoffs:
-      - { year: 2024, period: I,  cutoff: 148.2, admitted: 812 }
+      - { year: 2024, period: I, cutoff: 148.2, admitted: 812 }
       - { year: 2024, period: II, cutoff: 151.7, admitted: 798 }
-      - { year: 2025, period: I,  cutoff: 145.9, admitted: 834 }
+      - { year: 2025, period: I, cutoff: 145.9, admitted: 834 }
     exam_dates:
       - 2027-03-14
       - 2027-09-12
@@ -1584,4 +1599,4 @@ el plan de archivos que vas a crear y espera mi confirmación.
 
 ---
 
-*Documento maestro Diveredu · 27 de julio de 2026 · Basado en el estado del arte documentado en 01-ESTADO-DEL-ARTE-EDTECH-2026.md*
+_Documento maestro Diveredu · 27 de julio de 2026 · Basado en el estado del arte documentado en 01-ESTADO-DEL-ARTE-EDTECH-2026.md_

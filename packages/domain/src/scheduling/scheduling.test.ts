@@ -52,7 +52,12 @@ const programConcepts = new Map<string, ProgramConcept>([
   ['top', pc('top', 4)],
 ]);
 
-const item = (id: string, conceptId: string, b: number, over: Partial<CandidateItem> = {}): CandidateItem => ({
+const item = (
+  id: string,
+  conceptId: string,
+  b: number,
+  over: Partial<CandidateItem> = {},
+): CandidateItem => ({
   id,
   conceptId,
   params: { a: 1.2, b, c: 0.2, calibratedN: 500 },
@@ -382,9 +387,7 @@ describe('buildDailyPlan', () => {
         },
       ],
     ]);
-    const plan = buildDailyPlan(
-      planCtx({ mastery, objective: 'durable', daysToTarget: null }),
-    );
+    const plan = buildDailyPlan(planCtx({ mastery, objective: 'durable', daysToTarget: null }));
     expect(plan.blocks.some((b) => b.kind === 'maintain')).toBe(true);
     expect(plan.rationale).not.toContain('days to your target');
   });

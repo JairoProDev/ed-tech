@@ -117,9 +117,7 @@ export const MAX_SE_FOR_COVERAGE = 0.25;
 
 export function hasAdequateEvidence(state: MasteryState | undefined): boolean {
   if (!state) return false;
-  return (
-    state.evidenceCount >= MIN_EVIDENCE_FOR_COVERAGE && state.masterySe <= MAX_SE_FOR_COVERAGE
-  );
+  return state.evidenceCount >= MIN_EVIDENCE_FOR_COVERAGE && state.masterySe <= MAX_SE_FOR_COVERAGE;
 }
 
 /**
@@ -360,7 +358,10 @@ export function predictWithCompletedPlan(
     // A concept studied under the plan is also, by construction, recently
     // reviewed — so its stability rises and it will still be retrievable on the
     // day. Stability of ~1.6× days-to-exam keeps exam-day retrievability high.
-    const projectedStability = Math.max(existing?.stability ?? 0, Math.max(input.daysToExam, 1) * 1.6);
+    const projectedStability = Math.max(
+      existing?.stability ?? 0,
+      Math.max(input.daysToExam, 1) * 1.6,
+    );
 
     projected.set(conceptId, {
       ...(existing ?? {

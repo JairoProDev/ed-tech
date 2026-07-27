@@ -55,10 +55,7 @@ export const DELIVERY_MODE_LABEL: Readonly<Record<DeliveryMode, string>> = Objec
  * actually cares about.
  */
 export type AssessmentRequirement =
-  | 'practice_sufficient'
-  | 'proctored_required'
-  | 'in_person_practical'
-  | 'supervisor_attestation';
+  'practice_sufficient' | 'proctored_required' | 'in_person_practical' | 'supervisor_attestation';
 
 export interface LearningOutcome {
   readonly code: string;

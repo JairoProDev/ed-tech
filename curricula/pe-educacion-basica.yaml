@@ -219,8 +219,18 @@ programs:
       - { slug: conteo-cardinalidad, subject: matematica, examFrequency: 10, expectedPoints: 30 }
       - { slug: adicion-sustraccion, subject: matematica, examFrequency: 10, expectedPoints: 30 }
       - { slug: geometria-figuras, subject: matematica, examFrequency: 5, expectedPoints: 15 }
-      - { slug: conciencia-fonologica, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
-      - { slug: decodificacion-lectora, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - {
+          slug: conciencia-fonologica,
+          subject: comunicacion,
+          examFrequency: 12,
+          expectedPoints: 36,
+        }
+      - {
+          slug: decodificacion-lectora,
+          subject: comunicacion,
+          examFrequency: 12,
+          expectedPoints: 36,
+        }
       - { slug: seres-vivos, subject: ciencia, examFrequency: 6, expectedPoints: 18 }
       - { slug: identidad-convivencia, subject: sociales, examFrequency: 6, expectedPoints: 18 }
 
@@ -244,7 +254,12 @@ programs:
     kind: school_grade
     objective: progression
     concepts:
-      - { slug: multiplicacion-division, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - {
+          slug: multiplicacion-division,
+          subject: matematica,
+          examFrequency: 12,
+          expectedPoints: 36,
+        }
       - { slug: medicion-magnitudes, subject: matematica, examFrequency: 7, expectedPoints: 21 }
       - { slug: estadistica-basica, subject: matematica, examFrequency: 5, expectedPoints: 15 }
       - { slug: comprension-literal, subject: comunicacion, examFrequency: 10, expectedPoints: 30 }
@@ -260,7 +275,12 @@ programs:
       - { slug: fracciones-basicas, subject: matematica, examFrequency: 12, expectedPoints: 36 }
       - { slug: perimetro-area, subject: matematica, examFrequency: 8, expectedPoints: 24 }
       - { slug: multiplicacion-division, subject: matematica, examFrequency: 8, expectedPoints: 24 }
-      - { slug: comprension-inferencial, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - {
+          slug: comprension-inferencial,
+          subject: comunicacion,
+          examFrequency: 12,
+          expectedPoints: 36,
+        }
       - { slug: produccion-textos, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
       - { slug: ecosistemas-basico, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
       - { slug: ciudadania-basica, subject: sociales, examFrequency: 6, expectedPoints: 18 }
@@ -274,7 +294,12 @@ programs:
       - { slug: fracciones-basicas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
       - { slug: perimetro-area, subject: matematica, examFrequency: 7, expectedPoints: 21 }
       - { slug: probabilidad-basica, subject: matematica, examFrequency: 5, expectedPoints: 15 }
-      - { slug: comprension-inferencial, subject: comunicacion, examFrequency: 11, expectedPoints: 33 }
+      - {
+          slug: comprension-inferencial,
+          subject: comunicacion,
+          examFrequency: 11,
+          expectedPoints: 33,
+        }
       - { slug: tipos-textuales, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
       - { slug: fuerzas-movimiento, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
       - { slug: tierra-universo, subject: ciencia, examFrequency: 5, expectedPoints: 15 }
@@ -320,7 +345,12 @@ programs:
     objective: progression
     concepts:
       - { slug: porcentajes, subject: matematica, examFrequency: 9, expectedPoints: 27 }
-      - { slug: expresiones-algebraicas, subject: matematica, examFrequency: 11, expectedPoints: 33 }
+      - {
+          slug: expresiones-algebraicas,
+          subject: matematica,
+          examFrequency: 11,
+          expectedPoints: 33,
+        }
       - { slug: ecuaciones-lineales, subject: matematica, examFrequency: 11, expectedPoints: 33 }
       - { slug: geometria-plana, subject: matematica, examFrequency: 8, expectedPoints: 24 }
       - { slug: circunferencia, subject: matematica, examFrequency: 6, expectedPoints: 18 }
@@ -358,7 +388,12 @@ programs:
       - { slug: funciones-cuadraticas, subject: matematica, examFrequency: 9, expectedPoints: 27 }
       - { slug: inecuaciones, subject: matematica, examFrequency: 8, expectedPoints: 24 }
       - { slug: geometria-espacio, subject: matematica, examFrequency: 8, expectedPoints: 24 }
-      - { slug: identidades-trigonometricas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - {
+          slug: identidades-trigonometricas,
+          subject: matematica,
+          examFrequency: 8,
+          expectedPoints: 24,
+        }
       - { slug: literatura-universal, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
       - { slug: razonamiento-verbal, subject: comunicacion, examFrequency: 10, expectedPoints: 30 }
       - { slug: nomenclatura-inorganica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
@@ -373,8 +408,18 @@ programs:
     objective: progression
     concepts:
       - { slug: logaritmos, subject: matematica, examFrequency: 9, expectedPoints: 27 }
-      - { slug: razonamiento-matematico, subject: matematica, examFrequency: 12, expectedPoints: 36 }
-      - { slug: identidades-trigonometricas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - {
+          slug: razonamiento-matematico,
+          subject: matematica,
+          examFrequency: 12,
+          expectedPoints: 36,
+        }
+      - {
+          slug: identidades-trigonometricas,
+          subject: matematica,
+          examFrequency: 8,
+          expectedPoints: 24,
+        }
       - { slug: inecuaciones, subject: matematica, examFrequency: 7, expectedPoints: 21 }
       - { slug: razonamiento-verbal, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
       - { slug: comprension-lectora, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }

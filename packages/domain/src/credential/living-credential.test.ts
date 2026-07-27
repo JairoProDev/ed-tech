@@ -60,18 +60,14 @@ describe('assessEligibility', () => {
   });
 
   it('refuses gold without proctored evidence, however strong the practice record', () => {
-    const r = assessEligibility(
-      evidence({ proctoredItems: 0, highestTier: 'verified' }),
-    );
+    const r = assessEligibility(evidence({ proctoredItems: 0, highestTier: 'verified' }));
     expect(r.level).not.toBe('gold');
     expect(r.level).not.toBe('diamond');
   });
 
   it('refuses a credential when the estimate is too uncertain, even at high mastery', () => {
     // This is the crux: high mastery with wide error bars is not a claim we sign.
-    const r = assessEligibility(
-      evidence({ masteryByConcept: conceptStates(10, 0.97, 0.45, 90) }),
-    );
+    const r = assessEligibility(evidence({ masteryByConcept: conceptStates(10, 0.97, 0.45, 90) }));
     expect(r.eligible).toBe(false);
     expect(r.shortfalls.some((s) => s.includes('uncertainty'))).toBe(true);
   });
@@ -198,7 +194,10 @@ describe('living credential decay', () => {
 
   it('surfaces the weakest concepts first', () => {
     const map = new Map<string, MasteryState>([
-      ['strong', { ...emptyMasteryState('strong'), mastery: 0.9, stability: 500, evidenceCount: 20 }],
+      [
+        'strong',
+        { ...emptyMasteryState('strong'), mastery: 0.9, stability: 500, evidenceCount: 20 },
+      ],
       ['weak', { ...emptyMasteryState('weak'), mastery: 0.9, stability: 3, evidenceCount: 20 }],
     ]);
     const model = buildDecayModel(evidence({ masteryByConcept: map }), issuedAt);
@@ -210,8 +209,14 @@ describe('living credential decay', () => {
 describe('revalidationScope', () => {
   it('targets only the concepts that actually decayed', () => {
     const map = new Map<string, MasteryState>([
-      ['durable', { ...emptyMasteryState('durable'), mastery: 0.9, stability: 2000, evidenceCount: 20 }],
-      ['fragile', { ...emptyMasteryState('fragile'), mastery: 0.9, stability: 2, evidenceCount: 20 }],
+      [
+        'durable',
+        { ...emptyMasteryState('durable'), mastery: 0.9, stability: 2000, evidenceCount: 20 },
+      ],
+      [
+        'fragile',
+        { ...emptyMasteryState('fragile'), mastery: 0.9, stability: 2, evidenceCount: 20 },
+      ],
     ]);
     const issuedAt = new Date('2026-01-01T00:00:00Z');
     const model = buildDecayModel(evidence({ masteryByConcept: map }), issuedAt);

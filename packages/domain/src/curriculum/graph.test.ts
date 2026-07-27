@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { ConceptGraph, CycleError } from './graph.js';
-import { assessReadiness, detectFoundationDecay, learningFrontier, pathToConcept } from './readiness.js';
-import { emptyMasteryState, type ConceptEdge, type ConceptNode, type MasteryState } from '../types.js';
+import {
+  assessReadiness,
+  detectFoundationDecay,
+  learningFrontier,
+  pathToConcept,
+} from './readiness.js';
+import {
+  emptyMasteryState,
+  type ConceptEdge,
+  type ConceptNode,
+  type MasteryState,
+} from '../types.js';
 
 const node = (id: string): ConceptNode => ({
   id,
@@ -54,9 +64,9 @@ describe('ConceptGraph construction', () => {
   });
 
   it('rejects edges referencing unknown concepts', () => {
-    expect(() =>
-      ConceptGraph.build({ nodes: [node('a')], edges: [edge('a', 'ghost')] }),
-    ).toThrow(/unknown concept/);
+    expect(() => ConceptGraph.build({ nodes: [node('a')], edges: [edge('a', 'ghost')] })).toThrow(
+      /unknown concept/,
+    );
   });
 
   it('rejects self-edges', () => {
@@ -97,10 +107,12 @@ describe('ConceptGraph construction', () => {
 describe('graph traversal', () => {
   it('reports direct prerequisites and dependents', () => {
     const g = chain();
-    expect(g.prerequisites('cuadraticas').map((e) => e.from).sort()).toEqual([
-      'ecuaciones',
-      'factorizacion',
-    ]);
+    expect(
+      g
+        .prerequisites('cuadraticas')
+        .map((e) => e.from)
+        .sort(),
+    ).toEqual(['ecuaciones', 'factorizacion']);
     expect(g.dependentCount('algebra')).toBe(1);
   });
 
@@ -149,7 +161,11 @@ describe('assessReadiness', () => {
   });
 
   it('blocks a concept whose strong prerequisites are unmet', () => {
-    const r = assessReadiness('cuadraticas', chain(), masteryOf({ ecuaciones: 0.2, factorizacion: 0.9 }));
+    const r = assessReadiness(
+      'cuadraticas',
+      chain(),
+      masteryOf({ ecuaciones: 0.2, factorizacion: 0.9 }),
+    );
     expect(r.ready).toBe(false);
     expect(r.blockedBy.map((b) => b.conceptId)).toContain('ecuaciones');
   });
@@ -224,11 +240,7 @@ describe('pathToConcept', () => {
   });
 
   it('returns just the target when everything beneath it is mastered', () => {
-    const path = pathToConcept(
-      'algebra',
-      chain(),
-      masteryOf({ aritmetica: 0.99 }),
-    );
+    const path = pathToConcept('algebra', chain(), masteryOf({ aritmetica: 0.99 }));
     expect(path).toEqual(['algebra']);
   });
 });
@@ -252,7 +264,12 @@ describe('detectFoundationDecay', () => {
       ['ecuaciones', { ...emptyMasteryState('ecuaciones'), mastery: 0.8, evidenceCount: 20 }],
     ]);
 
-    const findings = detectFoundationDecay(new Set(['algebra', 'ecuaciones']), chain(), mastery, now);
+    const findings = detectFoundationDecay(
+      new Set(['algebra', 'ecuaciones']),
+      chain(),
+      mastery,
+      now,
+    );
     expect(findings).toHaveLength(1);
     expect(findings[0]!.conceptId).toBe('algebra');
     expect(findings[0]!.dependentsAtRisk).toBe(1);
@@ -291,6 +308,8 @@ describe('detectFoundationDecay', () => {
       ],
       ['ecuaciones', { ...emptyMasteryState('ecuaciones'), mastery: 0.8, evidenceCount: 20 }],
     ]);
-    expect(detectFoundationDecay(new Set(['algebra', 'ecuaciones']), chain(), mastery, now)).toHaveLength(0);
+    expect(
+      detectFoundationDecay(new Set(['algebra', 'ecuaciones']), chain(), mastery, now),
+    ).toHaveLength(0);
   });
 });

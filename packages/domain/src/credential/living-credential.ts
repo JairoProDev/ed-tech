@@ -358,8 +358,7 @@ export function computeRetentionToday(
     count++;
   }
 
-  const meanRetention =
-    count > 0 ? sum / count : retrievability(daysSince, model.meanStability);
+  const meanRetention = count > 0 ? sum / count : retrievability(daysSince, model.meanStability);
 
   // Retention of the knowledge, scaled by how well it was known at issue.
   const effective = clamp(meanRetention * model.masteryAtIssue, 0, 1);

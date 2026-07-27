@@ -26,7 +26,11 @@ import { Rng } from '../math/random.js';
 import { effectiveParameters, fisherInformation, irtProbability } from '../psychometrics/irt.js';
 import { exposureFactor } from '../psychometrics/quality.js';
 import { retrievability } from '../memory/fsrs.js';
-import { shouldMaintain, targetRetention, type RetentionContext } from '../memory/retention-policy.js';
+import {
+  shouldMaintain,
+  targetRetention,
+  type RetentionContext,
+} from '../memory/retention-policy.js';
 import { assessReadiness, PREREQUISITE_THRESHOLD } from '../curriculum/readiness.js';
 import type { ConceptGraph } from '../curriculum/graph.js';
 import type { IrtParameters, MasteryState, ProgramConcept, UUID } from '../types.js';

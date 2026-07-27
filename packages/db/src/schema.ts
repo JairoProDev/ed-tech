@@ -32,37 +32,20 @@ type Timestamp = ColumnType<Date, string | Date | undefined, string | Date>;
 type CreatedAt = ColumnType<Date, string | Date | undefined, never>;
 
 export type UserRole =
-  | 'learner'
-  | 'contributor'
-  | 'curator'
-  | 'creator'
-  | 'institution_admin'
-  | 'staff';
+  'learner' | 'contributor' | 'curator' | 'creator' | 'institution_admin' | 'staff';
 
 export type IntegrityTier = 'practice' | 'verified' | 'proctored' | 'in_person';
 export type SessionKind = 'practice' | 'review' | 'mock_exam' | 'assessment';
 export type ContentStatus = 'draft' | 'in_review' | 'published' | 'rejected' | 'retired';
 export type ItemSource = 'community' | 'official_past_exam' | 'ai_generated' | 'institution';
 export type ConceptEdgeType = 'prerequisite' | 'related' | 'refines';
-export type ProgramKind =
-  | 'admission_exam'
-  | 'school_grade'
-  | 'degree'
-  | 'certification'
-  | 'course';
+export type ProgramKind = 'admission_exam' | 'school_grade' | 'degree' | 'certification' | 'course';
 export type RetentionObjective = 'exam_peak' | 'durable' | 'progression';
 export type CredentialLevel = 'bronze' | 'silver' | 'gold' | 'diamond';
 export type DeliveryMode =
-  | 'remote_async'
-  | 'remote_sync'
-  | 'remote_simulated'
-  | 'in_person_facility'
-  | 'in_person_clinical';
+  'remote_async' | 'remote_sync' | 'remote_simulated' | 'in_person_facility' | 'in_person_clinical';
 export type AssessmentRequirement =
-  | 'practice_sufficient'
-  | 'proctored_required'
-  | 'in_person_practical'
-  | 'supervisor_attestation';
+  'practice_sufficient' | 'proctored_required' | 'in_person_practical' | 'supervisor_attestation';
 
 export interface UsersTable {
   id: Generated<string>;

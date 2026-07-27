@@ -26,7 +26,11 @@
 
 import { clamp } from '../math/stats.js';
 import { retrievability } from '../memory/fsrs.js';
-import { targetRetention, type RetentionContext, type RetentionObjective } from '../memory/retention-policy.js';
+import {
+  targetRetention,
+  type RetentionContext,
+  type RetentionObjective,
+} from '../memory/retention-policy.js';
 import { detectFoundationDecay, learningFrontier } from '../curriculum/readiness.js';
 import type { ConceptGraph } from '../curriculum/graph.js';
 import type { MasteryState, ProgramConcept, UUID } from '../types.js';
@@ -239,7 +243,7 @@ function allocationSplit(ctx: PlanContext, dueCount: number, budgetItems: number
   }
 
   // Debt pressure. If far more is due than the budget can serve, escalate.
-  const demandRatio = dueCount * 3 / Math.max(budgetItems, 1);
+  const demandRatio = (dueCount * 3) / Math.max(budgetItems, 1);
   if (demandRatio > 1) {
     maintainShare = clamp(maintainShare + 0.15 * Math.min(demandRatio - 1, 2), 0, 0.9);
   }
@@ -299,7 +303,11 @@ function advanceRationale(ctx: PlanContext, conceptIds: readonly UUID[]): string
   return 'New material where your prerequisites are already in place.';
 }
 
-function overallRationale(ctx: PlanContext, blocks: readonly PlanBlock[], deferred: number): string {
+function overallRationale(
+  ctx: PlanContext,
+  blocks: readonly PlanBlock[],
+  deferred: number,
+): string {
   if (blocks.length === 0) {
     return 'Nothing is due and nothing on your frontier is unlocked. Take the day.';
   }

@@ -131,10 +131,7 @@ export function estimateTheta(
  * which is the number that decides whether a proctored assessment was long
  * enough to certify.
  */
-export function testInformation(
-  thetaValue: number,
-  items: readonly IrtParameters[],
-): number {
+export function testInformation(thetaValue: number, items: readonly IrtParameters[]): number {
   let acc = 0;
   for (const p of items) acc += fisherInformation(thetaValue, effectiveParameters(p));
   return acc;
@@ -154,10 +151,7 @@ export function standardErrorOfMeasurement(
  * 0..1 scale so institutional partners can compare it against the alpha
  * coefficients they already report.
  */
-export function marginalReliability(
-  thetaValue: number,
-  items: readonly IrtParameters[],
-): number {
+export function marginalReliability(thetaValue: number, items: readonly IrtParameters[]): number {
   const info = testInformation(thetaValue, items);
   if (info <= 0) return 0;
   const errorVariance = 1 / info;

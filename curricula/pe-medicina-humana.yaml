@@ -190,7 +190,7 @@ conceptGraph:
     safetyCritical: true
 
   - slug: semiologia-teorica
-    name: "Semiología: fundamentos teóricos"
+    name: 'Semiología: fundamentos teóricos'
     domain: medicina-clinica
     prerequisites: [patologia-general, fisiologia-cardiovascular, fisiologia-respiratoria]
 
@@ -246,27 +246,27 @@ conceptGraph:
     prerequisites: [neurofisiologia, semiologia-teorica, farmacologia-neuro]
 
   - slug: pediatria-teorica
-    name: "Pediatría: bases teóricas"
+    name: 'Pediatría: bases teóricas'
     domain: medicina-clinica
     prerequisites: [embriologia, semiologia-teorica]
 
   - slug: ginecologia-obstetricia-teorica
-    name: "Ginecología y obstetricia: bases teóricas"
+    name: 'Ginecología y obstetricia: bases teóricas'
     domain: medicina-clinica
     prerequisites: [fisiologia-endocrina, embriologia, anatomia-abdominal]
 
   - slug: psiquiatria-teorica
-    name: "Psiquiatría: bases teóricas"
+    name: 'Psiquiatría: bases teóricas'
     domain: medicina-clinica
     prerequisites: [neurofisiologia, farmacologia-neuro]
 
   - slug: cirugia-fundamentos
-    name: "Cirugía: fundamentos teóricos"
+    name: 'Cirugía: fundamentos teóricos'
     domain: medicina-clinica
     prerequisites: [anatomia-abdominal, anatomia-toracica, patologia-sistemica]
 
   - slug: medicina-emergencias-teorica
-    name: "Medicina de emergencias: algoritmos y protocolos"
+    name: 'Medicina de emergencias: algoritmos y protocolos'
     domain: medicina-clinica
     prerequisites: [medicina-interna-cardio, toxicologia]
     safetyCritical: true
@@ -304,8 +304,18 @@ programs:
 
     concepts:
       - { slug: bioquimica-general, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
-      - { slug: farmacologia-general, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
-      - { slug: fisiologia-cardiovascular, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
+      - {
+          slug: farmacologia-general,
+          subject: ciencias-basicas,
+          examFrequency: 0,
+          expectedPoints: 0,
+        }
+      - {
+          slug: fisiologia-cardiovascular,
+          subject: ciencias-basicas,
+          examFrequency: 0,
+          expectedPoints: 0,
+        }
       - { slug: medicina-interna-cardio, subject: clinica, examFrequency: 0, expectedPoints: 0 }
 
     units:

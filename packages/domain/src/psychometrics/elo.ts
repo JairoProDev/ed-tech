@@ -122,9 +122,7 @@ export function eloToIrt(
  * concept, which is a genuine empirical prior, and fall back to 0 (population
  * median ability) when the concept is itself new.
  */
-export function coldStartDifficulty(
-  calibratedSiblingDifficulties: readonly number[],
-): number {
+export function coldStartDifficulty(calibratedSiblingDifficulties: readonly number[]): number {
   if (calibratedSiblingDifficulties.length === 0) return 0;
   let acc = 0;
   for (const b of calibratedSiblingDifficulties) acc += b;

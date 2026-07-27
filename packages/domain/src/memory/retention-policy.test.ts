@@ -114,9 +114,7 @@ describe('shouldMaintain', () => {
 
   it('never abandons a safety-critical concept', () => {
     expect(
-      shouldMaintain(
-        base({ conceptExpectedPoints: 0, totalPoints: 1000, safetyCritical: true }),
-      ),
+      shouldMaintain(base({ conceptExpectedPoints: 0, totalPoints: 1000, safetyCritical: true })),
     ).toBe(true);
   });
 

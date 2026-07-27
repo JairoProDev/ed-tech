@@ -199,9 +199,7 @@ describe('test information and reliability', () => {
     const short = Array.from({ length: 5 }, () => item);
     const long = Array.from({ length: 60 }, () => item);
     expect(marginalReliability(0, long)).toBeGreaterThan(marginalReliability(0, short));
-    expect(standardErrorOfMeasurement(0, long)).toBeLessThan(
-      standardErrorOfMeasurement(0, short),
-    );
+    expect(standardErrorOfMeasurement(0, long)).toBeLessThan(standardErrorOfMeasurement(0, short));
   });
 
   it('keeps reliability within [0,1]', () => {

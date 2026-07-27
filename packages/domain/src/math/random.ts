@@ -19,7 +19,7 @@ export class Rng {
 
   constructor(seed: number) {
     // Force to uint32 and avoid the degenerate all-zero state.
-    this.state = (seed >>> 0) || 0x9e3779b9;
+    this.state = seed >>> 0 || 0x9e3779b9;
   }
 
   /** Uniform in [0, 1). */

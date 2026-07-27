@@ -205,11 +205,14 @@ programs:
   });
 
   it('warns about an exam subject with no mapped concepts', async () => {
-    const gap = MINIMAL.replace('subject: matematica\n          items: 10', 'subject: fisica\n          items: 10');
-    const result = await withCurricula({ 'a.yaml': gap });
-    expect(result.issues.some((i) => i.severity === 'warning' && i.message.includes('fisica'))).toBe(
-      true,
+    const gap = MINIMAL.replace(
+      'subject: matematica\n          items: 10',
+      'subject: fisica\n          items: 10',
     );
+    const result = await withCurricula({ 'a.yaml': gap });
+    expect(
+      result.issues.some((i) => i.severity === 'warning' && i.message.includes('fisica')),
+    ).toBe(true);
   });
 
   it('rejects expected points that exceed what the exam is worth', async () => {

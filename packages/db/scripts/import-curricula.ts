@@ -27,9 +27,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const dir = process.argv[2]
-    ? resolve(process.argv[2])
-    : resolve(process.cwd(), 'curricula');
+  const dir = process.argv[2] ? resolve(process.argv[2]) : resolve(process.cwd(), 'curricula');
 
   console.log(`validating curricula in ${dir}`);
   const result = await loadCurriculumDirectory(dir);
@@ -168,9 +166,7 @@ async function main(): Promise<void> {
               kind: program.kind,
               admission_mode: program.admissionMode ?? null,
               objective: program.objective,
-              exam_blueprint: program.examBlueprint
-                ? JSON.stringify(program.examBlueprint)
-                : null,
+              exam_blueprint: program.examBlueprint ? JSON.stringify(program.examBlueprint) : null,
               total_credits: program.totalCredits?.toString() ?? null,
               credit_system: program.creditSystem ?? null,
               language: program.language,

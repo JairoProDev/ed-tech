@@ -22,8 +22,12 @@
     "db:migrate": "pnpm --filter @diveredu/db migrate",
     "db:seed": "pnpm --filter @diveredu/db seed",
     "db:studio": "pnpm --filter @diveredu/db studio",
-    "curriculum:compile": "pnpm --filter @diveredu/curriculum compile",
-    "verify": "turbo run typecheck lint test"
+    "curriculum:compile": "tsx packages/curriculum/src/cli.ts compile",
+    "verify": "turbo run typecheck lint test",
+    "curriculum:lint": "tsx packages/curriculum/src/cli.ts lint",
+    "curriculum:report": "tsx packages/curriculum/src/cli.ts report",
+    "db:import": "pnpm --filter @diveredu/db run import",
+    "eval": "pnpm --filter @diveredu/domain run eval"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

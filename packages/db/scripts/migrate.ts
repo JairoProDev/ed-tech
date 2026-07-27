@@ -65,9 +65,7 @@ async function main(): Promise<void> {
     );
     const applied = new Map(rows.map((r) => [r.name, r.checksum]));
 
-    const files = (await readdir(MIGRATIONS_DIR))
-      .filter((f) => f.endsWith('.sql'))
-      .sort();
+    const files = (await readdir(MIGRATIONS_DIR)).filter((f) => f.endsWith('.sql')).sort();
 
     if (files.length === 0) {
       console.warn('no migration files found');

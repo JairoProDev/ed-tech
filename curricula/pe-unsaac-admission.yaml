@@ -105,7 +105,7 @@ conceptGraph:
 
   # ── Geometry and trigonometry ──
   - slug: geometria-plana
-    name: "Geometría plana: triángulos y cuadriláteros"
+    name: 'Geometría plana: triángulos y cuadriláteros'
     domain: matematica
     prerequisites: [operaciones-basicas]
 
@@ -115,7 +115,7 @@ conceptGraph:
     prerequisites: [geometria-plana]
 
   - slug: geometria-espacio
-    name: "Geometría del espacio: sólidos"
+    name: 'Geometría del espacio: sólidos'
     domain: matematica
     prerequisites: [geometria-plana, circunferencia]
 
@@ -197,7 +197,7 @@ conceptGraph:
     prerequisites: [estequiometria, porcentajes]
 
   - slug: quimica-organica
-    name: "Química orgánica: hidrocarburos y grupos funcionales"
+    name: 'Química orgánica: hidrocarburos y grupos funcionales'
     domain: quimica
     prerequisites: [enlace-quimico]
 
@@ -208,12 +208,12 @@ conceptGraph:
     prerequisites: [quimica-organica]
 
   - slug: celula
-    name: "Célula: estructura y función"
+    name: 'Célula: estructura y función'
     domain: biologia
     prerequisites: [biomoleculas]
 
   - slug: division-celular
-    name: "División celular: mitosis y meiosis"
+    name: 'División celular: mitosis y meiosis'
     domain: biologia
     prerequisites: [celula]
 
@@ -358,63 +358,351 @@ programs:
     # as soon as real response data exists. `seeded: true` keeps that visible so
     # a first guess never ossifies into an apparent measurement.
     concepts:
-      - { slug: operaciones-basicas, subject: matematica, topic: Aritmética, examFrequency: 3, expectedPoints: 60 }
-      - { slug: razones-proporciones, subject: matematica, topic: Aritmética, examFrequency: 3, expectedPoints: 60 }
-      - { slug: porcentajes, subject: matematica, topic: Aritmética, examFrequency: 2, expectedPoints: 40 }
-      - { slug: teoria-numeros, subject: matematica, topic: Aritmética, examFrequency: 2, expectedPoints: 40 }
-      - { slug: expresiones-algebraicas, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: productos-notables, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: factorizacion, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
-      - { slug: ecuaciones-lineales, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: sistemas-ecuaciones, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: radicales, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: ecuaciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
-      - { slug: inecuaciones, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: funciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: logaritmos, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
-      - { slug: geometria-plana, subject: matematica, topic: Geometría, examFrequency: 3, expectedPoints: 60 }
-      - { slug: circunferencia, subject: matematica, topic: Geometría, examFrequency: 2, expectedPoints: 40 }
-      - { slug: geometria-espacio, subject: matematica, topic: Geometría, examFrequency: 2, expectedPoints: 40 }
-      - { slug: razones-trigonometricas, subject: matematica, topic: Trigonometría, examFrequency: 2, expectedPoints: 40 }
-      - { slug: identidades-trigonometricas, subject: matematica, topic: Trigonometría, examFrequency: 2, expectedPoints: 40 }
-      - { slug: razonamiento-matematico, subject: matematica, topic: Razonamiento, examFrequency: 2, expectedPoints: 40 }
+      - {
+          slug: operaciones-basicas,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: razones-proporciones,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: porcentajes,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: teoria-numeros,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: expresiones-algebraicas,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: productos-notables,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: factorizacion,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: ecuaciones-lineales,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: sistemas-ecuaciones,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: radicales,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: ecuaciones-cuadraticas,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: inecuaciones,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: funciones-cuadraticas,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: logaritmos,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: geometria-plana,
+          subject: matematica,
+          topic: Geometría,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: circunferencia,
+          subject: matematica,
+          topic: Geometría,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: geometria-espacio,
+          subject: matematica,
+          topic: Geometría,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: razones-trigonometricas,
+          subject: matematica,
+          topic: Trigonometría,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: identidades-trigonometricas,
+          subject: matematica,
+          topic: Trigonometría,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
+      - {
+          slug: razonamiento-matematico,
+          subject: matematica,
+          topic: Razonamiento,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
 
-      - { slug: analisis-dimensional, subject: fisica, topic: Introducción, examFrequency: 4, expectedPoints: 80 }
-      - { slug: cinematica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
+      - {
+          slug: analisis-dimensional,
+          subject: fisica,
+          topic: Introducción,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: cinematica,
+          subject: fisica,
+          topic: Mecánica,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
       - { slug: dinamica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
-      - { slug: trabajo-energia, subject: fisica, topic: Mecánica, examFrequency: 5, expectedPoints: 100 }
-      - { slug: calor-termodinamica, subject: fisica, topic: Calor, examFrequency: 4, expectedPoints: 80 }
-      - { slug: electrostatica, subject: fisica, topic: Electricidad, examFrequency: 3, expectedPoints: 60 }
-      - { slug: circuitos-electricos, subject: fisica, topic: Electricidad, examFrequency: 2, expectedPoints: 40 }
+      - {
+          slug: trabajo-energia,
+          subject: fisica,
+          topic: Mecánica,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: calor-termodinamica,
+          subject: fisica,
+          topic: Calor,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: electrostatica,
+          subject: fisica,
+          topic: Electricidad,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: circuitos-electricos,
+          subject: fisica,
+          topic: Electricidad,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
 
-      - { slug: estructura-atomica, subject: quimica, topic: Materia, examFrequency: 5, expectedPoints: 100 }
-      - { slug: tabla-periodica, subject: quimica, topic: Materia, examFrequency: 4, expectedPoints: 80 }
-      - { slug: enlace-quimico, subject: quimica, topic: Enlace, examFrequency: 5, expectedPoints: 100 }
-      - { slug: nomenclatura-inorganica, subject: quimica, topic: Enlace, examFrequency: 4, expectedPoints: 80 }
-      - { slug: estequiometria, subject: quimica, topic: Estequiometría, examFrequency: 6, expectedPoints: 120 }
-      - { slug: soluciones, subject: quimica, topic: Soluciones, examFrequency: 3, expectedPoints: 60 }
-      - { slug: quimica-organica, subject: quimica, topic: Orgánica, examFrequency: 3, expectedPoints: 60 }
+      - {
+          slug: estructura-atomica,
+          subject: quimica,
+          topic: Materia,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: tabla-periodica,
+          subject: quimica,
+          topic: Materia,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: enlace-quimico,
+          subject: quimica,
+          topic: Enlace,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: nomenclatura-inorganica,
+          subject: quimica,
+          topic: Enlace,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: estequiometria,
+          subject: quimica,
+          topic: Estequiometría,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: soluciones,
+          subject: quimica,
+          topic: Soluciones,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: quimica-organica,
+          subject: quimica,
+          topic: Orgánica,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
 
-      - { slug: biomoleculas, subject: biologia, topic: Bioquímica, examFrequency: 4, expectedPoints: 80 }
+      - {
+          slug: biomoleculas,
+          subject: biologia,
+          topic: Bioquímica,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
       - { slug: celula, subject: biologia, topic: Célula, examFrequency: 6, expectedPoints: 120 }
-      - { slug: division-celular, subject: biologia, topic: Célula, examFrequency: 4, expectedPoints: 80 }
-      - { slug: genetica-mendeliana, subject: biologia, topic: Genética, examFrequency: 5, expectedPoints: 100 }
-      - { slug: sistemas-humanos, subject: biologia, topic: Anatomía, examFrequency: 4, expectedPoints: 80 }
+      - {
+          slug: division-celular,
+          subject: biologia,
+          topic: Célula,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: genetica-mendeliana,
+          subject: biologia,
+          topic: Genética,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: sistemas-humanos,
+          subject: biologia,
+          topic: Anatomía,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
       - { slug: ecologia, subject: biologia, topic: Ecología, examFrequency: 2, expectedPoints: 40 }
 
-      - { slug: comprension-lectora, subject: comunicacion, topic: Comprensión, examFrequency: 14, expectedPoints: 280 }
-      - { slug: razonamiento-verbal, subject: comunicacion, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
-      - { slug: ortografia, subject: comunicacion, topic: Normativa, examFrequency: 6, expectedPoints: 120 }
-      - { slug: gramatica, subject: comunicacion, topic: Normativa, examFrequency: 5, expectedPoints: 100 }
-      - { slug: literatura-peruana, subject: comunicacion, topic: Literatura, examFrequency: 3, expectedPoints: 60 }
-      - { slug: literatura-universal, subject: comunicacion, topic: Literatura, examFrequency: 2, expectedPoints: 40 }
+      - {
+          slug: comprension-lectora,
+          subject: comunicacion,
+          topic: Comprensión,
+          examFrequency: 14,
+          expectedPoints: 280,
+        }
+      - {
+          slug: razonamiento-verbal,
+          subject: comunicacion,
+          topic: Razonamiento,
+          examFrequency: 10,
+          expectedPoints: 200,
+        }
+      - {
+          slug: ortografia,
+          subject: comunicacion,
+          topic: Normativa,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: gramatica,
+          subject: comunicacion,
+          topic: Normativa,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: literatura-peruana,
+          subject: comunicacion,
+          topic: Literatura,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: literatura-universal,
+          subject: comunicacion,
+          topic: Literatura,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
 
-      - { slug: historia-peru, subject: sociales, topic: Historia, examFrequency: 10, expectedPoints: 200 }
-      - { slug: historia-universal, subject: sociales, topic: Historia, examFrequency: 6, expectedPoints: 120 }
-      - { slug: geografia, subject: sociales, topic: Geografía, examFrequency: 7, expectedPoints: 140 }
-      - { slug: educacion-civica, subject: sociales, topic: Cívica, examFrequency: 5, expectedPoints: 100 }
+      - {
+          slug: historia-peru,
+          subject: sociales,
+          topic: Historia,
+          examFrequency: 10,
+          expectedPoints: 200,
+        }
+      - {
+          slug: historia-universal,
+          subject: sociales,
+          topic: Historia,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: geografia,
+          subject: sociales,
+          topic: Geografía,
+          examFrequency: 7,
+          expectedPoints: 140,
+        }
+      - {
+          slug: educacion-civica,
+          subject: sociales,
+          topic: Cívica,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
       - { slug: economia, subject: sociales, topic: Economía, examFrequency: 4, expectedPoints: 80 }
-      - { slug: filosofia, subject: sociales, topic: Filosofía, examFrequency: 3, expectedPoints: 60 }
+      - {
+          slug: filosofia,
+          subject: sociales,
+          topic: Filosofía,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
 
   # ═════════════════════════════════════════════════════════════════════════
   - slug: grupo-c
@@ -464,42 +752,228 @@ programs:
     # prioritisation changes. Rebuilding content per program would make that
     # impossible.
     concepts:
-      - { slug: biomoleculas, subject: biologia, topic: Bioquímica, examFrequency: 8, expectedPoints: 160 }
+      - {
+          slug: biomoleculas,
+          subject: biologia,
+          topic: Bioquímica,
+          examFrequency: 8,
+          expectedPoints: 160,
+        }
       - { slug: celula, subject: biologia, topic: Célula, examFrequency: 10, expectedPoints: 200 }
-      - { slug: division-celular, subject: biologia, topic: Célula, examFrequency: 7, expectedPoints: 140 }
-      - { slug: genetica-mendeliana, subject: biologia, topic: Genética, examFrequency: 9, expectedPoints: 180 }
-      - { slug: sistemas-humanos, subject: biologia, topic: Anatomía, examFrequency: 8, expectedPoints: 160 }
+      - {
+          slug: division-celular,
+          subject: biologia,
+          topic: Célula,
+          examFrequency: 7,
+          expectedPoints: 140,
+        }
+      - {
+          slug: genetica-mendeliana,
+          subject: biologia,
+          topic: Genética,
+          examFrequency: 9,
+          expectedPoints: 180,
+        }
+      - {
+          slug: sistemas-humanos,
+          subject: biologia,
+          topic: Anatomía,
+          examFrequency: 8,
+          expectedPoints: 160,
+        }
       - { slug: ecologia, subject: biologia, topic: Ecología, examFrequency: 3, expectedPoints: 60 }
 
-      - { slug: estructura-atomica, subject: quimica, topic: Materia, examFrequency: 6, expectedPoints: 120 }
-      - { slug: tabla-periodica, subject: quimica, topic: Materia, examFrequency: 5, expectedPoints: 100 }
-      - { slug: enlace-quimico, subject: quimica, topic: Enlace, examFrequency: 6, expectedPoints: 120 }
-      - { slug: nomenclatura-inorganica, subject: quimica, topic: Enlace, examFrequency: 4, expectedPoints: 80 }
-      - { slug: estequiometria, subject: quimica, topic: Estequiometría, examFrequency: 7, expectedPoints: 140 }
-      - { slug: soluciones, subject: quimica, topic: Soluciones, examFrequency: 4, expectedPoints: 80 }
-      - { slug: quimica-organica, subject: quimica, topic: Orgánica, examFrequency: 3, expectedPoints: 60 }
+      - {
+          slug: estructura-atomica,
+          subject: quimica,
+          topic: Materia,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: tabla-periodica,
+          subject: quimica,
+          topic: Materia,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: enlace-quimico,
+          subject: quimica,
+          topic: Enlace,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: nomenclatura-inorganica,
+          subject: quimica,
+          topic: Enlace,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: estequiometria,
+          subject: quimica,
+          topic: Estequiometría,
+          examFrequency: 7,
+          expectedPoints: 140,
+        }
+      - {
+          slug: soluciones,
+          subject: quimica,
+          topic: Soluciones,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: quimica-organica,
+          subject: quimica,
+          topic: Orgánica,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
 
-      - { slug: operaciones-basicas, subject: matematica, topic: Aritmética, examFrequency: 4, expectedPoints: 80 }
-      - { slug: razones-proporciones, subject: matematica, topic: Aritmética, examFrequency: 5, expectedPoints: 100 }
-      - { slug: porcentajes, subject: matematica, topic: Aritmética, examFrequency: 4, expectedPoints: 80 }
-      - { slug: ecuaciones-lineales, subject: matematica, topic: Álgebra, examFrequency: 4, expectedPoints: 80 }
-      - { slug: ecuaciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
-      - { slug: razonamiento-matematico, subject: matematica, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
+      - {
+          slug: operaciones-basicas,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: razones-proporciones,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: porcentajes,
+          subject: matematica,
+          topic: Aritmética,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: ecuaciones-lineales,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: ecuaciones-cuadraticas,
+          subject: matematica,
+          topic: Álgebra,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: razonamiento-matematico,
+          subject: matematica,
+          topic: Razonamiento,
+          examFrequency: 10,
+          expectedPoints: 200,
+        }
 
-      - { slug: analisis-dimensional, subject: fisica, topic: Introducción, examFrequency: 4, expectedPoints: 80 }
-      - { slug: cinematica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
+      - {
+          slug: analisis-dimensional,
+          subject: fisica,
+          topic: Introducción,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }
+      - {
+          slug: cinematica,
+          subject: fisica,
+          topic: Mecánica,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
       - { slug: dinamica, subject: fisica, topic: Mecánica, examFrequency: 5, expectedPoints: 100 }
-      - { slug: trabajo-energia, subject: fisica, topic: Mecánica, examFrequency: 3, expectedPoints: 60 }
-      - { slug: calor-termodinamica, subject: fisica, topic: Calor, examFrequency: 2, expectedPoints: 40 }
+      - {
+          slug: trabajo-energia,
+          subject: fisica,
+          topic: Mecánica,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
+      - {
+          slug: calor-termodinamica,
+          subject: fisica,
+          topic: Calor,
+          examFrequency: 2,
+          expectedPoints: 40,
+        }
 
-      - { slug: comprension-lectora, subject: comunicacion, topic: Comprensión, examFrequency: 15, expectedPoints: 300 }
-      - { slug: razonamiento-verbal, subject: comunicacion, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
-      - { slug: ortografia, subject: comunicacion, topic: Normativa, examFrequency: 7, expectedPoints: 140 }
-      - { slug: gramatica, subject: comunicacion, topic: Normativa, examFrequency: 5, expectedPoints: 100 }
-      - { slug: literatura-peruana, subject: comunicacion, topic: Literatura, examFrequency: 3, expectedPoints: 60 }
+      - {
+          slug: comprension-lectora,
+          subject: comunicacion,
+          topic: Comprensión,
+          examFrequency: 15,
+          expectedPoints: 300,
+        }
+      - {
+          slug: razonamiento-verbal,
+          subject: comunicacion,
+          topic: Razonamiento,
+          examFrequency: 10,
+          expectedPoints: 200,
+        }
+      - {
+          slug: ortografia,
+          subject: comunicacion,
+          topic: Normativa,
+          examFrequency: 7,
+          expectedPoints: 140,
+        }
+      - {
+          slug: gramatica,
+          subject: comunicacion,
+          topic: Normativa,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: literatura-peruana,
+          subject: comunicacion,
+          topic: Literatura,
+          examFrequency: 3,
+          expectedPoints: 60,
+        }
 
-      - { slug: historia-peru, subject: sociales, topic: Historia, examFrequency: 9, expectedPoints: 180 }
-      - { slug: historia-universal, subject: sociales, topic: Historia, examFrequency: 5, expectedPoints: 100 }
-      - { slug: geografia, subject: sociales, topic: Geografía, examFrequency: 6, expectedPoints: 120 }
-      - { slug: educacion-civica, subject: sociales, topic: Cívica, examFrequency: 6, expectedPoints: 120 }
-      - { slug: filosofia, subject: sociales, topic: Filosofía, examFrequency: 4, expectedPoints: 80 }
+      - {
+          slug: historia-peru,
+          subject: sociales,
+          topic: Historia,
+          examFrequency: 9,
+          expectedPoints: 180,
+        }
+      - {
+          slug: historia-universal,
+          subject: sociales,
+          topic: Historia,
+          examFrequency: 5,
+          expectedPoints: 100,
+        }
+      - {
+          slug: geografia,
+          subject: sociales,
+          topic: Geografía,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: educacion-civica,
+          subject: sociales,
+          topic: Cívica,
+          examFrequency: 6,
+          expectedPoints: 120,
+        }
+      - {
+          slug: filosofia,
+          subject: sociales,
+          topic: Filosofía,
+          examFrequency: 4,
+          expectedPoints: 80,
+        }

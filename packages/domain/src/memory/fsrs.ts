@@ -73,7 +73,10 @@ export function nextInterval(stability: number, targetRetention: number): number
 }
 
 /** Stability after a learner's very first review of a concept. */
-export function initialStability(grade: Grade, weights: FsrsWeights = FSRS5_DEFAULT_WEIGHTS): number {
+export function initialStability(
+  grade: Grade,
+  weights: FsrsWeights = FSRS5_DEFAULT_WEIGHTS,
+): number {
   return clamp(w(weights, grade - 1), MIN_STABILITY, MAX_STABILITY);
 }
 

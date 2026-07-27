@@ -135,9 +135,9 @@ describe('deriveGrade', () => {
         fc.integer({ min: 0, max: 5 }),
         fc.double({ min: 0, max: 5, noNaN: true }),
         (hints, timeRatio) => {
-          expect(deriveGrade({ isCorrect: false, hintsUsed: hints, timeRatio, confidence: 5 })).toBe(
-            Grade.Again,
-          );
+          expect(
+            deriveGrade({ isCorrect: false, hintsUsed: hints, timeRatio, confidence: 5 }),
+          ).toBe(Grade.Again);
         },
       ),
     );

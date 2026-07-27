@@ -22,14 +22,15 @@ import {
 } from '@diveredu/domain/scheduling';
 import { eloUpdate, effectiveParameters } from '@diveredu/domain/psychometrics';
 import { assessIntegrity, countPatternInversions } from '@diveredu/domain/integrity';
-import { DEFAULT_IRT_PRIOR, type IntegrityTier, type IrtParameters, type UUID } from '@diveredu/domain';
+import {
+  DEFAULT_IRT_PRIOR,
+  type IntegrityTier,
+  type IrtParameters,
+  type UUID,
+} from '@diveredu/domain';
 import { sql, type Db } from '@diveredu/db';
 import { loadProgramContext, type ProgramContext } from './curriculum-service.js';
-import {
-  computeMasteryUpdate,
-  loadMasteryStates,
-  persistMasteryState,
-} from './mastery-service.js';
+import { computeMasteryUpdate, loadMasteryStates, persistMasteryState } from './mastery-service.js';
 
 const DEFAULT_SESSION_LENGTH = 20;
 const MAX_SESSION_LENGTH = 120;
@@ -38,11 +39,7 @@ const DEFAULT_EXPECTED_TIME_MS = 45_000;
 export class SessionError extends Error {
   constructor(
     readonly code:
-      | 'session_closed'
-      | 'item_not_in_session'
-      | 'already_answered'
-      | 'not_found'
-      | 'forbidden',
+      'session_closed' | 'item_not_in_session' | 'already_answered' | 'not_found' | 'forbidden',
     message: string,
   ) {
     super(message);
@@ -67,10 +64,7 @@ export interface StartSessionResult {
   readonly program: ProgramContext;
 }
 
-export async function startSession(
-  db: Db,
-  input: StartSessionInput,
-): Promise<StartSessionResult> {
+export async function startSession(db: Db, input: StartSessionInput): Promise<StartSessionResult> {
   const now = input.now ?? new Date();
 
   const goal = await db
@@ -101,9 +95,7 @@ export async function startSession(
   const sessionId = randomUUID();
   const length = Math.min(input.length ?? DEFAULT_SESSION_LENGTH, MAX_SESSION_LENGTH);
   const daysToTarget = goal.target_date
-    ? Math.ceil(
-        (new Date(String(goal.target_date)).getTime() - now.getTime()) / 86_400_000,
-      )
+    ? Math.ceil((new Date(String(goal.target_date)).getTime() - now.getTime()) / 86_400_000)
     : null;
 
   const selectionContext: SelectionContext = {
@@ -498,11 +490,9 @@ export async function closeSession(
     .where('id', '=', sessionId)
     .execute();
 
-  const finalStates = await loadMasteryStates(
-    db,
-    userId,
-    [...new Set(responses.map((r) => r.concept_id))],
-  );
+  const finalStates = await loadMasteryStates(db, userId, [
+    ...new Set(responses.map((r) => r.concept_id)),
+  ]);
 
   const deltas: { conceptId: UUID; before: number; after: number }[] = [];
   const firstPrior = new Map<UUID, number>();
@@ -534,10 +524,7 @@ export async function closeSession(
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-async function loadCandidateItems(
-  db: Db,
-  conceptIds: readonly UUID[],
-): Promise<CandidateItem[]> {
+async function loadCandidateItems(db: Db, conceptIds: readonly UUID[]): Promise<CandidateItem[]> {
   const rows = await db
     .selectFrom('items')
     .select([
@@ -585,10 +572,7 @@ async function loadFullItems(db: Db, itemIds: readonly UUID[]) {
     .where('id', 'in', [...itemIds])
     .execute();
 
-  const map = new Map<
-    UUID,
-    Parameters<typeof toSafeItem>[0]
-  >();
+  const map = new Map<UUID, Parameters<typeof toSafeItem>[0]>();
   for (const row of rows) {
     map.set(row.id, {
       id: row.id,

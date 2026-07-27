@@ -8,8 +8,22 @@ const nextConfig = {
   // edit-refresh loop fast and avoids a build ordering dependency.
   transpilePackages: ['@diveredu/domain', '@diveredu/contracts', '@diveredu/db'],
 
-  experimental: {
-    typedRoutes: true,
+  // Workspace packages are authored as ESM TypeScript and import each other with
+  // explicit `.js` specifiers, which is what the TypeScript spec requires for
+  // ESM output. Webpack resolves those literally and cannot find them, so it
+  // needs to be told that a `.js` specifier may resolve to a `.ts` source file.
+  webpack: (config) => {
+    config.resolve.extensionAlias = {
+      ...config.resolve.extensionAlias,
+      '.js': ['.ts', '.tsx', '.js'],
+      '.mjs': ['.mts', '.mjs'],
+    };
+    return config;
+  },
+
+  turbopack: {
+    resolveAlias: {},
+    resolveExtensions: ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json'],
   },
 
   async headers() {

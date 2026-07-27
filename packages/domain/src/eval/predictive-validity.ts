@@ -504,7 +504,7 @@ function buildSummary(
     Math.abs(bias) < maxScore * 0.02
       ? `Bias: ${bias >= 0 ? '+' : ''}${bias.toFixed(1)} points, negligible.`
       : `Bias: ${bias >= 0 ? '+' : ''}${bias.toFixed(1)} points — the model is systematically ` +
-        `${bias > 0 ? 'OPTIMISTIC, which sets learners up to be disappointed on the day' : 'PESSIMISTIC, which will discourage learners who are on track'}.`,
+          `${bias > 0 ? 'OPTIMISTIC, which sets learners up to be disappointed on the day' : 'PESSIMISTIC, which will discourage learners who are on track'}.`,
   );
 
   return lines.join('\n');

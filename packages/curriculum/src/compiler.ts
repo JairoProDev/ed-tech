@@ -61,9 +61,7 @@ export interface CompiledCurriculum {
  * medical school enrolment in every country. Reporting only the aggregate hides
  * the finding.
  */
-export function deliverabilityByPhase(
-  program: ProgramSpec,
-): readonly PhaseDeliverability[] {
+export function deliverabilityByPhase(program: ProgramSpec): readonly PhaseDeliverability[] {
   if (program.units.length === 0) return [];
 
   const maxYear = Math.max(...program.units.map((u) => u.year));
@@ -115,9 +113,7 @@ export interface CompileResult {
 }
 
 export async function loadCurriculumDirectory(dir: string): Promise<CompileResult> {
-  const entries = (await readdir(dir)).filter(
-    (f) => f.endsWith('.yaml') || f.endsWith('.yml'),
-  );
+  const entries = (await readdir(dir)).filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'));
 
   const issues: CurriculumIssue[] = [];
   const parsed: { file: string; spec: CurriculumFile }[] = [];
@@ -259,7 +255,7 @@ function validateSemantics(
       err(
         `program '${program.slug}' is a degree using the 'exam_peak' objective. That schedules ` +
           'knowledge to peak on a date and decay afterwards, which for a professional ' +
-          "qualification produces exactly the graduate this platform exists to stop producing. " +
+          'qualification produces exactly the graduate this platform exists to stop producing. ' +
           "Use 'durable'.",
       );
     }
@@ -421,26 +417,22 @@ function validateGlobalGraph(
 }
 
 function toDomainUnits(program: ProgramSpec): CreditUnit[] {
-  return program.units.map(
-    (unit): CreditUnit => ({
-      code: unit.code,
-      title: unit.title,
-      credits: unit.credits,
-      year: unit.year,
-      prerequisiteUnits: unit.prerequisiteUnits,
-      outcomes: unit.outcomes.map(
-        (o): LearningOutcome => ({
-          code: o.code,
-          statement: o.statement,
-          deliveryMode: o.deliveryMode,
-          assessment: o.assessment,
-          rationale: o.rationale,
-          conceptSlugs: o.concepts,
-          notionalHours: o.notionalHours,
-        }),
-      ),
-    }),
-  );
+  return program.units.map((unit): CreditUnit => ({
+    code: unit.code,
+    title: unit.title,
+    credits: unit.credits,
+    year: unit.year,
+    prerequisiteUnits: unit.prerequisiteUnits,
+    outcomes: unit.outcomes.map((o): LearningOutcome => ({
+      code: o.code,
+      statement: o.statement,
+      deliveryMode: o.deliveryMode,
+      assessment: o.assessment,
+      rationale: o.rationale,
+      conceptSlugs: o.concepts,
+      notionalHours: o.notionalHours,
+    })),
+  }));
 }
 
 export { toDomainUnits };

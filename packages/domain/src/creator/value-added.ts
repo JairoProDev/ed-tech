@@ -87,7 +87,9 @@ export function assignExplanation(params: {
   /** Rotates the assignment stream, e.g. an ISO week. Prevents permanent lock-in. */
   epoch: string;
   /** Ranking used for the non-random 75%. */
-  preferenceRanker?: (candidates: readonly ExplanationCandidate[]) => readonly ExplanationCandidate[];
+  preferenceRanker?: (
+    candidates: readonly ExplanationCandidate[],
+  ) => readonly ExplanationCandidate[];
 }): AssignmentResult | null {
   const { userId, conceptId, mastery, candidates, epoch } = params;
   if (candidates.length === 0) return null;

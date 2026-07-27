@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  AnswerLeakError,
-  assertNoAnswerLeak,
-  toSafeItem,
-  type FullItem,
-} from './safe-item.js';
+import { AnswerLeakError, assertNoAnswerLeak, toSafeItem, type FullItem } from './safe-item.js';
 import { safeItemSchema } from './api.js';
 
 const fullItem: FullItem = {

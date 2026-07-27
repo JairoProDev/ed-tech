@@ -88,12 +88,8 @@ async function main(): Promise<void> {
             `  Total:            ${report.totalCredits.toFixed(0)} credits, ` +
               `${report.totalHours.toFixed(0)} notional hours`,
           );
-          console.log(
-            `  Fully remote:     ${report.fullyRemoteCredits.toFixed(1)} credits`,
-          );
-          console.log(
-            `  Hybrid (remote):  ${report.partiallyRemoteCredits.toFixed(1)} credits`,
-          );
+          console.log(`  Fully remote:     ${report.fullyRemoteCredits.toFixed(1)} credits`);
+          console.log(`  Hybrid (remote):  ${report.partiallyRemoteCredits.toFixed(1)} credits`);
           console.log(`  In person only:   ${report.inPersonCredits.toFixed(1)} credits`);
           console.log('');
           console.log(
@@ -104,7 +100,9 @@ async function main(): Promise<void> {
           for (const [mode, hours] of Object.entries(report.byMode)) {
             if (hours === 0) continue;
             const pct = report.totalHours > 0 ? (hours / report.totalHours) * 100 : 0;
-            console.log(`    ${mode.padEnd(20)} ${hours.toFixed(0).padStart(6)}h  ${pct.toFixed(1)}%`);
+            console.log(
+              `    ${mode.padEnd(20)} ${hours.toFixed(0).padStart(6)}h  ${pct.toFixed(1)}%`,
+            );
           }
 
           const phases = curriculum.phases.get(programSlug) ?? [];

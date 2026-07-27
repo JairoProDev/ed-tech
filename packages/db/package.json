@@ -12,8 +12,6 @@
   },
   "scripts": {
     "migrate": "tsx scripts/migrate.ts",
-    "verify": "tsx scripts/verify.ts",
-    "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "tsc --noEmit",

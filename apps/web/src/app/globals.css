@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  /* Tabular figures everywhere a measured quantity appears. Numbers that shift
+     width as they change read as unstable, and this product's whole claim is
+     that its numbers are careful. */
+  .figure,
+  table,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      @apply bg-ink text-paper;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-black/[0.08] bg-paper p-6 shadow-sm;
+  }
+
+  .label {
+    @apply text-xs font-medium uppercase tracking-wider text-ink-faint;
+  }
+}

@@ -19,7 +19,12 @@
  *      genuinely hard: usually a badly worded stem or two defensible answers.
  */
 
-import { MIN_RESPONSES_FOR_FULL_CALIBRATION, type IrtParameters, type ItemQualityReport, type ItemStatistics } from '../types.js';
+import {
+  MIN_RESPONSES_FOR_FULL_CALIBRATION,
+  type IrtParameters,
+  type ItemQualityReport,
+  type ItemStatistics,
+} from '../types.js';
 
 export const QC_THRESHOLDS = Object.freeze({
   /** Below this discrimination the item is statistical noise. */
@@ -115,7 +120,8 @@ export function assessItemQuality(
 
   return {
     verdict,
-    reasons: verdict === 'healthy' && reasons.length === 0 ? ['all quality checks passed'] : reasons,
+    reasons:
+      verdict === 'healthy' && reasons.length === 0 ? ['all quality checks passed'] : reasons,
     suspectedMiskey,
   };
 }
@@ -168,7 +174,7 @@ export function analyseDistractors(
         status: 'implausible',
         note:
           `chosen by ${(selectionRate * 100).toFixed(1)}% of learners; not a plausible ` +
-          'misconception — replacing it would raise the item\'s information',
+          "misconception — replacing it would raise the item's information",
       };
     }
 

@@ -186,8 +186,7 @@ export function detectFoundationDecay(
     if (dependents.length === 0) continue;
 
     const elapsedDays = (now.getTime() - state.lastReviewAt.getTime()) / 86_400_000;
-    const r =
-      state.stability > 0 ? (1 + ((19 / 81) * elapsedDays) / state.stability) ** -0.5 : 0;
+    const r = state.stability > 0 ? (1 + ((19 / 81) * elapsedDays) / state.stability) ** -0.5 : 0;
 
     if (r >= 0.7) continue;
 
@@ -203,6 +202,8 @@ export function detectFoundationDecay(
     findings.push({ conceptId, retrievability: r, dependentsAtRisk: atRisk });
   }
 
-  findings.sort((a, b) => b.dependentsAtRisk - a.dependentsAtRisk || a.retrievability - b.retrievability);
+  findings.sort(
+    (a, b) => b.dependentsAtRisk - a.dependentsAtRisk || a.retrievability - b.retrievability,
+  );
   return findings;
 }

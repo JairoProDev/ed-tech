@@ -1,0 +1,205 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  PNPM_VERSION: '10'
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  # Static checks and the pure domain engine. No database needed, so this is the
+  # fastest signal and runs first.
+  # ───────────────────────────────────────────────────────────────────────────
+  verify:
+    name: Typecheck, lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Format check
+        run: pnpm run format:check
+
+      - name: Unit tests with coverage
+        run: pnpm run test
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # The evaluation that matters more than the others.
+  #
+  # If the engine's forecast stops predicting, the adaptive path is noise, the
+  # credential is decoration and the creator payments are a lottery. This gate
+  # blocks the merge.
+  # ───────────────────────────────────────────────────────────────────────────
+  predictive-validity:
+    name: Predictive validity gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run predictive validity simulation
+        run: pnpm --filter @diveredu/domain run eval
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Curriculum linting.
+  #
+  # A curriculum that parses but is wrong -- a prerequisite cycle, a miscounted
+  # blueprint, a dissection classified as remotely deliverable -- fails silently
+  # in production, months later, for one learner at a time. Seconds here.
+  # ───────────────────────────────────────────────────────────────────────────
+  curricula:
+    name: Curriculum lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint all curricula
+        run: pnpm run curriculum:lint
+
+      - name: Report remote deliverability
+        run: pnpm run curriculum:report
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Database invariants against a real PostgreSQL.
+  #
+  # Every guarantee the credential rests on is enforced by the database, so it
+  # must be verified against a real one. A failure here means evidence could be
+  # rewritten or a credential forged.
+  # ───────────────────────────────────────────────────────────────────────────
+  database:
+    name: Migrations and invariants
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: diveredu
+          POSTGRES_PASSWORD: diveredu
+          POSTGRES_DB: diveredu_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://diveredu:diveredu@localhost:5432/diveredu_ci
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations
+        run: pnpm run db:migrate
+
+      - name: Migrations are idempotent
+        run: pnpm run db:migrate
+
+      - name: Verify database invariants
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f packages/db/scripts/verify-invariants.sql
+
+      - name: Import curricula
+        run: pnpm run db:import
+
+      - name: Import is idempotent
+        run: pnpm run db:import
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Answer-key leakage.
+  #
+  # An item bank whose answers have leaked is worthless, and a credential built
+  # on a leaked bank is a fraud. This job exists so that failure is loud.
+  # ───────────────────────────────────────────────────────────────────────────
+  answer-leak:
+    name: Answer key containment
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: SafeItem containment tests
+        run: pnpm --filter @diveredu/contracts run test
+
+      - name: No route may select correct_option into a response
+        run: |
+          # A crude but effective guard: any API route selecting the answer key
+          # must go through toSafeItem. Flags the pattern for human review.
+          if grep -rn --include='*.ts' \
+               -e "correct_option" \
+               apps/web/src/app 2>/dev/null; then
+            echo "::error::An API route references correct_option directly."
+            echo "Item payloads must be built with toSafeItem()."
+            exit 1
+          fi
+          echo "No direct answer-key references in API routes."
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: [verify]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build

@@ -263,28 +263,29 @@ export const masteryResponse = z.object({
 // Content contribution
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const createItemRequest = z.object({
-  conceptId: uuidSchema,
-  stem: z.string().min(10).max(4000),
-  stemMediaUrl: z.string().url().nullable().default(null),
-  options: z
-    .array(
-      z.object({
-        key: optionKeySchema,
-        text: z.string().min(1).max(1000),
-        mediaUrl: z.string().url().nullable().default(null),
-      }),
-    )
-    .min(2)
-    .max(8),
-  correctOption: optionKeySchema,
-  rationale: z.string().min(10).max(4000),
-  /** Why each wrong option is wrong. This is what turns errors into teaching. */
-  distractorNotes: z.record(optionKeySchema, z.string().max(1000)).optional(),
-  hintLadder: z.array(z.string().min(1).max(1000)).max(3).default([]),
-  source: z.enum(['community', 'official_past_exam', 'ai_generated', 'institution']),
-  sourceRef: z.string().max(500).nullable().default(null),
-})
+export const createItemRequest = z
+  .object({
+    conceptId: uuidSchema,
+    stem: z.string().min(10).max(4000),
+    stemMediaUrl: z.string().url().nullable().default(null),
+    options: z
+      .array(
+        z.object({
+          key: optionKeySchema,
+          text: z.string().min(1).max(1000),
+          mediaUrl: z.string().url().nullable().default(null),
+        }),
+      )
+      .min(2)
+      .max(8),
+    correctOption: optionKeySchema,
+    rationale: z.string().min(10).max(4000),
+    /** Why each wrong option is wrong. This is what turns errors into teaching. */
+    distractorNotes: z.record(optionKeySchema, z.string().max(1000)).optional(),
+    hintLadder: z.array(z.string().min(1).max(1000)).max(3).default([]),
+    source: z.enum(['community', 'official_past_exam', 'ai_generated', 'institution']),
+    sourceRef: z.string().max(500).nullable().default(null),
+  })
   .refine((v) => v.options.some((o) => o.key === v.correctOption), {
     message: 'correctOption must match one of the provided option keys',
     path: ['correctOption'],
@@ -323,13 +324,15 @@ export const ingestImageRequest = z.object({
 // Credentials
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const issueCredentialRequest = z.object({
-  goalId: uuidSchema.optional(),
-  conceptScope: z.array(uuidSchema).min(1).optional(),
-  title: z.string().min(3).max(200).optional(),
-}).refine((v) => v.goalId !== undefined || v.conceptScope !== undefined, {
-  message: 'either goalId or conceptScope must be provided',
-});
+export const issueCredentialRequest = z
+  .object({
+    goalId: uuidSchema.optional(),
+    conceptScope: z.array(uuidSchema).min(1).optional(),
+    title: z.string().min(3).max(200).optional(),
+  })
+  .refine((v) => v.goalId !== undefined || v.conceptScope !== undefined, {
+    message: 'either goalId or conceptScope must be provided',
+  });
 
 export const credentialPublicResponse = z.object({
   slug: z.string(),

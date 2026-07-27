@@ -119,9 +119,7 @@ export function computeMasteryUpdate(input: MasteryUpdateInput): MasteryUpdateRe
           lapses: before.lapses,
         };
 
-  const elapsedDays = before.lastReviewAt
-    ? elapsedDaysBetween(before.lastReviewAt, input.now)
-    : 0;
+  const elapsedDays = before.lastReviewAt ? elapsedDaysBetween(before.lastReviewAt, input.now) : 0;
 
   const memory = reviewMemory(memoryBefore, grade, elapsedDays);
 
