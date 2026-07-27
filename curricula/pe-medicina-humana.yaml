@@ -1,0 +1,1098 @@
+version: 1
+
+# ═══════════════════════════════════════════════════════════════════════════
+# MEDICINA HUMANA — 7-year Peruvian medical degree
+#
+# This file exists to answer one question honestly: how much of a medical
+# degree can actually be delivered and assessed at a distance?
+#
+# The honest answer has never been computed, because nobody has done the work of
+# separating what genuinely requires a body in a room from what merely inherits
+# that requirement by tradition. Institutions default to assuming the answer is
+# zero. It is not zero, and it is not one hundred either.
+#
+# So every learning outcome below carries an explicit delivery classification
+# and a written rationale. The rationale is the load-bearing part: it is what an
+# accreditor reads, and it is what makes the resulting percentage a measurement
+# rather than a marketing claim.
+#
+# WHAT WE WILL NEVER CLAIM
+# We cannot teach someone to palpate an abdomen, intubate a patient, run a
+# resuscitation, or hold a scalpel. Those outcomes are classified
+# in_person_clinical or in_person_facility and the platform awards nothing for
+# them. Saying so plainly is what makes the rest credible.
+#
+# Objective is `durable`, never `exam_peak`. A doctor who peaked on exam day and
+# forgot pharmacology by residency is precisely the failure mode of the system
+# we are trying to replace, and reproducing it in software would be
+# unforgivable.
+# ═══════════════════════════════════════════════════════════════════════════
+
+institution:
+  slug: diveredu-medicina
+  name: Diveredu — Programa de Medicina Humana
+  kind: university
+  country: PE
+  region: Nacional
+
+conceptGraph:
+  # ── Year 1: foundations ──
+  - slug: bioquimica-general
+    name: Bioquímica general
+    domain: medicina-basica
+    prerequisites: []
+
+  - slug: biologia-molecular
+    name: Biología molecular y genética
+    domain: medicina-basica
+    prerequisites: [bioquimica-general]
+
+  - slug: metabolismo
+    name: Metabolismo intermediario
+    domain: medicina-basica
+    prerequisites: [bioquimica-general]
+
+  - slug: bioestadistica
+    name: Bioestadística
+    domain: medicina-basica
+    prerequisites: []
+
+  - slug: epidemiologia
+    name: Epidemiología
+    domain: salud-publica
+    prerequisites: [bioestadistica]
+
+  - slug: anatomia-general
+    name: Anatomía general y terminología
+    domain: medicina-basica
+    prerequisites: []
+
+  - slug: anatomia-locomotor
+    name: Anatomía del aparato locomotor
+    domain: medicina-basica
+    prerequisites: [anatomia-general]
+
+  - slug: anatomia-toracica
+    name: Anatomía torácica
+    domain: medicina-basica
+    prerequisites: [anatomia-general]
+
+  - slug: anatomia-abdominal
+    name: Anatomía abdominal y pélvica
+    domain: medicina-basica
+    prerequisites: [anatomia-general]
+
+  - slug: neuroanatomia
+    name: Neuroanatomía
+    domain: medicina-basica
+    prerequisites: [anatomia-general]
+
+  # ── Year 2: structure and function ──
+  - slug: histologia
+    name: Histología
+    domain: medicina-basica
+    prerequisites: [biologia-molecular]
+
+  - slug: embriologia
+    name: Embriología
+    domain: medicina-basica
+    prerequisites: [histologia, biologia-molecular]
+
+  - slug: fisiologia-celular
+    name: Fisiología celular y de membranas
+    domain: medicina-basica
+    prerequisites: [bioquimica-general, histologia]
+
+  - slug: fisiologia-cardiovascular
+    name: Fisiología cardiovascular
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, anatomia-toracica]
+
+  - slug: fisiologia-respiratoria
+    name: Fisiología respiratoria
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, anatomia-toracica]
+
+  - slug: fisiologia-renal
+    name: Fisiología renal y equilibrio ácido-base
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, anatomia-abdominal]
+
+  - slug: fisiologia-digestiva
+    name: Fisiología digestiva
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, anatomia-abdominal]
+
+  - slug: fisiologia-endocrina
+    name: Fisiología endocrina
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, metabolismo]
+
+  - slug: neurofisiologia
+    name: Neurofisiología
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, neuroanatomia]
+
+  # ── Year 3: mechanisms of disease ──
+  - slug: microbiologia
+    name: Microbiología médica
+    domain: medicina-basica
+    prerequisites: [biologia-molecular]
+
+  - slug: inmunologia
+    name: Inmunología
+    domain: medicina-basica
+    prerequisites: [biologia-molecular, histologia]
+
+  - slug: parasitologia
+    name: Parasitología
+    domain: medicina-basica
+    prerequisites: [microbiologia]
+
+  - slug: patologia-general
+    name: Patología general
+    domain: medicina-basica
+    prerequisites: [histologia, inmunologia]
+
+  - slug: patologia-sistemica
+    name: Patología sistémica
+    domain: medicina-basica
+    prerequisites: [patologia-general]
+
+  - slug: farmacologia-general
+    name: Farmacología general y farmacocinética
+    domain: medicina-basica
+    prerequisites: [fisiologia-celular, metabolismo]
+    safetyCritical: true
+
+  - slug: farmacologia-cardiovascular
+    name: Farmacología cardiovascular
+    domain: medicina-basica
+    prerequisites: [farmacologia-general, fisiologia-cardiovascular]
+    safetyCritical: true
+
+  - slug: farmacologia-antimicrobiana
+    name: Farmacología antimicrobiana
+    domain: medicina-basica
+    prerequisites: [farmacologia-general, microbiologia]
+    safetyCritical: true
+
+  - slug: farmacologia-neuro
+    name: Neurofarmacología
+    domain: medicina-basica
+    prerequisites: [farmacologia-general, neurofisiologia]
+    safetyCritical: true
+
+  - slug: toxicologia
+    name: Toxicología clínica
+    domain: medicina-basica
+    prerequisites: [farmacologia-general]
+    safetyCritical: true
+
+  - slug: semiologia-teorica
+    name: "Semiología: fundamentos teóricos"
+    domain: medicina-clinica
+    prerequisites: [patologia-general, fisiologia-cardiovascular, fisiologia-respiratoria]
+
+  - slug: interpretacion-laboratorio
+    name: Interpretación de exámenes de laboratorio
+    domain: medicina-clinica
+    prerequisites: [fisiologia-renal, patologia-general, bioestadistica]
+
+  - slug: interpretacion-imagenes
+    name: Interpretación de imágenes diagnósticas
+    domain: medicina-clinica
+    prerequisites: [anatomia-toracica, anatomia-abdominal]
+
+  - slug: electrocardiografia
+    name: Electrocardiografía
+    domain: medicina-clinica
+    prerequisites: [fisiologia-cardiovascular]
+
+  # ── Years 4-5: clinical reasoning ──
+  - slug: medicina-interna-cardio
+    name: Cardiología clínica
+    domain: medicina-clinica
+    prerequisites: [semiologia-teorica, farmacologia-cardiovascular, electrocardiografia]
+
+  - slug: medicina-interna-neumo
+    name: Neumología clínica
+    domain: medicina-clinica
+    prerequisites: [semiologia-teorica, fisiologia-respiratoria]
+
+  - slug: medicina-interna-gastro
+    name: Gastroenterología clínica
+    domain: medicina-clinica
+    prerequisites: [semiologia-teorica, fisiologia-digestiva]
+
+  - slug: medicina-interna-nefro
+    name: Nefrología clínica
+    domain: medicina-clinica
+    prerequisites: [semiologia-teorica, fisiologia-renal]
+
+  - slug: medicina-interna-endocrino
+    name: Endocrinología clínica
+    domain: medicina-clinica
+    prerequisites: [semiologia-teorica, fisiologia-endocrina]
+
+  - slug: infectologia
+    name: Infectología clínica
+    domain: medicina-clinica
+    prerequisites: [microbiologia, farmacologia-antimicrobiana, semiologia-teorica]
+
+  - slug: neurologia-clinica
+    name: Neurología clínica
+    domain: medicina-clinica
+    prerequisites: [neurofisiologia, semiologia-teorica, farmacologia-neuro]
+
+  - slug: pediatria-teorica
+    name: "Pediatría: bases teóricas"
+    domain: medicina-clinica
+    prerequisites: [embriologia, semiologia-teorica]
+
+  - slug: ginecologia-obstetricia-teorica
+    name: "Ginecología y obstetricia: bases teóricas"
+    domain: medicina-clinica
+    prerequisites: [fisiologia-endocrina, embriologia, anatomia-abdominal]
+
+  - slug: psiquiatria-teorica
+    name: "Psiquiatría: bases teóricas"
+    domain: medicina-clinica
+    prerequisites: [neurofisiologia, farmacologia-neuro]
+
+  - slug: cirugia-fundamentos
+    name: "Cirugía: fundamentos teóricos"
+    domain: medicina-clinica
+    prerequisites: [anatomia-abdominal, anatomia-toracica, patologia-sistemica]
+
+  - slug: medicina-emergencias-teorica
+    name: "Medicina de emergencias: algoritmos y protocolos"
+    domain: medicina-clinica
+    prerequisites: [medicina-interna-cardio, toxicologia]
+    safetyCritical: true
+
+  # ── Cross-cutting ──
+  - slug: etica-medica
+    name: Ética médica y bioética
+    domain: salud-publica
+    prerequisites: []
+
+  - slug: medicina-basada-evidencia
+    name: Medicina basada en evidencia
+    domain: salud-publica
+    prerequisites: [bioestadistica, epidemiologia]
+
+  - slug: salud-publica-peru
+    name: Salud pública y sistema de salud peruano
+    domain: salud-publica
+    prerequisites: [epidemiologia]
+
+  - slug: comunicacion-clinica
+    name: Comunicación clínica y relación médico-paciente
+    domain: medicina-clinica
+    prerequisites: [etica-medica]
+
+programs:
+  - slug: medicina-humana
+    name: Medicina Humana
+    kind: degree
+    # NEVER exam_peak. See the header note.
+    objective: durable
+    language: es
+    totalCredits: 302
+    creditSystem: peru_credito
+
+    concepts:
+      - { slug: bioquimica-general, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
+      - { slug: farmacologia-general, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
+      - { slug: fisiologia-cardiovascular, subject: ciencias-basicas, examFrequency: 0, expectedPoints: 0 }
+      - { slug: medicina-interna-cardio, subject: clinica, examFrequency: 0, expectedPoints: 0 }
+
+    units:
+      # ═══════════════════ YEAR 1 ═══════════════════
+      - code: MED101
+        title: Bioquímica Médica
+        credits: 8
+        year: 1
+        outcomes:
+          - code: MED101-1
+            statement: Describir la estructura y función de las biomoléculas y su papel en los procesos celulares
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Propositional knowledge of molecular structure and function. Assessable in full by
+              written examination; the traditional lecture format carries no requirement that
+              cannot be met at a distance.
+            concepts: [bioquimica-general]
+            notionalHours: 90
+          - code: MED101-2
+            statement: Analizar las rutas del metabolismo intermediario y su regulación
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Pathway analysis and regulatory reasoning are entirely conceptual. Interactive
+              simulation of metabolic flux is in fact superior to static lecture delivery.
+            concepts: [metabolismo]
+            notionalHours: 70
+          - code: MED101-3
+            statement: Ejecutar técnicas de espectrofotometría y electroforesis en muestras biológicas
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Requires operation of laboratory instrumentation and handling of biological samples.
+              Simulation conveys the principle but not the manual competence or the failure modes
+              that only arise with real equipment.
+            concepts: []
+            notionalHours: 40
+
+      - code: MED102
+        title: Biología Celular y Genética Médica
+        credits: 7
+        year: 1
+        outcomes:
+          - code: MED102-1
+            statement: Explicar los mecanismos de replicación, transcripción y traducción y sus alteraciones
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Molecular mechanism is propositional knowledge, well served by animation and
+              spaced retrieval practice. No physical requirement.
+            concepts: [biologia-molecular]
+            notionalHours: 80
+          - code: MED102-2
+            statement: Interpretar patrones de herencia y calcular riesgos de recurrencia genética
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Pedigree interpretation and probabilistic risk calculation are analytical skills
+              assessable through worked problems at a distance.
+            concepts: [biologia-molecular]
+            notionalHours: 50
+          - code: MED102-3
+            statement: Preparar y observar cariotipos al microscopio óptico
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Requires microscopy equipment and specimen preparation. Digital slide review
+              develops interpretation but not preparation technique.
+            concepts: []
+            notionalHours: 30
+
+      - code: MED103
+        title: Anatomía Humana I — Locomotor y Tórax
+        credits: 10
+        year: 1
+        outcomes:
+          - code: MED103-1
+            statement: Identificar y relacionar las estructuras del aparato locomotor y sus relaciones topográficas
+            deliveryMode: remote_simulated
+            assessment: proctored_required
+            rationale: >-
+              Three-dimensional anatomical relationships are learnable through high-fidelity 3D
+              models and cross-sectional imaging, and the evidence indicates comparable or better
+              retention than cadaveric study for identification and topographic reasoning. Full
+              rotational and layer-by-layer control exceeds what a shared cadaver permits.
+            concepts: [anatomia-general, anatomia-locomotor]
+            notionalHours: 120
+          - code: MED103-2
+            statement: Describir la anatomía torácica y su correlación con la imagen radiológica
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Radiological correlation is performed on digital images in clinical practice, so
+              distance delivery matches the real working medium exactly.
+            concepts: [anatomia-toracica]
+            notionalHours: 70
+          - code: MED103-3
+            statement: Realizar disección anatómica regional en material cadavérico
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Cadaveric dissection requires an anatomy facility with preserved specimens. Tissue
+              texture, plane separation and anatomical variation cannot be simulated to a standard
+              that would justify certification.
+            concepts: []
+            notionalHours: 90
+
+      - code: MED104
+        title: Bioestadística y Epidemiología
+        credits: 6
+        year: 1
+        outcomes:
+          - code: MED104-1
+            statement: Aplicar pruebas estadísticas apropiadas al diseño de estudio y al tipo de variable
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Statistical reasoning is fully assessable through problem sets and dataset analysis.
+              Computation happens on a computer in professional practice as well.
+            concepts: [bioestadistica]
+            notionalHours: 70
+          - code: MED104-2
+            statement: Calcular e interpretar medidas de frecuencia, asociación e impacto epidemiológico
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Epidemiological measures are analytical constructs. Distance delivery permits work
+              with far larger real datasets than a classroom exercise allows.
+            concepts: [epidemiologia]
+            notionalHours: 60
+
+      - code: MED105
+        title: Ética Médica y Bioética
+        credits: 4
+        year: 1
+        outcomes:
+          - code: MED105-1
+            statement: Analizar dilemas bioéticos aplicando los principios de autonomía, beneficencia, no maleficencia y justicia
+            deliveryMode: remote_async
+            assessment: practice_sufficient
+            rationale: >-
+              Case-based ethical reasoning is well served by written analysis and structured
+              argument, which is also how it is examined in traditional delivery.
+            concepts: [etica-medica]
+            notionalHours: 50
+          - code: MED105-2
+            statement: Discutir casos éticos complejos en sesión moderada con pares y docente
+            deliveryMode: remote_sync
+            assessment: practice_sufficient
+            rationale: >-
+              Deliberative discussion requires synchronous interaction and exposure to
+              disagreement, but not physical co-location; moderated video seminar preserves the
+              pedagogical function.
+            concepts: [etica-medica]
+            notionalHours: 30
+
+      # ═══════════════════ YEAR 2 ═══════════════════
+      - code: MED201
+        title: Anatomía Humana II — Abdomen, Pelvis y Neuroanatomía
+        credits: 9
+        year: 2
+        prerequisiteUnits: [MED103]
+        outcomes:
+          - code: MED201-1
+            statement: Describir la anatomía abdominal y pélvica y sus relaciones viscerales
+            deliveryMode: remote_simulated
+            assessment: proctored_required
+            rationale: >-
+              Visceral topography is learnable through 3D models and cross-sectional imaging with
+              layer control that a cadaveric specimen cannot offer.
+            concepts: [anatomia-abdominal]
+            notionalHours: 90
+          - code: MED201-2
+            statement: Identificar las estructuras del sistema nervioso central y sus vías principales
+            deliveryMode: remote_simulated
+            assessment: proctored_required
+            rationale: >-
+              Neuroanatomical tract tracing is substantially better served by interactive 3D
+              visualisation than by physical specimens, where tracts are not separable by eye.
+            concepts: [neuroanatomia]
+            notionalHours: 100
+          - code: MED201-3
+            statement: Realizar disección de cavidad abdominal y encéfalo en material cadavérico
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Requires an anatomy facility. Handling real tissue and encountering anatomical
+              variation is a distinct competence from model-based identification.
+            concepts: []
+            notionalHours: 60
+
+      - code: MED202
+        title: Histología y Embriología
+        credits: 8
+        year: 2
+        prerequisiteUnits: [MED102]
+        outcomes:
+          - code: MED202-1
+            statement: Identificar tejidos y órganos en preparaciones histológicas digitalizadas
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Whole-slide digital imaging is the standard in modern histopathology practice and in
+              accredited teaching. Distance delivery gives every learner an identical
+              high-resolution specimen rather than a variable physical slide.
+            concepts: [histologia]
+            notionalHours: 100
+          - code: MED202-2
+            statement: Describir el desarrollo embrionario y las bases de las malformaciones congénitas
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Developmental sequence is conceptual and inherently four-dimensional; animation is
+              the superior medium.
+            concepts: [embriologia]
+            notionalHours: 70
+          - code: MED202-3
+            statement: Preparar cortes histológicos mediante microtomía y tinción
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Requires microtome and staining laboratory. Preparation technique is a manual
+              competence with no distance equivalent.
+            concepts: []
+            notionalHours: 40
+
+      - code: MED203
+        title: Fisiología I — Celular, Cardiovascular y Respiratoria
+        credits: 10
+        year: 2
+        prerequisiteUnits: [MED101]
+        outcomes:
+          - code: MED203-1
+            statement: Explicar los mecanismos de transporte de membrana y el potencial de acción
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Membrane biophysics is conceptual and quantitative; interactive simulation of ion
+              flux allows manipulation impossible in a wet lab.
+            concepts: [fisiologia-celular]
+            notionalHours: 80
+          - code: MED203-2
+            statement: Analizar el ciclo cardíaco, el gasto cardíaco y sus mecanismos de regulación
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Haemodynamic reasoning is quantitative and model-based. Simulation permits
+              manipulation of preload, afterload and contractility that no laboratory allows.
+            concepts: [fisiologia-cardiovascular]
+            notionalHours: 90
+          - code: MED203-3
+            statement: Analizar la mecánica ventilatoria y el intercambio gaseoso
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Respiratory mechanics and gas exchange are quantitative relationships assessable
+              through problem solving and simulation.
+            concepts: [fisiologia-respiratoria]
+            notionalHours: 80
+
+      - code: MED204
+        title: Fisiología II — Renal, Digestiva, Endocrina y Neurofisiología
+        credits: 10
+        year: 2
+        prerequisiteUnits: [MED203]
+        outcomes:
+          - code: MED204-1
+            statement: Analizar la función renal y los trastornos del equilibrio ácido-base
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Acid-base interpretation is a quantitative diagnostic skill practised on numerical
+              data, which is exactly the medium of distance delivery.
+            concepts: [fisiologia-renal]
+            notionalHours: 85
+          - code: MED204-2
+            statement: Explicar la fisiología digestiva y la regulación endocrina del metabolismo
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Regulatory physiology is propositional and systems-based, fully assessable in
+              writing.
+            concepts: [fisiologia-digestiva, fisiologia-endocrina]
+            notionalHours: 85
+          - code: MED204-3
+            statement: Describir la organización funcional del sistema nervioso y el procesamiento sensoriomotor
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Neurophysiological organisation is conceptual; simulation of reflex arcs and
+              sensory pathways is well established in distance delivery.
+            concepts: [neurofisiologia]
+            notionalHours: 80
+
+      # ═══════════════════ YEAR 3 ═══════════════════
+      - code: MED301
+        title: Microbiología, Inmunología y Parasitología
+        credits: 10
+        year: 3
+        prerequisiteUnits: [MED202]
+        outcomes:
+          - code: MED301-1
+            statement: Clasificar los agentes infecciosos y relacionar sus factores de virulencia con el cuadro clínico
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Taxonomic and mechanistic knowledge with very high retrieval-practice benefit; this
+              is precisely the material spaced repetition serves best.
+            concepts: [microbiologia]
+            notionalHours: 90
+          - code: MED301-2
+            statement: Explicar la respuesta inmune innata y adaptativa y sus alteraciones
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Immunological mechanism is conceptual and highly interconnected; concept-graph
+              sequencing is an advantage over linear lecture delivery.
+            concepts: [inmunologia]
+            notionalHours: 80
+          - code: MED301-3
+            statement: Identificar parásitos de importancia médica en la región andina y amazónica
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Morphological identification is performed on digital microscopy images, the same
+              medium used in reference laboratories.
+            concepts: [parasitologia]
+            notionalHours: 50
+          - code: MED301-4
+            statement: Realizar cultivo microbiológico y antibiograma en laboratorio de bioseguridad
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Requires a biosafety-level laboratory and handling of live cultures. Aseptic
+              technique is a manual competence with real biological risk.
+            concepts: []
+            notionalHours: 50
+
+      - code: MED302
+        title: Patología General y Sistémica
+        credits: 10
+        year: 3
+        prerequisiteUnits: [MED202, MED301]
+        outcomes:
+          - code: MED302-1
+            statement: Explicar los mecanismos de lesión celular, inflamación, reparación y neoplasia
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              General pathology is mechanistic knowledge, fully assessable in writing and
+              strongly supported by digital image libraries.
+            concepts: [patologia-general]
+            notionalHours: 100
+          - code: MED302-2
+            statement: Correlacionar los hallazgos anatomopatológicos sistémicos con la presentación clínica
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Clinicopathological correlation is a reasoning skill assessed on cases and digital
+              slides, the same substrate used in professional practice.
+            concepts: [patologia-sistemica]
+            notionalHours: 100
+          - code: MED302-3
+            statement: Participar en sesión de necropsia y correlación anatomoclínica
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Autopsy participation requires a pathology facility and cannot be substituted; the
+              experience of gross-organ examination is distinct from image review.
+            concepts: []
+            notionalHours: 30
+
+      - code: MED303
+        title: Farmacología
+        credits: 10
+        year: 3
+        prerequisiteUnits: [MED204]
+        outcomes:
+          - code: MED303-1
+            statement: Aplicar principios de farmacocinética y farmacodinamia al ajuste de dosis
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Pharmacokinetic calculation is quantitative and is performed with reference tools in
+              practice. Distance assessment under proctoring matches the real task closely.
+            concepts: [farmacologia-general]
+            notionalHours: 80
+          - code: MED303-2
+            statement: Seleccionar fármacos cardiovasculares según indicación, contraindicación e interacciones
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Drug selection is decision-making over propositional knowledge. Marked
+              safety-critical, so the scheduler maintains it at high retention indefinitely
+              rather than allowing decay after assessment.
+            concepts: [farmacologia-cardiovascular]
+            notionalHours: 70
+          - code: MED303-3
+            statement: Seleccionar antimicrobianos según agente, foco, resistencia local y perfil del paciente
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Antimicrobial stewardship is knowledge-based decision-making informed by local
+              resistance data, which is itself a digital resource.
+            concepts: [farmacologia-antimicrobiana]
+            notionalHours: 70
+          - code: MED303-4
+            statement: Reconocer y manejar farmacológicamente las intoxicaciones más frecuentes
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Toxidrome recognition and antidote selection are protocol-driven knowledge.
+              Safety-critical and never permitted to decay.
+            concepts: [toxicologia]
+            notionalHours: 50
+
+      - code: MED304
+        title: Semiología
+        credits: 12
+        year: 3
+        prerequisiteUnits: [MED203, MED204]
+        outcomes:
+          - code: MED304-1
+            statement: Explicar la fisiopatología de los síntomas y signos cardinales de cada sistema
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              The theoretical basis of clinical signs is propositional knowledge and is the
+              foundation on which bedside skill is later built.
+            concepts: [semiologia-teorica]
+            notionalHours: 90
+          - code: MED304-2
+            statement: Construir hipótesis diagnósticas a partir de historias clínicas escritas y datos estructurados
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Diagnostic reasoning over a presented history is separable from data acquisition at
+              the bedside, and is the component that most benefits from high-volume varied
+              practice — thousands of cases rather than the dozens a rotation provides.
+            concepts: [semiologia-teorica, comunicacion-clinica]
+            notionalHours: 80
+          - code: MED304-3
+            statement: Realizar el examen físico completo por aparatos y sistemas en pacientes reales
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Physical examination requires supervised contact with real patients. Palpation,
+              percussion and auscultation are perceptual-motor skills that cannot be acquired or
+              certified at a distance under any circumstances.
+            concepts: []
+            notionalHours: 160
+
+      - code: MED305
+        title: Diagnóstico por Laboratorio e Imágenes
+        credits: 8
+        year: 3
+        prerequisiteUnits: [MED302]
+        outcomes:
+          - code: MED305-1
+            statement: Interpretar exámenes de laboratorio e integrar sus hallazgos al contexto clínico
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Laboratory interpretation is performed on numerical reports, identical in substance
+              whether delivered on paper or on screen.
+            concepts: [interpretacion-laboratorio]
+            notionalHours: 70
+          - code: MED305-2
+            statement: Interpretar radiografía, tomografía y ecografía en las presentaciones más frecuentes
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Radiological interpretation is performed on digital images through PACS in every
+              modern hospital. Distance delivery is the native medium of the task.
+            concepts: [interpretacion-imagenes]
+            notionalHours: 80
+          - code: MED305-3
+            statement: Interpretar el electrocardiograma de doce derivaciones y reconocer arritmias y patrones isquémicos
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              ECG interpretation is pattern recognition over a two-dimensional trace and is one of
+              the highest-yield applications of spaced retrieval practice in all of medicine.
+            concepts: [electrocardiografia]
+            notionalHours: 50
+          - code: MED305-4
+            statement: Adquirir imágenes ecográficas mediante manejo del transductor
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Image acquisition is a psychomotor skill requiring an ultrasound machine and a
+              subject; interpretation and acquisition are genuinely distinct competences.
+            concepts: []
+            notionalHours: 40
+
+      - code: MED306
+        title: Medicina Basada en Evidencia y Salud Pública
+        credits: 6
+        year: 3
+        prerequisiteUnits: [MED104]
+        outcomes:
+          - code: MED306-1
+            statement: Evaluar críticamente la literatura médica y aplicar sus conclusiones a decisiones clínicas
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Critical appraisal is performed on published literature, a digital medium.
+              Distance delivery permits access to a far wider evidence base than a seminar room.
+            concepts: [medicina-basada-evidencia]
+            notionalHours: 70
+          - code: MED306-2
+            statement: Analizar la organización del sistema de salud peruano y los determinantes sociales de la salud
+            deliveryMode: remote_async
+            assessment: practice_sufficient
+            rationale: >-
+              Health systems analysis is conceptual and document-based, assessable through
+              written analysis of policy and epidemiological data.
+            concepts: [salud-publica-peru]
+            notionalHours: 50
+
+      # ═══════════════════ YEAR 4 ═══════════════════
+      - code: MED401
+        title: Medicina Interna I — Cardiología, Neumología, Nefrología
+        credits: 14
+        year: 4
+        prerequisiteUnits: [MED304, MED305, MED303]
+        outcomes:
+          - code: MED401-1
+            statement: Formular diagnóstico diferencial y plan terapéutico en patología cardiovascular a partir de casos clínicos
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Clinical reasoning over presented cases is separable from bedside data gathering,
+              and high-volume varied case practice is the component most limited by traditional
+              rotation capacity.
+            concepts: [medicina-interna-cardio]
+            notionalHours: 90
+          - code: MED401-2
+            statement: Formular diagnóstico diferencial y plan terapéutico en patología respiratoria y renal
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Case-based diagnostic and therapeutic reasoning, assessable in writing under
+              proctoring.
+            concepts: [medicina-interna-neumo, medicina-interna-nefro]
+            notionalHours: 90
+          - code: MED401-3
+            statement: Evaluar y manejar pacientes hospitalizados bajo supervisión docente
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Ward-based patient management requires supervised responsibility for real patients.
+              Neither the clinical judgement under uncertainty nor the professional formation can
+              be produced at a distance.
+            concepts: []
+            notionalHours: 220
+
+      - code: MED402
+        title: Medicina Interna II — Gastroenterología, Endocrinología, Infectología
+        credits: 12
+        year: 4
+        prerequisiteUnits: [MED401]
+        outcomes:
+          - code: MED402-1
+            statement: Formular diagnóstico y tratamiento en patología digestiva y endocrina a partir de casos
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Case-based reasoning over presented clinical data, assessable under proctoring.
+            concepts: [medicina-interna-gastro, medicina-interna-endocrino]
+            notionalHours: 90
+          - code: MED402-2
+            statement: Diagnosticar y tratar las enfermedades infecciosas prevalentes en el Perú
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Infectious disease management is protocol- and knowledge-driven; regionally specific
+              epidemiology is well served by a curriculum that can be updated continuously.
+            concepts: [infectologia]
+            notionalHours: 80
+          - code: MED402-3
+            statement: Manejar pacientes con patología digestiva, endocrina e infecciosa bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Requires supervised responsibility for real patients in a hospital setting.
+            concepts: []
+            notionalHours: 180
+
+      - code: MED403
+        title: Cirugía General
+        credits: 12
+        year: 4
+        prerequisiteUnits: [MED302, MED304]
+        outcomes:
+          - code: MED403-1
+            statement: Explicar la fisiopatología quirúrgica, las indicaciones operatorias y el manejo perioperatorio
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Surgical indication and perioperative management are decision-making over
+              propositional knowledge, assessable in writing.
+            concepts: [cirugia-fundamentos]
+            notionalHours: 80
+          - code: MED403-2
+            statement: Realizar técnicas quirúrgicas básicas incluyendo asepsia, sutura y manejo instrumental
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Surgical technique is a psychomotor skill requiring instruments, tissue and direct
+              observation. No remote modality can certify it.
+            concepts: []
+            notionalHours: 90
+          - code: MED403-3
+            statement: Participar en el acto quirúrgico y en el seguimiento postoperatorio bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Requires operating theatre attendance under registered surgical supervision.
+            concepts: []
+            notionalHours: 180
+
+      # ═══════════════════ YEAR 5 ═══════════════════
+      - code: MED501
+        title: Pediatría
+        credits: 12
+        year: 5
+        prerequisiteUnits: [MED402]
+        outcomes:
+          - code: MED501-1
+            statement: Analizar el crecimiento, desarrollo y patología pediátrica prevalente a partir de casos
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Developmental milestones and paediatric case reasoning are propositional and
+              analytical, assessable under proctoring.
+            concepts: [pediatria-teorica]
+            notionalHours: 90
+          - code: MED501-2
+            statement: Evaluar y manejar pacientes pediátricos bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Paediatric examination requires supervised contact with children and their families;
+              the communication and examination skills involved are irreducibly physical.
+            concepts: []
+            notionalHours: 200
+
+      - code: MED502
+        title: Ginecología y Obstetricia
+        credits: 12
+        year: 5
+        prerequisiteUnits: [MED402]
+        outcomes:
+          - code: MED502-1
+            statement: Analizar la fisiología y patología del embarazo, parto y puerperio a partir de casos
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Obstetric physiology and case-based management reasoning are assessable in writing.
+            concepts: [ginecologia-obstetricia-teorica]
+            notionalHours: 85
+          - code: MED502-2
+            statement: Atender controles prenatales y partos bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Obstetric care requires supervised contact with patients during labour. Among the
+              least substitutable competences in the entire curriculum.
+            concepts: []
+            notionalHours: 200
+
+      - code: MED503
+        title: Neurología y Psiquiatría
+        credits: 10
+        year: 5
+        prerequisiteUnits: [MED401]
+        outcomes:
+          - code: MED503-1
+            statement: Localizar la lesión neurológica y formular diagnóstico diferencial a partir del cuadro clínico
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Neurological localisation is a deductive reasoning task over a described
+              examination, and is exceptionally well suited to high-volume case practice.
+            concepts: [neurologia-clinica]
+            notionalHours: 80
+          - code: MED503-2
+            statement: Diagnosticar los trastornos psiquiátricos según criterios diagnósticos vigentes
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Criteria-based diagnostic classification is propositional knowledge assessable in
+              writing.
+            concepts: [psiquiatria-teorica]
+            notionalHours: 60
+          - code: MED503-3
+            statement: Realizar la entrevista psiquiátrica y el examen neurológico bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              The psychiatric interview and neurological examination require supervised contact
+              with real patients; therapeutic rapport cannot be assessed remotely.
+            concepts: []
+            notionalHours: 150
+
+      - code: MED504
+        title: Medicina de Emergencias
+        credits: 8
+        year: 5
+        prerequisiteUnits: [MED401, MED403]
+        outcomes:
+          - code: MED504-1
+            statement: Aplicar los algoritmos de soporte vital y de manejo inicial del paciente crítico
+            deliveryMode: remote_async
+            assessment: proctored_required
+            rationale: >-
+              Resuscitation algorithms are protocol knowledge with very high decay cost.
+              Safety-critical, so retention is maintained indefinitely rather than allowed to
+              lapse after assessment — which is exactly what happens with periodic certification.
+            concepts: [medicina-emergencias-teorica]
+            notionalHours: 60
+          - code: MED504-2
+            statement: Ejecutar maniobras de reanimación cardiopulmonar y manejo de vía aérea
+            deliveryMode: in_person_facility
+            assessment: in_person_practical
+            rationale: >-
+              Resuscitation and airway management are psychomotor skills requiring manikins or
+              patients and direct observation of technique.
+            concepts: []
+            notionalHours: 60
+          - code: MED504-3
+            statement: Atender pacientes en el servicio de emergencia bajo supervisión
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Emergency care requires supervised responsibility for undifferentiated patients
+              under time pressure.
+            concepts: []
+            notionalHours: 120
+
+      # ═══════════════════ YEARS 6-7: INTERNADO ═══════════════════
+      - code: MED601
+        title: Internado Médico I — Medicina Interna y Cirugía
+        credits: 20
+        year: 6
+        prerequisiteUnits: [MED401, MED403]
+        outcomes:
+          - code: MED601-1
+            statement: Asumir responsabilidad clínica supervisada en salas de medicina interna y cirugía
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              The internship is graduated professional responsibility for real patients. It is the
+              formative core of medical education and has no distance component whatsoever.
+            concepts: []
+            notionalHours: 900
+
+      - code: MED602
+        title: Internado Médico II — Pediatría y Gineco-Obstetricia
+        credits: 20
+        year: 6
+        prerequisiteUnits: [MED501, MED502]
+        outcomes:
+          - code: MED602-1
+            statement: Asumir responsabilidad clínica supervisada en pediatría y gineco-obstetricia
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Supervised clinical responsibility in paediatric and obstetric services. No distance
+              component.
+            concepts: []
+            notionalHours: 900
+
+      - code: MED701
+        title: Internado Médico III — Comunidad y Emergencias
+        credits: 20
+        year: 7
+        prerequisiteUnits: [MED601, MED602]
+        outcomes:
+          - code: MED701-1
+            statement: Ejercer la práctica clínica supervisada en el primer nivel de atención y en emergencias
+            deliveryMode: in_person_clinical
+            assessment: supervisor_attestation
+            rationale: >-
+              Community and emergency practice requires presence in health facilities serving real
+              populations. No distance component.
+            concepts: []
+            notionalHours: 900

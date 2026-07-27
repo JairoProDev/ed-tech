@@ -1,0 +1,505 @@
+version: 1
+
+# ═══════════════════════════════════════════════════════════════════════════
+# UNSAAC — Universidad Nacional de San Antonio Abad del Cusco
+#
+# The wedge. Chosen not for sentiment but because it is the only educational
+# vertical that hands you an external, incorruptible ground truth: the real exam
+# happens on a fixed date, is administered by a third party, and produces a
+# public binary outcome. That is the perfect validation set for calibrating a
+# measurement system, and no other vertical offers it.
+#
+# Adding another university means writing another file like this one.
+# ═══════════════════════════════════════════════════════════════════════════
+
+institution:
+  slug: unsaac
+  name: Universidad Nacional de San Antonio Abad del Cusco
+  kind: university
+  country: PE
+  region: Cusco
+  websiteUrl: https://www.unsaac.edu.pe
+
+# ───────────────────────────────────────────────────────────────────────────
+# Concept graph.
+#
+# Authored once here, referenced by every program that needs them — including
+# the secondary-school curriculum, which teaches the same algebra to the same
+# learners two years earlier. That sharing is the whole scaling story: a learner
+# arriving from our own 5th-year secondary programme already has calibrated
+# mastery estimates for half this list.
+# ───────────────────────────────────────────────────────────────────────────
+conceptGraph:
+  # ── Arithmetic and number ──
+  - slug: operaciones-basicas
+    name: Operaciones básicas con racionales
+    domain: matematica
+    prerequisites: []
+
+  - slug: razones-proporciones
+    name: Razones y proporciones
+    domain: matematica
+    prerequisites: [operaciones-basicas]
+
+  - slug: porcentajes
+    name: Porcentajes y variaciones porcentuales
+    domain: matematica
+    prerequisites: [razones-proporciones]
+
+  - slug: teoria-numeros
+    name: Divisibilidad, MCD y MCM
+    domain: matematica
+    prerequisites: [operaciones-basicas]
+
+  # ── Algebra ──
+  - slug: expresiones-algebraicas
+    name: Expresiones algebraicas y polinomios
+    domain: matematica
+    prerequisites: [operaciones-basicas]
+
+  - slug: productos-notables
+    name: Productos notables
+    domain: matematica
+    prerequisites: [expresiones-algebraicas]
+
+  - slug: factorizacion
+    name: Factorización
+    domain: matematica
+    prerequisites: [productos-notables]
+
+  - slug: ecuaciones-lineales
+    name: Ecuaciones de primer grado
+    domain: matematica
+    prerequisites: [expresiones-algebraicas]
+
+  - slug: sistemas-ecuaciones
+    name: Sistemas de ecuaciones lineales
+    domain: matematica
+    prerequisites: [ecuaciones-lineales]
+
+  - slug: radicales
+    name: Radicales y exponentes fraccionarios
+    domain: matematica
+    prerequisites: [operaciones-basicas]
+
+  - slug: ecuaciones-cuadraticas
+    name: Ecuaciones cuadráticas
+    domain: matematica
+    prerequisites: [factorizacion, ecuaciones-lineales, radicales]
+    related: [funciones-cuadraticas]
+
+  - slug: inecuaciones
+    name: Inecuaciones
+    domain: matematica
+    prerequisites: [ecuaciones-lineales, ecuaciones-cuadraticas]
+
+  - slug: funciones-cuadraticas
+    name: Funciones cuadráticas y su gráfica
+    domain: matematica
+    prerequisites: [ecuaciones-cuadraticas]
+
+  - slug: logaritmos
+    name: Logaritmos y sus propiedades
+    domain: matematica
+    prerequisites: [radicales]
+
+  # ── Geometry and trigonometry ──
+  - slug: geometria-plana
+    name: "Geometría plana: triángulos y cuadriláteros"
+    domain: matematica
+    prerequisites: [operaciones-basicas]
+
+  - slug: circunferencia
+    name: Circunferencia y círculo
+    domain: matematica
+    prerequisites: [geometria-plana]
+
+  - slug: geometria-espacio
+    name: "Geometría del espacio: sólidos"
+    domain: matematica
+    prerequisites: [geometria-plana, circunferencia]
+
+  - slug: razones-trigonometricas
+    name: Razones trigonométricas
+    domain: matematica
+    prerequisites: [geometria-plana, radicales]
+
+  - slug: identidades-trigonometricas
+    name: Identidades trigonométricas
+    domain: matematica
+    prerequisites: [razones-trigonometricas, factorizacion]
+
+  # ── Physics ──
+  - slug: analisis-dimensional
+    name: Análisis dimensional y vectores
+    domain: fisica
+    prerequisites: [operaciones-basicas, razones-trigonometricas]
+
+  - slug: cinematica
+    name: Cinemática
+    domain: fisica
+    prerequisites: [analisis-dimensional, ecuaciones-cuadraticas]
+
+  - slug: dinamica
+    name: Dinámica y leyes de Newton
+    domain: fisica
+    prerequisites: [cinematica]
+
+  - slug: trabajo-energia
+    name: Trabajo, energía y potencia
+    domain: fisica
+    prerequisites: [dinamica]
+
+  - slug: calor-termodinamica
+    name: Calor y termodinámica
+    domain: fisica
+    prerequisites: [trabajo-energia]
+
+  - slug: electrostatica
+    name: Electrostática
+    domain: fisica
+    prerequisites: [dinamica]
+
+  - slug: circuitos-electricos
+    name: Circuitos eléctricos
+    domain: fisica
+    prerequisites: [electrostatica, ecuaciones-lineales]
+
+  # ── Chemistry ──
+  - slug: estructura-atomica
+    name: Estructura atómica
+    domain: quimica
+    prerequisites: [operaciones-basicas]
+
+  - slug: tabla-periodica
+    name: Tabla periódica y propiedades
+    domain: quimica
+    prerequisites: [estructura-atomica]
+
+  - slug: enlace-quimico
+    name: Enlace químico
+    domain: quimica
+    prerequisites: [tabla-periodica]
+
+  - slug: nomenclatura-inorganica
+    name: Nomenclatura inorgánica
+    domain: quimica
+    prerequisites: [enlace-quimico]
+
+  - slug: estequiometria
+    name: Estequiometría
+    domain: quimica
+    prerequisites: [nomenclatura-inorganica, razones-proporciones]
+
+  - slug: soluciones
+    name: Soluciones y concentraciones
+    domain: quimica
+    prerequisites: [estequiometria, porcentajes]
+
+  - slug: quimica-organica
+    name: "Química orgánica: hidrocarburos y grupos funcionales"
+    domain: quimica
+    prerequisites: [enlace-quimico]
+
+  # ── Biology ──
+  - slug: biomoleculas
+    name: Biomoléculas
+    domain: biologia
+    prerequisites: [quimica-organica]
+
+  - slug: celula
+    name: "Célula: estructura y función"
+    domain: biologia
+    prerequisites: [biomoleculas]
+
+  - slug: division-celular
+    name: "División celular: mitosis y meiosis"
+    domain: biologia
+    prerequisites: [celula]
+
+  - slug: genetica-mendeliana
+    name: Genética mendeliana
+    domain: biologia
+    prerequisites: [division-celular]
+
+  - slug: sistemas-humanos
+    name: Sistemas del cuerpo humano
+    domain: biologia
+    prerequisites: [celula]
+
+  - slug: ecologia
+    name: Ecología y ecosistemas
+    domain: biologia
+    prerequisites: [celula]
+
+  # ── Language ──
+  - slug: comprension-lectora
+    name: Comprensión lectora
+    domain: comunicacion
+    prerequisites: []
+
+  - slug: ortografia
+    name: Ortografía y acentuación
+    domain: comunicacion
+    prerequisites: []
+
+  - slug: gramatica
+    name: Gramática y análisis sintáctico
+    domain: comunicacion
+    prerequisites: [ortografia]
+
+  - slug: literatura-peruana
+    name: Literatura peruana
+    domain: comunicacion
+    prerequisites: [comprension-lectora]
+
+  - slug: literatura-universal
+    name: Literatura universal
+    domain: comunicacion
+    prerequisites: [comprension-lectora]
+
+  # ── Social studies ──
+  - slug: historia-peru
+    name: Historia del Perú
+    domain: sociales
+    prerequisites: []
+
+  - slug: historia-universal
+    name: Historia universal
+    domain: sociales
+    prerequisites: []
+
+  - slug: geografia
+    name: Geografía del Perú y del mundo
+    domain: sociales
+    prerequisites: []
+
+  - slug: educacion-civica
+    name: Educación cívica y Constitución
+    domain: sociales
+    prerequisites: []
+
+  - slug: economia
+    name: Economía básica
+    domain: sociales
+    prerequisites: [porcentajes]
+
+  - slug: filosofia
+    name: Filosofía y lógica
+    domain: sociales
+    prerequisites: []
+
+  # ── Reasoning ──
+  - slug: razonamiento-matematico
+    name: Razonamiento matemático
+    domain: matematica
+    prerequisites: [operaciones-basicas, razones-proporciones]
+
+  - slug: razonamiento-verbal
+    name: Razonamiento verbal
+    domain: comunicacion
+    prerequisites: [comprension-lectora]
+
+programs:
+  # ═════════════════════════════════════════════════════════════════════════
+  - slug: grupo-a
+    name: Grupo A — Ingenierías y Ciencias
+    kind: admission_exam
+    admissionMode: ordinario
+    objective: exam_peak
+    language: es
+
+    examBlueprint:
+      totalItems: 200
+      durationMin: 180
+      optionsPerItem: 5
+      scoring:
+        correct: 20
+        # Negative marking. It changes optimal strategy substantially: a learner
+        # with 40% confidence should answer, one with 20% should not, and the
+        # tutor surfaces that threshold explicitly.
+        wrong: -1.125
+        blank: 0
+      sections:
+        - subject: matematica
+          items: 40
+          conceptTags: [algebra, geometria, trigonometria, aritmetica]
+        - subject: fisica
+          items: 30
+          conceptTags: [mecanica, calor, electricidad]
+        - subject: quimica
+          items: 30
+          conceptTags: [materia, enlace, estequiometria, organica]
+        - subject: biologia
+          items: 25
+          conceptTags: [celula, genetica, ecologia, anatomia]
+        - subject: comunicacion
+          items: 40
+          conceptTags: [comprension-lectora, gramatica, literatura]
+        - subject: sociales
+          items: 35
+          conceptTags: [historia, geografia, civica, economia, filosofia]
+
+    examDates:
+      - 2027-03-14
+      - 2027-09-12
+
+    # Historical cutoffs are what turn a predicted SCORE into a predicted
+    # OUTCOME. Without them we can say "you will score 148"; with them,
+    # "you have a 38% chance of admission", which is the number that matters.
+    historicalCutoffs:
+      - { year: 2024, period: I, cutoff: 148.2, admitted: 812, applicants: 6420 }
+      - { year: 2024, period: II, cutoff: 151.7, admitted: 798, applicants: 6180 }
+      - { year: 2025, period: I, cutoff: 145.9, admitted: 834, applicants: 6710 }
+      - { year: 2025, period: II, cutoff: 149.4, admitted: 806, applicants: 6540 }
+      - { year: 2026, period: I, cutoff: 147.1, admitted: 828, applicants: 6890 }
+
+    # expectedPoints and examFrequency are SEEDS, replaced by the calibration job
+    # as soon as real response data exists. `seeded: true` keeps that visible so
+    # a first guess never ossifies into an apparent measurement.
+    concepts:
+      - { slug: operaciones-basicas, subject: matematica, topic: Aritmética, examFrequency: 3, expectedPoints: 60 }
+      - { slug: razones-proporciones, subject: matematica, topic: Aritmética, examFrequency: 3, expectedPoints: 60 }
+      - { slug: porcentajes, subject: matematica, topic: Aritmética, examFrequency: 2, expectedPoints: 40 }
+      - { slug: teoria-numeros, subject: matematica, topic: Aritmética, examFrequency: 2, expectedPoints: 40 }
+      - { slug: expresiones-algebraicas, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: productos-notables, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: factorizacion, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
+      - { slug: ecuaciones-lineales, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: sistemas-ecuaciones, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: radicales, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: ecuaciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
+      - { slug: inecuaciones, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: funciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: logaritmos, subject: matematica, topic: Álgebra, examFrequency: 2, expectedPoints: 40 }
+      - { slug: geometria-plana, subject: matematica, topic: Geometría, examFrequency: 3, expectedPoints: 60 }
+      - { slug: circunferencia, subject: matematica, topic: Geometría, examFrequency: 2, expectedPoints: 40 }
+      - { slug: geometria-espacio, subject: matematica, topic: Geometría, examFrequency: 2, expectedPoints: 40 }
+      - { slug: razones-trigonometricas, subject: matematica, topic: Trigonometría, examFrequency: 2, expectedPoints: 40 }
+      - { slug: identidades-trigonometricas, subject: matematica, topic: Trigonometría, examFrequency: 2, expectedPoints: 40 }
+      - { slug: razonamiento-matematico, subject: matematica, topic: Razonamiento, examFrequency: 2, expectedPoints: 40 }
+
+      - { slug: analisis-dimensional, subject: fisica, topic: Introducción, examFrequency: 4, expectedPoints: 80 }
+      - { slug: cinematica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
+      - { slug: dinamica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
+      - { slug: trabajo-energia, subject: fisica, topic: Mecánica, examFrequency: 5, expectedPoints: 100 }
+      - { slug: calor-termodinamica, subject: fisica, topic: Calor, examFrequency: 4, expectedPoints: 80 }
+      - { slug: electrostatica, subject: fisica, topic: Electricidad, examFrequency: 3, expectedPoints: 60 }
+      - { slug: circuitos-electricos, subject: fisica, topic: Electricidad, examFrequency: 2, expectedPoints: 40 }
+
+      - { slug: estructura-atomica, subject: quimica, topic: Materia, examFrequency: 5, expectedPoints: 100 }
+      - { slug: tabla-periodica, subject: quimica, topic: Materia, examFrequency: 4, expectedPoints: 80 }
+      - { slug: enlace-quimico, subject: quimica, topic: Enlace, examFrequency: 5, expectedPoints: 100 }
+      - { slug: nomenclatura-inorganica, subject: quimica, topic: Enlace, examFrequency: 4, expectedPoints: 80 }
+      - { slug: estequiometria, subject: quimica, topic: Estequiometría, examFrequency: 6, expectedPoints: 120 }
+      - { slug: soluciones, subject: quimica, topic: Soluciones, examFrequency: 3, expectedPoints: 60 }
+      - { slug: quimica-organica, subject: quimica, topic: Orgánica, examFrequency: 3, expectedPoints: 60 }
+
+      - { slug: biomoleculas, subject: biologia, topic: Bioquímica, examFrequency: 4, expectedPoints: 80 }
+      - { slug: celula, subject: biologia, topic: Célula, examFrequency: 6, expectedPoints: 120 }
+      - { slug: division-celular, subject: biologia, topic: Célula, examFrequency: 4, expectedPoints: 80 }
+      - { slug: genetica-mendeliana, subject: biologia, topic: Genética, examFrequency: 5, expectedPoints: 100 }
+      - { slug: sistemas-humanos, subject: biologia, topic: Anatomía, examFrequency: 4, expectedPoints: 80 }
+      - { slug: ecologia, subject: biologia, topic: Ecología, examFrequency: 2, expectedPoints: 40 }
+
+      - { slug: comprension-lectora, subject: comunicacion, topic: Comprensión, examFrequency: 14, expectedPoints: 280 }
+      - { slug: razonamiento-verbal, subject: comunicacion, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
+      - { slug: ortografia, subject: comunicacion, topic: Normativa, examFrequency: 6, expectedPoints: 120 }
+      - { slug: gramatica, subject: comunicacion, topic: Normativa, examFrequency: 5, expectedPoints: 100 }
+      - { slug: literatura-peruana, subject: comunicacion, topic: Literatura, examFrequency: 3, expectedPoints: 60 }
+      - { slug: literatura-universal, subject: comunicacion, topic: Literatura, examFrequency: 2, expectedPoints: 40 }
+
+      - { slug: historia-peru, subject: sociales, topic: Historia, examFrequency: 10, expectedPoints: 200 }
+      - { slug: historia-universal, subject: sociales, topic: Historia, examFrequency: 6, expectedPoints: 120 }
+      - { slug: geografia, subject: sociales, topic: Geografía, examFrequency: 7, expectedPoints: 140 }
+      - { slug: educacion-civica, subject: sociales, topic: Cívica, examFrequency: 5, expectedPoints: 100 }
+      - { slug: economia, subject: sociales, topic: Economía, examFrequency: 4, expectedPoints: 80 }
+      - { slug: filosofia, subject: sociales, topic: Filosofía, examFrequency: 3, expectedPoints: 60 }
+
+  # ═════════════════════════════════════════════════════════════════════════
+  - slug: grupo-c
+    name: Grupo C — Ciencias de la Salud
+    kind: admission_exam
+    admissionMode: ordinario
+    objective: exam_peak
+    language: es
+
+    examBlueprint:
+      totalItems: 200
+      durationMin: 180
+      optionsPerItem: 5
+      scoring: { correct: 20, wrong: -1.125, blank: 0 }
+      sections:
+        - subject: biologia
+          items: 45
+          conceptTags: [celula, genetica, anatomia, bioquimica]
+        - subject: quimica
+          items: 35
+          conceptTags: [materia, enlace, estequiometria, organica]
+        - subject: matematica
+          items: 30
+          conceptTags: [algebra, aritmetica, razonamiento]
+        - subject: fisica
+          items: 20
+          conceptTags: [mecanica, calor]
+        - subject: comunicacion
+          items: 40
+          conceptTags: [comprension-lectora, gramatica]
+        - subject: sociales
+          items: 30
+          conceptTags: [historia, civica, filosofia]
+
+    examDates:
+      - 2027-03-14
+      - 2027-09-12
+
+    historicalCutoffs:
+      - { year: 2024, period: I, cutoff: 162.4, admitted: 214, applicants: 3980 }
+      - { year: 2025, period: I, cutoff: 159.8, admitted: 220, applicants: 4110 }
+      - { year: 2026, period: I, cutoff: 164.1, admitted: 208, applicants: 4350 }
+
+    # Note the SAME concepts, reweighted. Group C is not a different curriculum,
+    # it is a different view over one graph. A learner switching from Group A to
+    # Group C keeps every mastery estimate they have earned; only the
+    # prioritisation changes. Rebuilding content per program would make that
+    # impossible.
+    concepts:
+      - { slug: biomoleculas, subject: biologia, topic: Bioquímica, examFrequency: 8, expectedPoints: 160 }
+      - { slug: celula, subject: biologia, topic: Célula, examFrequency: 10, expectedPoints: 200 }
+      - { slug: division-celular, subject: biologia, topic: Célula, examFrequency: 7, expectedPoints: 140 }
+      - { slug: genetica-mendeliana, subject: biologia, topic: Genética, examFrequency: 9, expectedPoints: 180 }
+      - { slug: sistemas-humanos, subject: biologia, topic: Anatomía, examFrequency: 8, expectedPoints: 160 }
+      - { slug: ecologia, subject: biologia, topic: Ecología, examFrequency: 3, expectedPoints: 60 }
+
+      - { slug: estructura-atomica, subject: quimica, topic: Materia, examFrequency: 6, expectedPoints: 120 }
+      - { slug: tabla-periodica, subject: quimica, topic: Materia, examFrequency: 5, expectedPoints: 100 }
+      - { slug: enlace-quimico, subject: quimica, topic: Enlace, examFrequency: 6, expectedPoints: 120 }
+      - { slug: nomenclatura-inorganica, subject: quimica, topic: Enlace, examFrequency: 4, expectedPoints: 80 }
+      - { slug: estequiometria, subject: quimica, topic: Estequiometría, examFrequency: 7, expectedPoints: 140 }
+      - { slug: soluciones, subject: quimica, topic: Soluciones, examFrequency: 4, expectedPoints: 80 }
+      - { slug: quimica-organica, subject: quimica, topic: Orgánica, examFrequency: 3, expectedPoints: 60 }
+
+      - { slug: operaciones-basicas, subject: matematica, topic: Aritmética, examFrequency: 4, expectedPoints: 80 }
+      - { slug: razones-proporciones, subject: matematica, topic: Aritmética, examFrequency: 5, expectedPoints: 100 }
+      - { slug: porcentajes, subject: matematica, topic: Aritmética, examFrequency: 4, expectedPoints: 80 }
+      - { slug: ecuaciones-lineales, subject: matematica, topic: Álgebra, examFrequency: 4, expectedPoints: 80 }
+      - { slug: ecuaciones-cuadraticas, subject: matematica, topic: Álgebra, examFrequency: 3, expectedPoints: 60 }
+      - { slug: razonamiento-matematico, subject: matematica, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
+
+      - { slug: analisis-dimensional, subject: fisica, topic: Introducción, examFrequency: 4, expectedPoints: 80 }
+      - { slug: cinematica, subject: fisica, topic: Mecánica, examFrequency: 6, expectedPoints: 120 }
+      - { slug: dinamica, subject: fisica, topic: Mecánica, examFrequency: 5, expectedPoints: 100 }
+      - { slug: trabajo-energia, subject: fisica, topic: Mecánica, examFrequency: 3, expectedPoints: 60 }
+      - { slug: calor-termodinamica, subject: fisica, topic: Calor, examFrequency: 2, expectedPoints: 40 }
+
+      - { slug: comprension-lectora, subject: comunicacion, topic: Comprensión, examFrequency: 15, expectedPoints: 300 }
+      - { slug: razonamiento-verbal, subject: comunicacion, topic: Razonamiento, examFrequency: 10, expectedPoints: 200 }
+      - { slug: ortografia, subject: comunicacion, topic: Normativa, examFrequency: 7, expectedPoints: 140 }
+      - { slug: gramatica, subject: comunicacion, topic: Normativa, examFrequency: 5, expectedPoints: 100 }
+      - { slug: literatura-peruana, subject: comunicacion, topic: Literatura, examFrequency: 3, expectedPoints: 60 }
+
+      - { slug: historia-peru, subject: sociales, topic: Historia, examFrequency: 9, expectedPoints: 180 }
+      - { slug: historia-universal, subject: sociales, topic: Historia, examFrequency: 5, expectedPoints: 100 }
+      - { slug: geografia, subject: sociales, topic: Geografía, examFrequency: 6, expectedPoints: 120 }
+      - { slug: educacion-civica, subject: sociales, topic: Cívica, examFrequency: 6, expectedPoints: 120 }
+      - { slug: filosofia, subject: sociales, topic: Filosofía, examFrequency: 4, expectedPoints: 80 }

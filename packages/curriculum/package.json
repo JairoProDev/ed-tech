@@ -1,0 +1,30 @@
+{
+  "name": "@diveredu/curriculum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YAML-authored curricula compiled into concept-graph views. One file per institution, per grade, per degree.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "compile": "tsx src/cli.ts compile",
+    "lint:curricula": "tsx src/cli.ts lint",
+    "report": "tsx src/cli.ts report",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@diveredu/domain": "workspace:*",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

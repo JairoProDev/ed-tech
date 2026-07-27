@@ -1,0 +1,388 @@
+version: 1
+
+# ═══════════════════════════════════════════════════════════════════════════
+# EDUCACIÓN BÁSICA REGULAR — Peru, primary and secondary
+#
+# Aligned to the competency structure of the Currículo Nacional de la Educación
+# Básica (MINEDU). Eleven grade-level programs: six primary, five secondary.
+#
+# Two things make this different from the admission-exam curriculum:
+#
+#   1. OBJECTIVE IS `progression`, not `exam_peak`. There is no single terminal
+#      date. The real assessment is next year's coursework, so material must be
+#      retained well enough to build on — and no higher, because a child has a
+#      fixed daily budget and the curriculum keeps arriving regardless.
+#
+#   2. IT SHARES CONCEPTS WITH THE UNIVERSITY ADMISSION FILE. `factorizacion`
+#      and `ecuaciones-cuadraticas` are authored in pe-unsaac-admission.yaml and
+#      referenced here for 3rd and 4th secondary. That is the point: a learner
+#      who studies with us from 1st secondary arrives at the admission exam with
+#      four years of calibrated mastery estimates already accumulated, and the
+#      cold-start problem that kills every test-prep product simply does not
+#      exist for them.
+#
+# The stated failure of Peruvian secondary education — that students finish
+# school unable to pass a university entrance exam — is a MEASUREMENT failure
+# before it is a teaching failure. Nobody knows which specific concepts a given
+# student is missing, because nothing measures it longitudinally. This file is
+# the structure that makes that measurable.
+# ═══════════════════════════════════════════════════════════════════════════
+
+institution:
+  slug: minedu-ebr
+  name: Educación Básica Regular — Perú
+  kind: ministry
+  country: PE
+
+conceptGraph:
+  # ═══════════════ MATEMÁTICA — primary spine ═══════════════
+  - slug: conteo-cardinalidad
+    name: Conteo y cardinalidad
+    domain: matematica
+    prerequisites: []
+
+  - slug: adicion-sustraccion
+    name: Adición y sustracción
+    domain: matematica
+    prerequisites: [conteo-cardinalidad]
+
+  - slug: valor-posicional
+    name: Valor posicional y sistema decimal
+    domain: matematica
+    prerequisites: [conteo-cardinalidad]
+
+  - slug: multiplicacion-division
+    name: Multiplicación y división
+    domain: matematica
+    prerequisites: [adicion-sustraccion, valor-posicional]
+
+  - slug: fracciones-basicas
+    name: Fracciones y su representación
+    domain: matematica
+    prerequisites: [multiplicacion-division]
+
+  - slug: decimales
+    name: Números decimales
+    domain: matematica
+    prerequisites: [fracciones-basicas, valor-posicional]
+
+  - slug: medicion-magnitudes
+    name: Medición y magnitudes
+    domain: matematica
+    prerequisites: [multiplicacion-division]
+
+  - slug: geometria-figuras
+    name: Figuras geométricas y sus propiedades
+    domain: matematica
+    prerequisites: [conteo-cardinalidad]
+
+  - slug: perimetro-area
+    name: Perímetro y área
+    domain: matematica
+    prerequisites: [geometria-figuras, multiplicacion-division]
+
+  - slug: estadistica-basica
+    name: Recolección y lectura de datos
+    domain: matematica
+    prerequisites: [adicion-sustraccion]
+
+  - slug: patrones-secuencias
+    name: Patrones y secuencias
+    domain: matematica
+    prerequisites: [adicion-sustraccion]
+
+  - slug: numeros-enteros
+    name: Números enteros y recta numérica
+    domain: matematica
+    prerequisites: [adicion-sustraccion, valor-posicional]
+
+  - slug: probabilidad-basica
+    name: Nociones de probabilidad
+    domain: matematica
+    prerequisites: [fracciones-basicas, estadistica-basica]
+
+  # ═══════════════ COMUNICACIÓN — primary spine ═══════════════
+  - slug: conciencia-fonologica
+    name: Conciencia fonológica
+    domain: comunicacion
+    prerequisites: []
+
+  - slug: decodificacion-lectora
+    name: Decodificación lectora
+    domain: comunicacion
+    prerequisites: [conciencia-fonologica]
+
+  - slug: fluidez-lectora
+    name: Fluidez lectora
+    domain: comunicacion
+    prerequisites: [decodificacion-lectora]
+
+  - slug: vocabulario
+    name: Vocabulario y campo semántico
+    domain: comunicacion
+    prerequisites: [decodificacion-lectora]
+
+  - slug: comprension-literal
+    name: Comprensión literal de textos
+    domain: comunicacion
+    prerequisites: [fluidez-lectora, vocabulario]
+
+  - slug: comprension-inferencial
+    name: Comprensión inferencial
+    domain: comunicacion
+    prerequisites: [comprension-literal]
+
+  - slug: comprension-critica
+    name: Comprensión crítica y evaluativa
+    domain: comunicacion
+    prerequisites: [comprension-inferencial]
+
+  - slug: produccion-textos
+    name: Producción de textos escritos
+    domain: comunicacion
+    prerequisites: [vocabulario, comprension-literal]
+
+  - slug: tipos-textuales
+    name: Tipos textuales y su estructura
+    domain: comunicacion
+    prerequisites: [comprension-inferencial, produccion-textos]
+
+  # ═══════════════ CIENCIA Y TECNOLOGÍA ═══════════════
+  - slug: seres-vivos
+    name: Seres vivos y su clasificación
+    domain: ciencia
+    prerequisites: []
+
+  - slug: cuerpo-humano-basico
+    name: El cuerpo humano y sus funciones
+    domain: ciencia
+    prerequisites: [seres-vivos]
+
+  - slug: materia-energia
+    name: Materia y energía
+    domain: ciencia
+    prerequisites: []
+
+  - slug: fuerzas-movimiento
+    name: Fuerzas y movimiento
+    domain: ciencia
+    prerequisites: [materia-energia]
+
+  - slug: tierra-universo
+    name: La Tierra y el universo
+    domain: ciencia
+    prerequisites: []
+
+  - slug: ecosistemas-basico
+    name: Ecosistemas y ambiente
+    domain: ciencia
+    prerequisites: [seres-vivos]
+
+  - slug: metodo-cientifico
+    name: Indagación y método científico
+    domain: ciencia
+    prerequisites: [estadistica-basica]
+
+  # ═══════════════ PERSONAL SOCIAL ═══════════════
+  - slug: identidad-convivencia
+    name: Identidad personal y convivencia
+    domain: sociales
+    prerequisites: []
+
+  - slug: historia-local
+    name: Historia local y regional
+    domain: sociales
+    prerequisites: []
+
+  - slug: geografia-basica
+    name: Espacio geográfico y territorio
+    domain: sociales
+    prerequisites: []
+
+  - slug: ciudadania-basica
+    name: Ciudadanía y derechos
+    domain: sociales
+    prerequisites: [identidad-convivencia]
+
+  - slug: economia-familiar
+    name: Gestión de recursos económicos
+    domain: sociales
+    prerequisites: [ciudadania-basica]
+
+programs:
+  # ═════════════════════════════ PRIMARIA ═════════════════════════════
+  - slug: primaria-1
+    name: 1.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: conteo-cardinalidad, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: adicion-sustraccion, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: geometria-figuras, subject: matematica, examFrequency: 5, expectedPoints: 15 }
+      - { slug: conciencia-fonologica, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: decodificacion-lectora, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: seres-vivos, subject: ciencia, examFrequency: 6, expectedPoints: 18 }
+      - { slug: identidad-convivencia, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: primaria-2
+    name: 2.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: valor-posicional, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: adicion-sustraccion, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: patrones-secuencias, subject: matematica, examFrequency: 6, expectedPoints: 18 }
+      - { slug: medicion-magnitudes, subject: matematica, examFrequency: 5, expectedPoints: 15 }
+      - { slug: fluidez-lectora, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: vocabulario, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: comprension-literal, subject: comunicacion, examFrequency: 10, expectedPoints: 30 }
+      - { slug: cuerpo-humano-basico, subject: ciencia, examFrequency: 6, expectedPoints: 18 }
+      - { slug: historia-local, subject: sociales, examFrequency: 5, expectedPoints: 15 }
+
+  - slug: primaria-3
+    name: 3.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: multiplicacion-division, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - { slug: medicion-magnitudes, subject: matematica, examFrequency: 7, expectedPoints: 21 }
+      - { slug: estadistica-basica, subject: matematica, examFrequency: 5, expectedPoints: 15 }
+      - { slug: comprension-literal, subject: comunicacion, examFrequency: 10, expectedPoints: 30 }
+      - { slug: produccion-textos, subject: comunicacion, examFrequency: 9, expectedPoints: 27 }
+      - { slug: materia-energia, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: geografia-basica, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: primaria-4
+    name: 4.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: fracciones-basicas, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - { slug: perimetro-area, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: multiplicacion-division, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: comprension-inferencial, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: produccion-textos, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: ecosistemas-basico, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: ciudadania-basica, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: primaria-5
+    name: 5.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: decimales, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - { slug: fracciones-basicas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: perimetro-area, subject: matematica, examFrequency: 7, expectedPoints: 21 }
+      - { slug: probabilidad-basica, subject: matematica, examFrequency: 5, expectedPoints: 15 }
+      - { slug: comprension-inferencial, subject: comunicacion, examFrequency: 11, expectedPoints: 33 }
+      - { slug: tipos-textuales, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: fuerzas-movimiento, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: tierra-universo, subject: ciencia, examFrequency: 5, expectedPoints: 15 }
+      - { slug: historia-local, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: primaria-6
+    name: 6.º grado de primaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: numeros-enteros, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: decimales, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      # First reference to a concept authored in the admission-exam file. From
+      # here on, the school curriculum and the university curriculum are
+      # measuring the same knowledge on the same scale.
+      - { slug: razones-proporciones, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: probabilidad-basica, subject: matematica, examFrequency: 6, expectedPoints: 18 }
+      - { slug: comprension-critica, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: tipos-textuales, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: metodo-cientifico, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: economia-familiar, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  # ═════════════════════════════ SECUNDARIA ═════════════════════════════
+  - slug: secundaria-1
+    name: 1.º año de secundaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: numeros-enteros, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: operaciones-basicas, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: razones-proporciones, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      - { slug: teoria-numeros, subject: matematica, examFrequency: 7, expectedPoints: 21 }
+      - { slug: geometria-plana, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: comprension-critica, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: ortografia, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: celula, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: historia-peru, subject: sociales, examFrequency: 8, expectedPoints: 24 }
+      - { slug: geografia, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: secundaria-2
+    name: 2.º año de secundaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: porcentajes, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      - { slug: expresiones-algebraicas, subject: matematica, examFrequency: 11, expectedPoints: 33 }
+      - { slug: ecuaciones-lineales, subject: matematica, examFrequency: 11, expectedPoints: 33 }
+      - { slug: geometria-plana, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: circunferencia, subject: matematica, examFrequency: 6, expectedPoints: 18 }
+      - { slug: gramatica, subject: comunicacion, examFrequency: 9, expectedPoints: 27 }
+      - { slug: comprension-critica, subject: comunicacion, examFrequency: 11, expectedPoints: 33 }
+      - { slug: estructura-atomica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: division-celular, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: historia-peru, subject: sociales, examFrequency: 8, expectedPoints: 24 }
+      - { slug: educacion-civica, subject: sociales, examFrequency: 6, expectedPoints: 18 }
+
+  - slug: secundaria-3
+    name: 3.º año de secundaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: productos-notables, subject: matematica, examFrequency: 10, expectedPoints: 30 }
+      - { slug: factorizacion, subject: matematica, examFrequency: 11, expectedPoints: 33 }
+      - { slug: sistemas-ecuaciones, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      - { slug: radicales, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: razones-trigonometricas, subject: matematica, examFrequency: 7, expectedPoints: 21 }
+      - { slug: literatura-peruana, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: gramatica, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: tabla-periodica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: enlace-quimico, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: analisis-dimensional, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: genetica-mendeliana, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: historia-universal, subject: sociales, examFrequency: 8, expectedPoints: 24 }
+
+  - slug: secundaria-4
+    name: 4.º año de secundaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: ecuaciones-cuadraticas, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - { slug: funciones-cuadraticas, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      - { slug: inecuaciones, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: geometria-espacio, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: identidades-trigonometricas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: literatura-universal, subject: comunicacion, examFrequency: 8, expectedPoints: 24 }
+      - { slug: razonamiento-verbal, subject: comunicacion, examFrequency: 10, expectedPoints: 30 }
+      - { slug: nomenclatura-inorganica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: estequiometria, subject: ciencia, examFrequency: 9, expectedPoints: 27 }
+      - { slug: cinematica, subject: ciencia, examFrequency: 9, expectedPoints: 27 }
+      - { slug: dinamica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: economia, subject: sociales, examFrequency: 7, expectedPoints: 21 }
+
+  - slug: secundaria-5
+    name: 5.º año de secundaria
+    kind: school_grade
+    objective: progression
+    concepts:
+      - { slug: logaritmos, subject: matematica, examFrequency: 9, expectedPoints: 27 }
+      - { slug: razonamiento-matematico, subject: matematica, examFrequency: 12, expectedPoints: 36 }
+      - { slug: identidades-trigonometricas, subject: matematica, examFrequency: 8, expectedPoints: 24 }
+      - { slug: inecuaciones, subject: matematica, examFrequency: 7, expectedPoints: 21 }
+      - { slug: razonamiento-verbal, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: comprension-lectora, subject: comunicacion, examFrequency: 12, expectedPoints: 36 }
+      - { slug: literatura-peruana, subject: comunicacion, examFrequency: 7, expectedPoints: 21 }
+      - { slug: quimica-organica, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: soluciones, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: trabajo-energia, subject: ciencia, examFrequency: 8, expectedPoints: 24 }
+      - { slug: electrostatica, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: biomoleculas, subject: ciencia, examFrequency: 7, expectedPoints: 21 }
+      - { slug: filosofia, subject: sociales, examFrequency: 7, expectedPoints: 21 }
+      - { slug: educacion-civica, subject: sociales, examFrequency: 7, expectedPoints: 21 }
