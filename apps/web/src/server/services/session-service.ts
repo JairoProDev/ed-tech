@@ -189,6 +189,14 @@ export interface SubmitResponseResult {
   readonly xpEarned: number;
   readonly nextDueAt: Date | null;
   readonly unlockedConceptIds: readonly UUID[];
+  /**
+   * False when the item was unvalidated, so this response moved the item's
+   * calibration but not the learner's mastery. Surfaced rather than hidden: a
+   * learner who answers correctly and sees no progress deserves to know why,
+   * and "this question is still being tested" is a better answer than silence.
+   */
+  readonly countedAsEvidence: boolean;
+  readonly evidenceNote: string | null;
 }
 
 /**
@@ -259,6 +267,9 @@ export async function submitResponse(
       'elo_b',
       'mean_time_ms',
       'exposure_count',
+      'provenance',
+      'quarantine',
+      'probation_responses',
     ])
     .where('id', '=', input.itemId)
     .executeTakeFirst();
@@ -293,6 +304,20 @@ export async function submitResponse(
 
   const expectedTimeMs = item.mean_time_ms ?? DEFAULT_EXPECTED_TIME_MS;
 
+  // ⚠️ THE QUARANTINE GATE.
+  //
+  // An unvalidated item is SERVED but carries zero evidential weight. This is
+  // the line that makes on-demand generation safe: we cannot validate an item
+  // without serving it, and we cannot afford for an unvalidated item to move a
+  // mastery estimate that a credential is derived from. So the learner sees it,
+  // answers it, and the response is recorded for the ITEM's own calibration —
+  // while their mastery is untouched until the item has earned the right to
+  // move it.
+  //
+  // The cost is a slightly less efficient session. The alternative is a
+  // credential resting partly on unvalidated machine output.
+  const countsAsEvidence = item.quarantine === 'validated';
+
   // Integrity is assessed at session close; during the session we apply full
   // weight and reconcile afterwards. Reconciliation is possible precisely
   // because the ledger keeps the raw observation.
@@ -307,7 +332,7 @@ export async function submitResponse(
     expectedTimeMs,
     confidence: input.confidence,
     tier: session.tier,
-    integrityWeight: 1,
+    integrityWeight: countsAsEvidence ? 1 : 0,
     now,
     program,
     daysToTarget,
@@ -352,35 +377,51 @@ export async function submitResponse(
     await persistMasteryState(trx as unknown as Db, input.userId, update.after);
 
     // 3. Move item calibration immediately.
+    //
+    // This runs for quarantined items TOO, and that is the whole mechanism: a
+    // quarantined item accumulates its own statistics from real responses, and
+    // those statistics are what eventually let it out. Withholding calibration
+    // from unvalidated items would leave them permanently unvalidatable.
     await trx
       .updateTable('items')
       .set({
         elo_b: elo.itemDifficulty,
         exposure_count: sql`exposure_count + 1`,
+        // First response promotes quarantined → probationary. The states differ
+        // in what an operator should do about them: 'quarantined' means untested,
+        // 'probationary' means under test.
+        quarantine: item.quarantine === 'quarantined' ? 'probationary' : item.quarantine,
+        probation_responses: countsAsEvidence
+          ? item.probation_responses
+          : sql`probation_responses + 1`,
         updated_at: now,
       })
       .where('id', '=', input.itemId)
       .execute();
 
-    // 4. Move learner ability.
-    await trx
-      .insertInto('ability_estimates')
-      .values({
-        user_id: input.userId,
-        domain: domainOf(program, item.concept_id),
-        theta: elo.theta,
-        theta_se: 1,
-        response_count: 1,
-        updated_at: now,
-      })
-      .onConflict((oc) =>
-        oc.columns(['user_id', 'domain']).doUpdateSet({
+    // 4. Move learner ability — only on evidence that counts. Theta is a
+    //    property of the LEARNER, so an unvalidated item must not move it for
+    //    the same reason it must not move mastery.
+    if (countsAsEvidence) {
+      await trx
+        .insertInto('ability_estimates')
+        .values({
+          user_id: input.userId,
+          domain: domainOf(program, item.concept_id),
           theta: elo.theta,
-          response_count: sql`ability_estimates.response_count + 1`,
+          theta_se: 1,
+          response_count: 1,
           updated_at: now,
-        }),
-      )
-      .execute();
+        })
+        .onConflict((oc) =>
+          oc.columns(['user_id', 'domain']).doUpdateSet({
+            theta: elo.theta,
+            response_count: sql`ability_estimates.response_count + 1`,
+            updated_at: now,
+          }),
+        )
+        .execute();
+    }
 
     await trx
       .updateTable('users')
@@ -405,6 +446,12 @@ export async function submitResponse(
     xpEarned,
     nextDueAt: update.after.dueAt,
     unlockedConceptIds: unlocked,
+    countedAsEvidence: countsAsEvidence,
+    evidenceNote: countsAsEvidence
+      ? null
+      : 'This question is still being tested, so your answer did not change your mastery ' +
+        'estimate. It did help calibrate the question itself — which is how it earns its way ' +
+        'into the scored pool.',
   };
 }
 

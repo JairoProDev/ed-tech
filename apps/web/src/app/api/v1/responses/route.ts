@@ -44,6 +44,8 @@ export const POST = handle(submitResponseRequest, async (body, ctx) => {
     xpEarned: result.xpEarned,
     nextDueAt: result.nextDueAt?.toISOString() ?? null,
     unlockedConceptIds: result.unlockedConceptIds,
+    countedAsEvidence: result.countedAsEvidence,
+    evidenceNote: result.evidenceNote,
   };
 });
 

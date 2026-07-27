@@ -8,7 +8,7 @@ Node process.
 The three jobs here are CPU-bound, run for minutes, and hold matrices of
 `n_examinees × n_items` floats in memory. Running them inside the web app's
 request path would block the event loop and tie the API's memory ceiling to the
-size of the item bank. They are also all *batch* jobs — nothing in a learner's
+size of the item bank. They are also all _batch_ jobs — nothing in a learner's
 session waits on them.
 
 The real-time counterparts live in `packages/domain`: Elo for item difficulty,
@@ -16,18 +16,18 @@ EAP for ability, the shipped FSRS weights. Those run in milliseconds on every
 response. This service is the slow, precise half of each pair, and it is
 allowed to be slow because nobody is waiting.
 
-| Real time (`packages/domain`)  | Batch (here)                     |
-| ------------------------------ | -------------------------------- |
-| Elo difficulty update          | MMLE 3PL calibration             |
-| — (no real-time equivalent)    | Causal value-added for payouts   |
-| FSRS-5 default weights         | Per-domain refitted weights      |
+| Real time (`packages/domain`) | Batch (here)                   |
+| ----------------------------- | ------------------------------ |
+| Elo difficulty update         | MMLE 3PL calibration           |
+| — (no real-time equivalent)   | Causal value-added for payouts |
+| FSRS-5 default weights        | Per-domain refitted weights    |
 
 ## The three jobs
 
 ### `POST /v1/calibrate` — IRT calibration
 
 Marginal maximum likelihood with EM, over a quadrature grid. Not joint maximum
-likelihood, which is *inconsistent*: as the number of examinees grows, JML item
+likelihood, which is _inconsistent_: as the number of examinees grows, JML item
 estimates do not converge to the truth, because each new examinee adds a new
 nuisance parameter. MMLE integrates ability out instead.
 
@@ -50,7 +50,7 @@ of a wrong answer key, and the single most damaging content defect there is.
 
 This decides what creators get paid, so most of its behaviour is refusal.
 
-- Only the randomly-assigned arm counts. A learner who *chose* an explanation
+- Only the randomly-assigned arm counts. A learner who _chose_ an explanation
   tells us about the learner, not the explanation.
 - Strata below `MIN_STRATUM_SAMPLE` are dropped rather than pooled.
 - Effects are pooled across strata by inverse variance, so a precisely-measured
