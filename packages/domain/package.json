@@ -1,0 +1,35 @@
+{
+  "name": "@diveredu/domain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Diveredu learning engine. Pure domain logic: psychometrics, memory, scheduling, integrity, causal attribution, accreditation. Zero I/O.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./math": "./src/math/index.ts",
+    "./psychometrics": "./src/psychometrics/index.ts",
+    "./mastery": "./src/mastery/index.ts",
+    "./memory": "./src/memory/index.ts",
+    "./scheduling": "./src/scheduling/index.ts",
+    "./prediction": "./src/prediction/index.ts",
+    "./integrity": "./src/integrity/index.ts",
+    "./creator": "./src/creator/index.ts",
+    "./credential": "./src/credential/index.ts",
+    "./curriculum": "./src/curriculum/index.ts",
+    "./accreditation": "./src/accreditation/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.8",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
