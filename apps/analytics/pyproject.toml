@@ -1,0 +1,52 @@
+[project]
+name = "diveredu-analytics"
+version = "1.0.0"
+description = "Batch psychometrics: IRT calibration, causal value-added, FSRS optimisation."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "numpy>=2.1.0",
+    "scipy>=1.14.0",
+    "psycopg[binary,pool]>=3.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+disallow_untyped_defs = true
+
+# scipy and uvicorn ship no type information. Silencing them here rather than
+# with per-import ignores keeps `warn_unused_ignores` meaningful everywhere
+# else: an ignore comment in our own code always means something.
+[[tool.mypy.overrides]]
+module = ["scipy.*", "uvicorn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=diveredu_analytics --cov-report=term-missing"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
