@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: diveredu-analytics
+Version: 1.0.0
+Summary: Batch psychometrics: IRT calibration, causal value-added, FSRS optimisation.
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.32.0
+Requires-Dist: pydantic>=2.9.0
+Requires-Dist: numpy>=2.1.0
+Requires-Dist: scipy>=1.14.0
+Requires-Dist: psycopg[binary,pool]>=3.2.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-cov>=6.0.0; extra == "dev"
+Requires-Dist: ruff>=0.8.0; extra == "dev"
+Requires-Dist: mypy>=1.13.0; extra == "dev"
+Requires-Dist: httpx2>=0.28.0; extra == "dev"

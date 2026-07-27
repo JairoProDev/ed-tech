@@ -18,6 +18,12 @@ dev = [
     "pytest-cov>=6.0.0",
     "ruff>=0.8.0",
     "mypy>=1.13.0",
+    # Required by starlette's TestClient, which every endpoint test goes
+    # through. Declared explicitly because it is otherwise pulled in by
+    # whatever else happens to be in a developer's environment — and a test
+    # suite that runs locally and cannot collect on a clean machine is worse
+    # than no test suite.
+    "httpx2>=0.28.0",
 ]
 
 [tool.ruff]
@@ -28,7 +34,12 @@ target-version = "py311"
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
 
 [tool.mypy]
-python_version = "3.11"
+# Deliberately NOT pinned to a python_version. Pinning to 3.11 while running on
+# a 3.12 interpreter makes mypy refuse to parse numpy's own stubs, which use PEP
+# 695 `type` statements — and the failure appears as a syntax error inside a
+# dependency, which reads like a broken install rather than a config choice.
+# Targeting the running interpreter also means the check matches what will
+# actually execute.
 strict = true
 warn_return_any = true
 disallow_untyped_defs = true
