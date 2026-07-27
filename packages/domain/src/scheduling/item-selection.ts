@@ -69,7 +69,10 @@ export interface SelectionContext {
   readonly mastery: ReadonlyMap<UUID, MasteryState>;
   readonly graph: ConceptGraph;
   readonly programConcepts: ReadonlyMap<UUID, ProgramConcept>;
-  readonly retention: Omit<RetentionContext, 'conceptExpectedPoints' | 'dependentConceptCount'>;
+  readonly retention: Omit<
+    RetentionContext,
+    'conceptExpectedPoints' | 'dependentConceptCount' | 'totalPoints'
+  >;
   readonly totalPoints: number;
   /** Concept of the previously served item, for interleaving. */
   readonly lastConceptId: UUID | null;

@@ -337,6 +337,28 @@ export interface ResponsesTable {
   created_at: CreatedAt;
 }
 
+/** Selection arithmetic stored per served item, for audit and explanation. */
+export interface SelectionBreakdownJson {
+  desirableDifficulty: number;
+  information: number;
+  reviewUrgency: number;
+  curricularValue: number;
+  exposurePenalty: number;
+  interleaveFactor: number;
+  pCorrect: number;
+}
+
+export interface SessionQueueTable {
+  session_id: string;
+  position: number;
+  /** Immutable after insert — enforced by trigger. */
+  item_id: ColumnType<string, string, never>;
+  concept_id: ColumnType<string, string, never>;
+  selection_score: ColumnType<number, number, never>;
+  selection_breakdown: ColumnType<SelectionBreakdownJson, string, never>;
+  served_at: Timestamp | null;
+}
+
 export interface MasteryStatesTable {
   user_id: string;
   concept_id: string;
@@ -554,6 +576,7 @@ export interface Database {
   items: ItemsTable;
   sessions: SessionsTable;
   responses: ResponsesTable;
+  session_queue: SessionQueueTable;
   mastery_states: MasteryStatesTable;
   ability_estimates: AbilityEstimatesTable;
   credentials: CredentialsTable;

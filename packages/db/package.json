@@ -16,11 +16,13 @@
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "import": "tsx scripts/import-curricula.ts"
   },
   "dependencies": {
     "kysely": "^0.27.5",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "@diveredu/curriculum": "workspace:*"
   },
   "devDependencies": {
     "@types/pg": "^8.11.10",

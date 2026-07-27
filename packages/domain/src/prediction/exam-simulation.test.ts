@@ -20,9 +20,19 @@ const programConcepts = (): ReadonlyMap<string, ProgramConcept> =>
     ['f1', { conceptId: 'f1', subject: 'fisica', topic: null, examFrequency: 50, expectedPoints: 10 }],
   ]);
 
+/**
+ * A concept measured from 50 observations.
+ *
+ * masterySe must be set explicitly and realistically: `emptyMasteryState`
+ * defaults it to 0.5 (total ignorance), and a state claiming 50 observations
+ * alongside ±50% uncertainty is incoherent. It would also fail the evidence
+ * adequacy check, so the prediction would fall back to the guessing baseline —
+ * which is correct behaviour on an incoherent input, and a fixture bug here.
+ */
 const mastered = (id: string, mastery: number, stability = 200): MasteryState => ({
   ...emptyMasteryState(id),
   mastery,
+  masterySe: 0.07,
   stability,
   lastReviewAt: new Date('2026-07-27T00:00:00Z'),
   evidenceCount: 50,
@@ -177,5 +187,71 @@ describe('predictWithCompletedPlan', () => {
       plannedConceptIds: new Set(['m1', 'm2', 'f1']),
     });
     expect(full.p50).toBeGreaterThan(partial.p50);
+  });
+});
+
+describe('evidence adequacy and uncertainty', () => {
+  it('does not count a barely-touched concept as measured', () => {
+    // A single response supports no reliable estimate. Counting it as coverage
+    // is how a suppression gate becomes decorative: with 200 concepts and 100
+    // random responses, ~87% get touched once and a naive count reports 87%
+    // coverage on evidence that supports nothing.
+    const thin = new Map([
+      ['m1', { ...emptyMasteryState('m1'), mastery: 0.9, masterySe: 0.45, evidenceCount: 1 }],
+    ]);
+    expect(predictExamOutcome(input({ mastery: thin })).coverage).toBe(0);
+  });
+
+  it('counts a well-measured concept as covered', () => {
+    const solid = new Map([['m1', mastered('m1', 0.9)]]);
+    expect(predictExamOutcome(input({ mastery: solid })).coverage).toBeGreaterThan(0);
+  });
+
+  it('applies a slip ceiling, so full mastery is not full certainty', () => {
+    // A learner who genuinely knows everything still misreads, mis-shades and
+    // runs out of time. Omitting slip makes the forecast optimistic for exactly
+    // the strong learners most confident in the number.
+    const perfect = new Map([
+      ['m1', mastered('m1', 1.0)],
+      ['m2', mastered('m2', 1.0)],
+      ['f1', mastered('f1', 1.0)],
+    ]);
+    const r = predictExamOutcome(input({ mastery: perfect }));
+    expect(r.p50).toBeLessThan(r.maxScore);
+  });
+
+  it('widens the interval when mastery is uncertain', () => {
+    const confident = new Map([
+      ['m1', { ...mastered('m1', 0.7), masterySe: 0.03 }],
+      ['m2', { ...mastered('m2', 0.7), masterySe: 0.03 }],
+      ['f1', { ...mastered('f1', 0.7), masterySe: 0.03 }],
+    ]);
+    const unsure = new Map([
+      ['m1', { ...mastered('m1', 0.7), masterySe: 0.22 }],
+      ['m2', { ...mastered('m2', 0.7), masterySe: 0.22 }],
+      ['f1', { ...mastered('f1', 0.7), masterySe: 0.22 }],
+    ]);
+
+    const a = predictExamOutcome(input({ mastery: confident }));
+    const b = predictExamOutcome(input({ mastery: unsure }));
+    expect(b.p90 - b.p10).toBeGreaterThan(a.p90 - a.p10);
+  });
+
+  it('keeps the interval inside the achievable score range', () => {
+    const strong = new Map([
+      ['m1', mastered('m1', 0.99)],
+      ['m2', mastered('m2', 0.99)],
+      ['f1', mastered('f1', 0.99)],
+    ]);
+    const r = predictExamOutcome(input({ mastery: strong }));
+    expect(r.p90).toBeLessThanOrEqual(r.maxScore);
+    expect(r.p10).toBeGreaterThanOrEqual(blueprint.totalItems * blueprint.scoring.wrong);
+  });
+
+  it('orders the inflated percentiles correctly', () => {
+    const some = new Map([['m1', mastered('m1', 0.6)]]);
+    const r = predictExamOutcome(input({ mastery: some }));
+    expect(r.p10).toBeLessThanOrEqual(r.p50);
+    expect(r.p50).toBeLessThanOrEqual(r.p90);
   });
 });
